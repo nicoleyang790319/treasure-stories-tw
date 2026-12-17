@@ -5,52 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>漂亮寶藏故事屋｜給 3 到 6 歲孩子的睡前小故事</title>
   <meta name="description" content="漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，一集三分鐘左右。用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼背後的歷史改編，在 YouTube、Spotify、Apple Podcasts 收聽。">
-  <meta name="theme-color" content="#2E3A5C" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%232E3A5C' width='100' height='100' rx='20'/><text x='50' y='65' text-anchor='middle' fill='%23E8B65A' font-size='50'>寶</text></svg>">
+  <meta name="theme-color" content="#2A2024" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%23F7EAE8' width='180' height='180' rx='36'/%3E%3Cpath d='M90 36 L102.6 77.4 L144 77.4 L111.6 100.8 L122.4 144 L90 118.8 L57.6 144 L68.4 100.8 L36 77.4 L77.4 77.4 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FFF8EC;
-      --bg-card: #FFFFFF;
-      --text: #3B2F2A;
-      --text-muted: #6B5B4F;
-      --primary: #2E3A5C;
-      --accent: #E8B65A;
-      --soft-pink: #F3C6C1;
-      --border: rgba(59, 47, 42, 0.1);
-      --shadow: rgba(46, 58, 92, 0.08);
+      --bg: #F7EAE8;
+      --bg-card: #FFFBF8;
+      --text: #4A2E22;
+      --text-muted: #7A5B50;
+      --primary: #8E3B46;
+      --accent: #D4A55A;
+      --rose-gold: #C08A7A;
+      --rose-gold-light: #E2C8C0;
+      --border: #E2C8C0;
+      --shadow: rgba(74, 46, 34, 0.08);
+      --card-text: #4A2E22;
+      --cta-text: #FFFBF8;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1B2338;
-        --bg-card: #2E3A5C;
-        --text: #FFF8EC;
-        --text-muted: #C8C4BD;
-        --primary: #FFF8EC;
-        --border: rgba(255, 248, 236, 0.1);
+        --bg: #2A2024;
+        --bg-card: #36292E;
+        --bg-elevated: #423339;
+        --text: #F7EAE8;
+        --text-muted: #D4BEB8;
+        --primary: #A64956;
+        --accent: #F2C46D;
+        --rose-gold: #D9A08C;
+        --rose-gold-light: #5A4A4F;
+        --border: #5A4A4F;
         --shadow: rgba(0, 0, 0, 0.3);
+        --card-text: #F7EAE8;
+        --cta-text: #FFFBF8;
       }
     }
 
     [data-theme="light"] {
-      --bg: #FFF8EC;
-      --bg-card: #FFFFFF;
-      --text: #3B2F2A;
-      --text-muted: #6B5B4F;
-      --primary: #2E3A5C;
-      --border: rgba(59, 47, 42, 0.1);
-      --shadow: rgba(46, 58, 92, 0.08);
+      --bg: #F7EAE8;
+      --bg-card: #FFFBF8;
+      --text: #4A2E22;
+      --text-muted: #7A5B50;
+      --primary: #8E3B46;
+      --accent: #D4A55A;
+      --rose-gold: #C08A7A;
+      --rose-gold-light: #E2C8C0;
+      --border: #E2C8C0;
+      --shadow: rgba(74, 46, 34, 0.08);
+      --card-text: #4A2E22;
+      --cta-text: #FFFBF8;
     }
 
     [data-theme="dark"] {
-      --bg: #1B2338;
-      --bg-card: #2E3A5C;
-      --text: #FFF8EC;
-      --text-muted: #C8C4BD;
-      --primary: #FFF8EC;
-      --border: rgba(255, 248, 236, 0.1);
+      --bg: #2A2024;
+      --bg-card: #36292E;
+      --bg-elevated: #423339;
+      --text: #F7EAE8;
+      --text-muted: #D4BEB8;
+      --primary: #A64956;
+      --accent: #F2C46D;
+      --rose-gold: #D9A08C;
+      --rose-gold-light: #5A4A4F;
+      --border: #5A4A4F;
       --shadow: rgba(0, 0, 0, 0.3);
+      --card-text: #F7EAE8;
+      --cta-text: #FFFBF8;
     }
 
     * {
@@ -65,7 +89,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -79,22 +103,84 @@
       padding: 0 16px;
     }
 
+    /* Scalloped Lace Edge */
+    .scalloped-edge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: var(--bg);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q6 0 12 12 Q18 0 24 12' fill='white'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q6 0 12 12 Q18 0 24 12' fill='white'/%3E%3C/svg%3E");
+      mask-repeat: repeat-x;
+      -webkit-mask-repeat: repeat-x;
+      mask-size: 24px 12px;
+      -webkit-mask-size: 24px 12px;
+    }
+
     /* Header */
     header {
       text-align: center;
-      padding: 32px 16px 24px;
+      padding: 32px 16px 36px;
       position: relative;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg) 100%);
+    }
+
+    .brand-avatar-wrapper {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+    }
+
+    .brand-avatar-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      object-fit: cover;
+      background: var(--rose-gold-light);
     }
 
     .brand-title {
+      font-family: "Noto Serif TC", "Songti TC", "STSong", serif;
       font-size: 1.75rem;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sparkle-icon {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+    }
+
+    .brand-tagline {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1rem;
+      color: var(--rose-gold);
+      margin-bottom: 6px;
+      font-style: italic;
     }
 
     .brand-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       max-width: 280px;
       margin: 0 auto;
@@ -104,9 +190,9 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      width: 40px;
-      height: 40px;
-      border: none;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--border);
       background: var(--bg-card);
       border-radius: 50%;
       cursor: pointer;
@@ -114,11 +200,12 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 8px var(--shadow);
-      transition: transform 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
     .theme-toggle:hover {
       transform: scale(1.05);
+      border-color: var(--rose-gold);
     }
 
     .theme-toggle svg {
@@ -133,44 +220,75 @@
 
     /* Hero Card */
     .hero-card {
-      background: linear-gradient(135deg, var(--primary) 0%, #3D4B6E 100%);
+      background: var(--bg-card);
+      border: 2px solid var(--rose-gold);
       border-radius: 20px;
       padding: 24px;
       margin: 0 16px 24px;
-      color: #FFF8EC;
       box-shadow: 0 8px 24px var(--shadow);
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose-gold-light), transparent);
     }
 
     .hero-label {
       font-size: 0.85rem;
-      opacity: 0.85;
-      margin-bottom: 4px;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     .hero-title {
-      font-size: 1.5rem;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.35rem;
       font-weight: 700;
+      color: var(--card-text);
+      text-align: center;
       margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .hero-set-name {
-      color: var(--accent);
-      font-size: 1.1rem;
-      margin-bottom: 12px;
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     .hero-episodes {
       font-size: 0.9rem;
-      opacity: 0.9;
+      color: var(--text-muted);
+      text-align: center;
       margin-bottom: 4px;
     }
 
     .hero-duration {
       font-size: 0.85rem;
-      opacity: 0.75;
+      color: var(--text-muted);
+      text-align: center;
       margin-bottom: 20px;
     }
 
@@ -185,9 +303,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: var(--primary);
-      font-size: 1.1rem;
+      background: var(--primary);
+      color: var(--cta-text);
+      font-size: 1.05rem;
       font-weight: 600;
       padding: 14px 24px;
       border: none;
@@ -200,7 +318,7 @@
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(232, 182, 90, 0.4);
+      box-shadow: 0 4px 16px rgba(142, 59, 70, 0.3);
     }
 
     .hero-secondary-buttons {
@@ -214,43 +332,46 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: rgba(255, 248, 236, 0.15);
-      color: #FFF8EC;
+      background: var(--bg);
+      color: var(--card-text);
       font-size: 0.9rem;
       font-weight: 500;
       padding: 12px 16px;
-      border: 1px solid rgba(255, 248, 236, 0.3);
+      border: 1px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
       text-decoration: none;
       min-height: 48px;
-      transition: background 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 248, 236, 0.25);
+      border-color: var(--rose-gold);
+      background: var(--bg-card);
     }
 
     .btn-shuffle {
       background: transparent;
-      border: 1px solid rgba(255, 248, 236, 0.4);
-      color: #FFF8EC;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
       font-size: 0.85rem;
       padding: 8px 16px;
       border-radius: 8px;
       cursor: pointer;
       margin-top: 12px;
-      transition: background 0.2s;
+      transition: border-color 0.2s, color 0.2s;
+      width: 100%;
     }
 
     .btn-shuffle:hover {
-      background: rgba(255, 248, 236, 0.1);
+      border-color: var(--rose-gold);
+      color: var(--card-text);
     }
 
     /* Season Tabs */
     .season-tabs {
       display: flex;
-      gap: 4px;
+      gap: 6px;
       padding: 0 16px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -278,13 +399,13 @@
 
     .season-tab.active {
       background: var(--primary);
-      color: #FFF8EC;
+      color: var(--cta-text);
       border-color: var(--primary);
     }
 
     .season-tab:hover:not(.active) {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--rose-gold);
+      color: var(--card-text);
     }
 
     /* Season Content */
@@ -300,19 +421,103 @@
       display: block;
     }
 
+    /* Season Palettes */
     .season-summary {
-      background: var(--bg-card);
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 16px;
       box-shadow: 0 2px 12px var(--shadow);
     }
 
+    /* S1 Cartier - Cream/Wine/Peony */
+    .season-1 .season-summary {
+      background: #FFF9F5;
+      border: 2px solid #E8B4B8;
+    }
+    .season-1 .season-summary-title { color: #8E3B46; }
+    .season-1 .btn-season-play { background: #8E3B46; color: #FFFBF8; }
+    .season-1 .episode-badge { background: #8E3B46; color: #FFF9F5; }
+    [data-theme="dark"] .season-1 .season-summary { background: #3D2830; border-color: #6B4048; }
+    [data-theme="dark"] .season-1 .season-summary-title { color: #E8B4B8; }
+    [data-theme="dark"] .season-1 .season-summary-info { color: #D4BEB8; }
+    [data-theme="dark"] .season-1 .btn-season-play { background: #A64956; }
+
+    /* S2 Hermes - Warm Peach/Caramel/Walnut */
+    .season-2 .season-summary {
+      background: #FEF6EB;
+      border: 2px solid #DF9C5C;
+    }
+    .season-2 .season-summary-title { color: #9A5C2D; }
+    .season-2 .btn-season-play { background: #9A5C2D; color: #FEF6EB; }
+    .season-2 .episode-badge { background: #9A5C2D; color: #FEF6EB; }
+    [data-theme="dark"] .season-2 .season-summary { background: #3D3025; border-color: #7A5A3A; }
+    [data-theme="dark"] .season-2 .season-summary-title { color: #F6D4A3; }
+    [data-theme="dark"] .season-2 .season-summary-info { color: #D4BEB8; }
+    [data-theme="dark"] .season-2 .btn-season-play { background: #B87333; }
+
+    /* S3 Louis Vuitton - Navy/Teal/Mustard */
+    .season-3 .season-summary {
+      background: #F5F7FA;
+      border: 3px double #3B7A7A;
+    }
+    .season-3 .season-summary-title { color: #2C3E58; }
+    .season-3 .btn-season-play { background: #2C3E58; color: #F5F7FA; }
+    .season-3 .episode-badge { background: #2C3E58; color: #D4A55A; }
+    [data-theme="dark"] .season-3 .season-summary { background: #252E3A; border-color: #3B7A7A; }
+    [data-theme="dark"] .season-3 .season-summary-title { color: #81C0C0; }
+    [data-theme="dark"] .season-3 .season-summary-info { color: #D4BEB8; }
+    [data-theme="dark"] .season-3 .btn-season-play { background: #3B5068; }
+
+    /* S4 Chanel - Ivory/Charcoal/Red/Champagne */
+    .season-4 .season-summary {
+      background: #FAF8F5;
+      border: 1px solid #2B2826;
+      border-left: 4px solid #A8323E;
+    }
+    .season-4 .season-summary-title { color: #2B2826; }
+    .season-4 .btn-season-play { background: #2B2826; color: #FAF8F5; }
+    .season-4 .episode-badge { background: #2B2826; color: #C8AD7F; }
+    [data-theme="dark"] .season-4 .season-summary { background: #2E2C2A; border-color: #5A5856; border-left-color: #A8323E; }
+    [data-theme="dark"] .season-4 .season-summary-title { color: #FAF8F5; }
+    [data-theme="dark"] .season-4 .season-summary-info { color: #D4BEB8; }
+    [data-theme="dark"] .season-4 .btn-season-play { background: #4A4846; }
+
+    /* S5 Tiffany - Cream/Robin Egg Blue/Deep Teal/Gold */
+    .season-5 .season-summary {
+      background: #FFFDF9;
+      border: 2px solid #81D8D0;
+    }
+    .season-5 .season-summary-title { color: #1D5F5B; }
+    .season-5 .btn-season-play { background: #1D5F5B; color: #FFFDF9; }
+    .season-5 .episode-badge { background: #1D5F5B; color: #FFFDF9; }
+    .season-5 .status-badge { background: #81D8D0; color: #1D5F5B; font-weight: 600; }
+    [data-theme="dark"] .season-5 .season-summary { background: #252E2D; border-color: #4A8A86; }
+    [data-theme="dark"] .season-5 .season-summary-title { color: #81D8D0; }
+    [data-theme="dark"] .season-5 .season-summary-info { color: #D4BEB8; }
+    [data-theme="dark"] .season-5 .btn-season-play { background: #2D6B67; }
+    [data-theme="dark"] .season-5 .status-badge { background: #2D6B67; color: #81D8D0; }
+
+    .season-summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     .season-summary-title {
+      font-family: "Noto Serif TC", serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--rose-gold-light);
+      color: var(--card-text);
     }
 
     .season-summary-info {
@@ -326,8 +531,6 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--primary);
-      color: #FFF8EC;
       font-size: 1rem;
       font-weight: 600;
       padding: 12px 20px;
@@ -337,11 +540,48 @@
       text-decoration: none;
       min-height: 48px;
       width: 100%;
-      transition: transform 0.2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
 
     .btn-season-play:hover {
       transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    /* Shorts Section */
+    .shorts-section {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .shorts-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .short-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .short-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--card-text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .short-link:hover {
+      color: var(--primary);
     }
 
     /* Episode List */
@@ -353,6 +593,7 @@
 
     .episode-card {
       background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       box-shadow: 0 2px 8px var(--shadow);
@@ -367,6 +608,7 @@
       border-radius: 8px;
       background: var(--border);
       overflow: hidden;
+      position: relative;
     }
 
     .episode-thumb img {
@@ -375,22 +617,27 @@
       object-fit: cover;
     }
 
+    .episode-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: var(--cta-text);
+    }
+
     .episode-info {
       flex: 1;
       min-width: 0;
     }
 
-    .episode-code {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
     .episode-title {
       font-size: 0.95rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--card-text);
       margin-bottom: 2px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -420,6 +667,7 @@
       text-decoration: none;
       transition: opacity 0.2s;
       min-height: 32px;
+      border: 1px solid;
     }
 
     .btn-episode:hover {
@@ -427,25 +675,33 @@
     }
 
     .btn-youtube {
-      background: #FF0000;
-      color: #FFF;
+      background: var(--bg-card);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .btn-spotify {
-      background: #1DB954;
-      color: #FFF;
+      background: var(--bg-card);
+      border-color: #1DB954;
+      color: #1DB954;
     }
 
     .btn-apple {
-      background: #FC3C44;
-      color: #FFF;
+      background: var(--bg-card);
+      border-color: var(--rose-gold);
+      color: var(--rose-gold);
     }
 
+    [data-theme="dark"] .btn-youtube { border-color: #E8B4B8; color: #E8B4B8; }
+    [data-theme="dark"] .btn-spotify { border-color: #4CD97B; color: #4CD97B; }
+    [data-theme="dark"] .btn-apple { border-color: #D9A08C; color: #D9A08C; }
+
     .btn-episode.disabled {
-      background: var(--border);
+      background: var(--bg);
+      border-color: var(--border);
       color: var(--text-muted);
       cursor: not-allowed;
-      pointer-events: none;
+      opacity: 0.6;
     }
 
     .btn-episode svg {
@@ -467,7 +723,7 @@
       padding: 14px 16px;
       font-size: 0.95rem;
       font-weight: 500;
-      color: var(--text);
+      color: var(--card-text);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -476,7 +732,7 @@
     }
 
     .tip-toggle:hover {
-      border-color: var(--primary);
+      border-color: var(--rose-gold);
     }
 
     .tip-toggle svg {
@@ -522,7 +778,7 @@
     .tip-steps {
       font-size: 0.85rem;
       color: var(--text-muted);
-      padding-left: 16px;
+      padding-left: 20px;
     }
 
     .tip-steps li {
@@ -532,6 +788,7 @@
     /* Footer */
     footer {
       background: var(--bg-card);
+      border-top: 1px solid var(--border);
       padding: 24px 16px;
       margin-top: 32px;
       text-align: center;
@@ -549,7 +806,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      color: var(--text);
+      color: var(--card-text);
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
@@ -557,7 +814,7 @@
     }
 
     .footer-link:hover {
-      color: var(--accent);
+      color: var(--primary);
     }
 
     .footer-link svg {
@@ -613,8 +870,24 @@
       <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     </button>
-    <h1 class="brand-title">漂亮寶藏故事屋</h1>
+    <div class="brand-avatar-wrapper">
+      <svg class="brand-avatar-ring" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="42" fill="none" stroke="#E2C8C0" stroke-width="2"/>
+        <circle cx="44" cy="44" r="38" fill="none" stroke="#C08A7A" stroke-width="1.5"/>
+      </svg>
+      <img class="brand-avatar" 
+           src="https://yt3.googleusercontent.com/lM9Dtbq_XF96N-N0feT8X82WhPiAU2QX_Nuj07ZSDA4OjoyfWrWj-qaabe-scm1wbn7nVmqy7jM=s900-c-k-c0x00ffffff-no-rj" 
+           alt="漂亮寶藏故事屋"
+           onerror="this.style.display='none'">
+    </div>
+    <h1 class="brand-title">
+      <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      漂亮寶藏故事屋
+      <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+    </h1>
+    <p class="brand-tagline">美，藏在每一個故事裡</p>
     <p class="brand-subtitle">給 3 到 6 歲孩子的睡前小故事，一集三分鐘左右</p>
+    <div class="scalloped-edge"></div>
   </header>
 
   <main>
@@ -669,33 +942,37 @@
   </footer>
 
   <script>
-    // Embedded catalog fallback (for local file:// access)
-    const EMBEDDED_CATALOG = null; // Will be replaced by embed_catalog.py
+    const EMBEDDED_CATALOG = {"brand":"漂亮寶藏故事屋","audience":"3–6 歲孩子與家長（睡前故事）","generated_at":"2026-12-17T21:45:00+08:00","verification":{"method":"YouTube 頻道播放清單頁與各播放清單頁（未登入公開檢視，2026-12-17 21:30 台北時間抓取）＋ Apple iTunes Lookup API（podcast id 6845377325）＋ Spotify for Creators RSS（anchor.fm/s/11ae19464）＋ /workspace/treasure_stories/episodes_master.md、/workspace/threads/episode_promo_schedule.md 交叉比對","notes":["YouTube 播放清單 ID 為 13 字元新版短 ID（PL + 11 字元），已由頻道播放清單頁直接確認為完整 ID，不是截斷","未登入檢視可見即代表該影片目前為公開","Spotify 單集 open.spotify.com 網址未在 /workspace 或公開頁取得，一律為 null；節目頁網址已確認","S5 尚未上 Podcast（Apple 與 RSS 皆只有 S1–S4 共 32 集）"]},"links":{"youtube_channel":"https://www.youtube.com/@TreasureStoriesTW","youtube_all_playlist":{"title":"漂亮寶藏故事屋｜全集","playlist_id":"PLNZIG9ATodsw","url":"https://www.youtube.com/playlist?list=PLNZIG9ATodsw","item_count_public":34,"note":"含 S5EP01 與 S5 Short；排序為上傳順序（S1EP05–08 排在 S4 之後）"},"spotify_show":"https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G","apple_podcasts":"https://podcasts.apple.com/us/podcast/id6845377325","apple_podcasts_tw":"https://podcasts.apple.com/tw/podcast/id6845377325","podcast_rss":"https://anchor.fm/s/11ae19464/podcast/rss","threads":"https://www.threads.com/@treasurestoriestw"},"seasons":[{"season":1,"brand_zh":"卡地亞","brand_en":"Cartier","playlist_title":"卡地亞 ｜漂亮寶藏故事屋｜S1","playlist_id":"PLWDBw7imfDhM","playlist_url":"https://www.youtube.com/playlist?list=PLWDBw7imfDhM","play_all_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episode_count":8,"total_minutes_approx":31.4,"episodes":[{"code":"S1EP01","season":1,"episode":1,"title":"會飛的手錶","youtube_title":"兒童故事｜卡地亞 Santos 腕錶 會飛的手錶？｜漂亮寶藏故事屋 EP01","youtube_video_id":"9tuMRSexsjk","youtube_url":"https://youtu.be/9tuMRSexsjk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711342","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.6},{"code":"S1EP02","season":1,"episode":2,"title":"三個手牽手的小圓圈","youtube_title":"兒童故事｜卡地亞 Trinity 三環戒 三個手牽手的小圓圈？｜漂亮寶藏故事屋 EP02","youtube_video_id":"DyDfgWcbhbE","youtube_url":"https://youtu.be/DyDfgWcbhbE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=DyDfgWcbhbE&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711425","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":6.0},{"code":"S1EP03","season":1,"episode":3,"title":"會魔法的神奇時鐘","youtube_title":"兒童故事｜卡地亞 神祕鐘 會魔法的神奇時鐘｜漂亮寶藏故事屋 EP03","youtube_video_id":"kwscG_NOgpk","youtube_url":"https://youtu.be/kwscG_NOgpk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=kwscG_NOgpk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711505","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.2},{"code":"S1EP04","season":1,"episode":4,"title":"珠寶店裡的小豹","youtube_title":"兒童故事｜卡地亞 珠寶店裡的小豹｜漂亮寶藏故事屋 EP04","youtube_video_id":"aNrJlzTrsAg","youtube_url":"https://youtu.be/aNrJlzTrsAg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.7},{"code":"S1EP05","season":1,"episode":5,"title":"彩色的寶石水果園","youtube_title":"兒童故事｜卡地亞 彩色的寶石水果園｜漂亮寶藏故事屋 S1 EP05","youtube_video_id":"Gz_U3iLS9C4","youtube_url":"https://youtu.be/Gz_U3iLS9C4","youtube_in_playlist_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807090731","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.3},{"code":"S1EP06","season":1,"episode":6,"title":"用小螺絲鎖住的愛","youtube_title":"兒童故事｜卡地亞 用小螺絲鎖住的愛｜漂亮寶藏故事屋 S1 EP06","youtube_video_id":"rk8VTtSA1SY","youtube_url":"https://youtu.be/rk8VTtSA1SY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=rk8VTtSA1SY&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807091006","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S1EP07","season":1,"episode":7,"title":"變身手環的小釘子","youtube_title":"兒童故事｜卡地亞 變身手環的小釘子｜漂亮寶藏故事屋 S1 EP07","youtube_video_id":"VdTD6G-w9uQ","youtube_url":"https://youtu.be/VdTD6G-w9uQ","youtube_in_playlist_url":"https://www.youtube.com/watch?v=VdTD6G-w9uQ&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093187","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S1EP08","season":1,"episode":8,"title":"裝滿驚喜的紅色小盒子","youtube_title":"兒童故事｜卡地亞 裝滿驚喜的紅色小盒子｜漂亮寶藏故事屋 S1 EP08","youtube_video_id":"z1d_FzFNH8k","youtube_url":"https://youtu.be/z1d_FzFNH8k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=z1d_FzFNH8k&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093300","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0}],"shorts":[],"status":"完結（8 集）"},{"season":2,"brand_zh":"愛馬仕","brand_en":"Hermès","playlist_title":"愛馬仕 ｜漂亮寶藏故事屋｜S2","playlist_id":"PLINMOv8dfTHY","playlist_url":"https://www.youtube.com/playlist?list=PLINMOv8dfTHY","play_all_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episode_count":8,"total_minutes_approx":27.5,"episodes":[{"code":"S2EP01","season":2,"episode":1,"title":"小馬的家","youtube_title":"兒童故事｜愛馬仕 小馬的家｜漂亮寶藏故事屋 S2 EP01","youtube_video_id":"lSsymMPiQSk","youtube_url":"https://youtu.be/lSsymMPiQSk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711452","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":4.3},{"code":"S2EP02","season":2,"episode":2,"title":"會唱歌的包包","youtube_title":"兒童故事｜愛馬仕 會唱歌的包包｜漂亮寶藏故事屋 S2 EP02","youtube_video_id":"SrHt49Dc3dg","youtube_url":"https://youtu.be/SrHt49Dc3dg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=SrHt49Dc3dg&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711451","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.3},{"code":"S2EP03","season":2,"episode":3,"title":"生日派對的漂亮方巾","youtube_title":"兒童故事｜愛馬仕 生日派對的漂亮方巾｜漂亮寶藏故事屋 S2 EP03","youtube_video_id":"puyqE016DLU","youtube_url":"https://youtu.be/puyqE016DLU","youtube_in_playlist_url":"https://www.youtube.com/watch?v=puyqE016DLU&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711504","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S2EP04","season":2,"episode":4,"title":"海邊的鍊子寶藏","youtube_title":"兒童故事｜愛馬仕 海邊的鍊子寶藏｜漂亮寶藏故事屋 S2 EP04","youtube_video_id":"eDbPX2UqP60","youtube_url":"https://youtu.be/eDbPX2UqP60","youtube_in_playlist_url":"https://www.youtube.com/watch?v=eDbPX2UqP60&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711424","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S2EP05","season":2,"episode":5,"title":"意外的橘色盒子","youtube_title":"兒童故事｜愛馬仕 意外的橘色盒子｜漂亮寶藏故事屋 S2 EP05","youtube_video_id":"ZfVx4bEwpes","youtube_url":"https://youtu.be/ZfVx4bEwpes","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711482","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S2EP06","season":2,"episode":6,"title":"公主最愛的包包","youtube_title":"兒童故事｜愛馬仕 公主最愛的包包｜漂亮寶藏故事屋 S2 EP06","youtube_video_id":"HyAkqJQlOcM","youtube_url":"https://youtu.be/HyAkqJQlOcM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HyAkqJQlOcM&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711450","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.7},{"code":"S2EP07","season":2,"episode":7,"title":"掉滿地的籃子","youtube_title":"兒童故事｜愛馬仕 掉滿地的籃子｜漂亮寶藏故事屋 S2 EP07","youtube_video_id":"ioN6slXrqws","youtube_url":"https://youtu.be/ioN6slXrqws","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ioN6slXrqws&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711399","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S2EP08","season":2,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜愛馬仕 寶藏屋大回顧｜漂亮寶藏故事屋 S2 EP08","youtube_video_id":"RLCzuwm2pLA","youtube_url":"https://youtu.be/RLCzuwm2pLA","youtube_in_playlist_url":"https://www.youtube.com/watch?v=RLCzuwm2pLA&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711397","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1}],"shorts":[],"status":"完結（8 集）"},{"season":3,"brand_zh":"路易威登","brand_en":"Louis Vuitton","playlist_title":"路易威登 ｜漂亮寶藏故事屋｜S3","playlist_id":"PLCZeBDlOQM8U","playlist_url":"https://www.youtube.com/playlist?list=PLCZeBDlOQM8U","play_all_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episode_count":8,"total_minutes_approx":22.0,"episodes":[{"code":"S3EP01","season":3,"episode":1,"title":"走路去巴黎的小男孩","youtube_title":"兒童故事｜路易威登 走路去巴黎的小男孩｜漂亮寶藏故事屋 S3 EP01","youtube_video_id":"nUJYB1bFLko","youtube_url":"https://youtu.be/nUJYB1bFLko","youtube_in_playlist_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711449","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S3EP02","season":3,"episode":2,"title":"可以疊起來的箱子","youtube_title":"兒童故事｜路易威登 可以疊起來的箱子｜漂亮寶藏故事屋 S3 EP02","youtube_video_id":"ly82akiIcqw","youtube_url":"https://youtu.be/ly82akiIcqw","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ly82akiIcqw&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711423","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S3EP03","season":3,"episode":3,"title":"打不開的神秘鎖","youtube_title":"兒童故事｜路易威登 打不開的神秘鎖｜漂亮寶藏故事屋 S3 EP03","youtube_video_id":"R0-M1m_YWmI","youtube_url":"https://youtu.be/R0-M1m_YWmI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=R0-M1m_YWmI&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711479","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP04","season":3,"episode":4,"title":"棋盤格的秘密","youtube_title":"兒童故事｜路易威登 棋盤格的秘密｜漂亮寶藏故事屋 S3 EP04","youtube_video_id":"barO9-fhM_0","youtube_url":"https://youtu.be/barO9-fhM_0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=barO9-fhM_0&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711503","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.5},{"code":"S3EP05","season":3,"episode":5,"title":"兒子的花花圖案","youtube_title":"兒童故事｜路易威登 兒子的花花圖案｜漂亮寶藏故事屋 S3 EP05","youtube_video_id":"QH_zG8-CZ4E","youtube_url":"https://youtu.be/QH_zG8-CZ4E","youtube_in_playlist_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711448","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP06","season":3,"episode":6,"title":"探險家的床箱子","youtube_title":"兒童故事｜路易威登 探險家的床箱子｜漂亮寶藏故事屋 S3 EP06","youtube_video_id":"5C2fWON4nDg","youtube_url":"https://youtu.be/5C2fWON4nDg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=5C2fWON4nDg&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711481","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP07","season":3,"episode":7,"title":"輕輕的旅行包","youtube_title":"兒童故事｜路易威登 輕輕的旅行包｜漂亮寶藏故事屋 S3 EP07","youtube_video_id":"ft6EbuNr02g","youtube_url":"https://youtu.be/ft6EbuNr02g","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ft6EbuNr02g&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711480","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP08","season":3,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜路易威登 寶藏屋大回顧｜漂亮寶藏故事屋 S3 EP08","youtube_video_id":"hBATP026lfE","youtube_url":"https://youtu.be/hBATP026lfE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=hBATP026lfE&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711398","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8}],"shorts":[],"status":"完結（8 集）"},{"season":4,"brand_zh":"香奈兒","brand_en":"Chanel","playlist_title":"香奈兒 ｜漂亮寶藏故事屋｜S4","playlist_id":"PLekYT-KUbu4w","playlist_url":"https://www.youtube.com/playlist?list=PLekYT-KUbu4w","play_all_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episode_count":8,"total_minutes_approx":25.1,"episodes":[{"code":"S4EP01","season":4,"episode":1,"title":"戴帽子的小女孩","youtube_title":"兒童故事｜香奈兒 戴帽子的小女孩｜漂亮寶藏故事屋 S4 EP01","youtube_video_id":"HCtyGLvwm-M","youtube_url":"https://youtu.be/HCtyGLvwm-M","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886049","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP02","season":4,"episode":2,"title":"舒服的條紋衣","youtube_title":"兒童故事｜香奈兒 舒服的條紋衣｜漂亮寶藏故事屋 S4 EP02","youtube_video_id":"v6bcWXlLgSo","youtube_url":"https://youtu.be/v6bcWXlLgSo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=v6bcWXlLgSo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806885995","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP03","season":4,"episode":3,"title":"小小黑洋裝","youtube_title":"兒童故事｜香奈兒 小小黑洋裝｜漂亮寶藏故事屋 S4 EP03","youtube_video_id":"x28JMa9H1e0","youtube_url":"https://youtu.be/x28JMa9H1e0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=x28JMa9H1e0&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886711","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP04","season":4,"episode":4,"title":"5號香水瓶","youtube_title":"兒童故事｜香奈兒 5號香水瓶｜漂亮寶藏故事屋 S4 EP04","youtube_video_id":"mPdzBsNCoVI","youtube_url":"https://youtu.be/mPdzBsNCoVI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=mPdzBsNCoVI&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886595","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP05","season":4,"episode":5,"title":"菱格紋包包","youtube_title":"兒童故事｜香奈兒 菱格紋包包｜漂亮寶藏故事屋 S4 EP05","youtube_video_id":"3QjkhYC-plY","youtube_url":"https://youtu.be/3QjkhYC-plY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886736","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP06","season":4,"episode":6,"title":"山茶花","youtube_title":"兒童故事｜香奈兒 山茶花｜漂亮寶藏故事屋 S4 EP06","youtube_video_id":"ZJ_6Hg-vLvM","youtube_url":"https://youtu.be/ZJ_6Hg-vLvM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZJ_6Hg-vLvM&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886653","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP07","season":4,"episode":7,"title":"兩個C","youtube_title":"兒童故事｜香奈兒 兩個C｜漂亮寶藏故事屋 S4 EP07","youtube_video_id":"vu_Ar3h2I3c","youtube_url":"https://youtu.be/vu_Ar3h2I3c","youtube_in_playlist_url":"https://www.youtube.com/watch?v=vu_Ar3h2I3c&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888199","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP08","season":4,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜香奈兒 寶藏屋大回顧｜漂亮寶藏故事屋 S4 EP08","youtube_video_id":"MxH_EN5TqGo","youtube_url":"https://youtu.be/MxH_EN5TqGo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=MxH_EN5TqGo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888145","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4}],"shorts":[],"status":"完結（8 集）"},{"season":5,"brand_zh":"蒂芙尼","brand_en":"Tiffany & Co.","playlist_title":"蒂芙尼 ｜漂亮寶藏故事屋｜S5","playlist_id":"PLRAD3Y6eyv2A","playlist_url":"https://www.youtube.com/playlist?list=PLRAD3Y6eyv2A","play_all_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","episode_count":1,"total_minutes_approx":3.5,"episodes":[{"code":"S5EP01","season":5,"episode":1,"title":"知更鳥蛋的小藍盒","youtube_title":"兒童故事｜蒂芙尼 知更鳥蛋的小藍盒｜漂亮寶藏故事屋 S5 EP01","youtube_video_id":"d8RA_lYmG9k","youtube_url":"https://youtu.be/d8RA_lYmG9k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","apple_episode_url":null,"spotify_episode_url":null,"podcast_status":"尚未上 Podcast","duration_min":3.5}],"shorts":[{"video_id":"du11nFo2nX0","title":"蒂芙尼小藍盒：空盒子竟然不賣？#Shorts","url":"https://youtube.com/shorts/du11nFo2nX0","duration_sec":35}],"status":"連載中（目前 1 集，未上 Podcast）"}],"bedtime_quick_start_sets":[{"label":"卡地亞 S1 EP01–EP03","minutes":14.8,"start_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episodes":["S1EP01","S1EP02","S1EP03"],"titles":["會飛的手錶","三個手牽手的小圓圈","會魔法的神奇時鐘"]},{"label":"卡地亞 S1 EP05–EP08","minutes":12.9,"start_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","episodes":["S1EP05","S1EP06","S1EP07","S1EP08"],"titles":["彩色的寶石水果園","用小螺絲鎖住的愛","變身手環的小釘子","裝滿驚喜的紅色小盒子"]},{"label":"愛馬仕 S2 EP01–EP03","minutes":13.0,"start_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episodes":["S2EP01","S2EP02","S2EP03"],"titles":["小馬的家","會唱歌的包包","生日派對的漂亮方巾"]},{"label":"愛馬仕 S2 EP05–EP08","minutes":11.5,"start_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","episodes":["S2EP05","S2EP06","S2EP07","S2EP08"],"titles":["意外的橘色盒子","公主最愛的包包","掉滿地的籃子","寶藏屋大回顧"]},{"label":"路易威登 S3 EP01–EP04","minutes":11.2,"start_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episodes":["S3EP01","S3EP02","S3EP03","S3EP04"],"titles":["走路去巴黎的小男孩","可以疊起來的箱子","打不開的神秘鎖","棋盤格的秘密"]},{"label":"路易威登 S3 EP05–EP08","minutes":10.8,"start_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","episodes":["S3EP05","S3EP06","S3EP07","S3EP08"],"titles":["兒子的花花圖案","探險家的床箱子","輕輕的旅行包","寶藏屋大回顧"]},{"label":"香奈兒 S4 EP01–EP04","minutes":12.4,"start_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episodes":["S4EP01","S4EP02","S4EP03","S4EP04"],"titles":["戴帽子的小女孩","舒服的條紋衣","小小黑洋裝","5號香水瓶"]},{"label":"香奈兒 S4 EP05–EP08","minutes":12.7,"start_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","episodes":["S4EP05","S4EP06","S4EP07","S4EP08"],"titles":["菱格紋包包","山茶花","兩個C","寶藏屋大回顧"]}],"totals":{"long_episodes":33,"on_podcast":32,"shorts_listed":1},"missing":["所有單集 spotify_episode_url（未取得 open.spotify.com 單集網址）","S5EP01 apple_episode_url／Podcast（尚未上架）","S5EP01 duration_min 為 YouTube 212 秒換算的近似值"],"bedtime_quick_start_note":"每集約 2.5–6 分鐘；每組 3–4 集、總長 10–15 分鐘。start_url 在該季播放清單內自動連播，聽完該組後可手動暫停。S1EP04、S2EP04 未列入快速組，但仍在整季播放清單中。"};
 
     let catalog = null;
     let currentSetIndex = 0;
 
-    // Theme handling
     function getPreferredTheme() {
       const saved = localStorage.getItem('theme');
       if (saved) return saved;
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    function setTheme(theme) {
+    function applyTheme(theme, saveToStorage = false) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
+      if (saveToStorage) {
+        localStorage.setItem('theme', theme);
+      }
     }
 
     function toggleTheme() {
       const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
-      setTheme(current === 'dark' ? 'light' : 'dark');
+      const newTheme = current === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme, true);
     }
 
-    // Initialize theme
-    setTheme(getPreferredTheme());
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved) {
+        applyTheme(saved);
+      }
+    })();
 
-    // Tip toggle
     function toggleTip(btn) {
       const content = btn.nextElementSibling;
       const isOpen = btn.classList.toggle('open');
@@ -703,27 +980,32 @@
       btn.setAttribute('aria-expanded', isOpen);
     }
 
-    // Get bedtime set based on Taipei weekday
-    function getTodaySetIndex() {
+    function getTodaySetIndex(setsLength) {
       const taipeiTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' });
       const taipeiDate = new Date(taipeiTime);
-      const day = taipeiDate.getDay(); // 0=Sun, 1=Mon, ...
-      // Map days to sets (0-7 for 8 sets)
-      const dayToSet = [0, 1, 2, 3, 4, 5, 6, 7];
-      return dayToSet[day] || 0;
+      const startOfYear = new Date(taipeiDate.getFullYear(), 0, 0);
+      const diff = taipeiDate - startOfYear;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayOfYear = Math.floor(diff / oneDay);
+      return dayOfYear % setsLength;
     }
 
-    // Render hero card
     function renderHeroCard() {
       if (!catalog || !catalog.bedtime_quick_start_sets) return;
 
       const sets = catalog.bedtime_quick_start_sets;
       const set = sets[currentSetIndex];
       const heroCard = document.getElementById('heroCard');
+      const durationText = Math.round(set.minutes);
 
       heroCard.innerHTML = `
-        <div class="hero-label">每晚自動推薦</div>
-        <div class="hero-title">今晚連播 10 分鐘</div>
+        <div class="hero-divider">
+          <div class="hero-divider-line"></div>
+          <svg class="sparkle-icon" viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--accent)"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          <div class="hero-divider-line"></div>
+        </div>
+        <div class="hero-label">今晚的睡前故事</div>
+        <div class="hero-title">今晚的睡前故事｜約 ${durationText} 分鐘</div>
         <div class="hero-set-name">${set.label}</div>
         <div class="hero-episodes">${set.titles.join('、')}</div>
         <div class="hero-duration">共約 ${set.minutes.toFixed(1)} 分鐘</div>
@@ -738,7 +1020,7 @@
               用 Spotify 聽
             </a>
             <a href="${catalog.links.apple_podcasts_tw}" target="_blank" rel="noopener" class="btn-secondary">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034zM11.52 5.8c2.26.164 4.164 1.476 5.112 3.52.264.564.408 1.045.528 1.74.084.472.084 1.46.004 1.9-.176.962-.472 1.6-1.136 2.457-.312.4-.3.4-.244.5.052.09 1.016 2.44 1.436 3.5.36.903.464 1.14.584 1.343.09.152.09.17.012.254-.06.067-.16.095-.312.095-.234 0-.46-.05-.6-.134-.09-.054-.48-.6-.9-1.26-.95-1.5-1.388-2.126-1.5-2.178-.075-.03-.11-.03-.184.012-.05.03-.208.14-.353.247-1.044.75-2.14 1.08-3.408 1.03-2.1-.082-3.945-1.19-5.032-3.023-.816-1.372-1.044-3.1-.62-4.68.69-2.567 2.9-4.407 5.564-4.63.324-.027.728-.023 1.048.007zm-.508 1.667c-1.076.18-2.028.724-2.72 1.552-.868 1.04-1.233 2.42-1.012 3.84.244 1.572 1.212 2.86 2.624 3.5.72.32 1.336.44 2.14.414 1.556-.05 2.94-.86 3.74-2.192.396-.658.6-1.288.692-2.14.064-.575.004-1.368-.14-1.888-.424-1.5-1.624-2.68-3.14-3.08-.436-.116-1.388-.116-2.012-.043l-.172.037zm.996 2.252c.812.2 1.46.812 1.728 1.628.108.332.108 1.04 0 1.396-.232.76-.856 1.388-1.632 1.636-.264.084-.376.096-.816.096-.46 0-.544-.012-.848-.108-.64-.204-1.148-.62-1.46-1.192-.208-.38-.284-.672-.296-1.148-.012-.46.056-.816.236-1.188.308-.636.896-1.12 1.592-1.308.332-.09.86-.09 1.172-.007a4.65 4.65 0 01.324.195zm-.884.796a1.07 1.07 0 00-.656.464c-.108.192-.168.372-.192.568-.024.22.012.472.096.68.168.408.552.72.996.804.172.032.364.012.544-.056.436-.164.736-.556.804-1.044.024-.168.004-.472-.04-.636-.168-.6-.712-.96-1.3-.88-.096.012-.204.04-.252.1z"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>
               用 Apple Podcasts 聽
             </a>
           </div>
@@ -753,7 +1035,6 @@
       renderHeroCard();
     }
 
-    // Render season tabs and content
     function renderSeasons() {
       if (!catalog || !catalog.seasons) return;
 
@@ -764,7 +1045,6 @@
       contentContainer.innerHTML = '';
 
       catalog.seasons.forEach((season, index) => {
-        // Create tab
         const tab = document.createElement('button');
         tab.className = 'season-tab' + (index === 0 ? ' active' : '');
         tab.setAttribute('role', 'tab');
@@ -773,36 +1053,60 @@
         tab.onclick = () => switchSeason(index);
         tabsContainer.appendChild(tab);
 
-        // Create panel
         const panel = document.createElement('div');
-        panel.className = 'season-panel' + (index === 0 ? ' active' : '');
+        panel.className = `season-panel season-${season.season}` + (index === 0 ? ' active' : '');
         panel.setAttribute('role', 'tabpanel');
         panel.id = `season-${season.season}`;
 
-        // Season summary
+        const statusText = season.status || '';
+        const statusBadgeHtml = statusText ? `<span class="status-badge">${statusText}</span>` : '';
+
         const summaryHtml = `
           <div class="season-summary">
-            <div class="season-summary-title">S${season.season} ${season.brand_zh}</div>
+            <div class="season-summary-header">
+              <div class="season-summary-title">S${season.season} ${season.brand_zh}</div>
+              ${statusBadgeHtml}
+            </div>
             <div class="season-summary-info">${season.episode_count} 集，共約 ${season.total_minutes_approx.toFixed(0)} 分鐘</div>
             <a href="${season.play_all_url}" target="_blank" rel="noopener" class="btn-season-play">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               整季連播
             </a>
+            ${renderShorts(season.shorts)}
           </div>
         `;
 
-        // Episode list
         const episodesHtml = season.episodes.map(ep => {
           const thumbUrl = `https://i.ytimg.com/vi/${ep.youtube_video_id}/mqdefault.jpg`;
           const isPodcastReady = ep.podcast_status && ep.podcast_status.includes('已上架');
+          
+          const spotifyBtn = isPodcastReady 
+            ? `<a href="${catalog.links.spotify_show}" target="_blank" rel="noopener" class="btn-episode btn-spotify">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                Spotify
+              </a>`
+            : `<span class="btn-episode btn-spotify disabled" aria-disabled="true">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                即將上架
+              </span>`;
+
+          const appleBtn = (isPodcastReady && ep.apple_episode_url)
+            ? `<a href="${ep.apple_episode_url}" target="_blank" rel="noopener" class="btn-episode btn-apple">
+                <svg viewBox="0 0 24 24"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>
+                Apple
+              </a>`
+            : `<span class="btn-episode btn-apple disabled" aria-disabled="true">
+                <svg viewBox="0 0 24 24"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>
+                即將上架
+              </span>`;
           
           return `
             <div class="episode-card">
               <div class="episode-thumb">
                 <img src="${thumbUrl}" alt="${ep.title}" loading="lazy" onerror="this.style.display='none'">
+                <span class="episode-badge">${ep.code}</span>
               </div>
               <div class="episode-info">
-                <div class="episode-code">${ep.code}</div>
                 <div class="episode-title">${ep.title}</div>
                 <div class="episode-duration">約 ${ep.duration_min.toFixed(1)} 分鐘</div>
                 <div class="episode-buttons">
@@ -810,14 +1114,8 @@
                     <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                     YouTube
                   </a>
-                  <a href="${isPodcastReady ? catalog.links.spotify_show : '#'}" target="${isPodcastReady ? '_blank' : ''}" rel="noopener" class="btn-episode btn-spotify ${isPodcastReady ? '' : 'disabled'}">
-                    <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                    ${isPodcastReady ? 'Spotify' : '即將上架'}
-                  </a>
-                  <a href="${isPodcastReady && ep.apple_episode_url ? ep.apple_episode_url : '#'}" target="${isPodcastReady && ep.apple_episode_url ? '_blank' : ''}" rel="noopener" class="btn-episode btn-apple ${isPodcastReady && ep.apple_episode_url ? '' : 'disabled'}">
-                    <svg viewBox="0 0 24 24"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>
-                    ${isPodcastReady && ep.apple_episode_url ? 'Apple' : '即將上架'}
-                  </a>
+                  ${spotifyBtn}
+                  ${appleBtn}
                 </div>
               </div>
             </div>
@@ -827,6 +1125,26 @@
         panel.innerHTML = summaryHtml + `<div class="episode-list">${episodesHtml}</div>`;
         contentContainer.appendChild(panel);
       });
+    }
+
+    function renderShorts(shorts) {
+      if (!shorts || shorts.length === 0) return '';
+      
+      const shortsHtml = shorts.map(short => `
+        <div class="short-item">
+          <a href="${short.url}" target="_blank" rel="noopener" class="short-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z"/></svg>
+            ${short.title}
+          </a>
+        </div>
+      `).join('');
+
+      return `
+        <div class="shorts-section">
+          <div class="shorts-title">Shorts 短影音</div>
+          ${shortsHtml}
+        </div>
+      `;
     }
 
     function switchSeason(index) {
@@ -843,10 +1161,8 @@
       });
     }
 
-    // Load catalog
     async function loadCatalog() {
       try {
-        // Try loading from JSON file first
         const response = await fetch('data/catalog_all_seasons.json');
         if (response.ok) {
           catalog = await response.json();
@@ -854,7 +1170,6 @@
           throw new Error('Failed to fetch catalog');
         }
       } catch (e) {
-        // Fall back to embedded catalog
         if (EMBEDDED_CATALOG) {
           catalog = EMBEDDED_CATALOG;
         } else {
@@ -863,12 +1178,11 @@
         }
       }
 
-      currentSetIndex = getTodaySetIndex() % (catalog.bedtime_quick_start_sets?.length || 1);
+      currentSetIndex = getTodaySetIndex(catalog.bedtime_quick_start_sets?.length || 1);
       renderHeroCard();
       renderSeasons();
     }
 
-    // Initialize
     loadCatalog();
   </script>
 </body>
