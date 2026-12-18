@@ -28,6 +28,7 @@ BRAND_NAME = "漂亮寶藏故事屋"
 SLOGAN = "美，藏在每一個故事裡"
 DESCRIPTION = "漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，一集三分鐘左右。用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼背後的歷史改編，在 YouTube、Spotify、Apple Podcasts 收聽。"
 OG_IMAGE_URL = "https://yt3.googleusercontent.com/lM9Dtbq_XF96N-N0feT8X82WhPiAU2QX_Nuj07ZSDA4OjoyfWrWj-qaabe-scm1wbn7nVmqy7jM=s900-c-k-c0x00ffffff-no-rj"
+GOOGLE_SITE_VERIFICATION = "4hScjPt4KIOhf84XGor0XzyCMqjho1Mg-jMj9Dv7e3A"
 
 
 def load_catalog(repo_root: Path) -> dict:
@@ -562,6 +563,7 @@ def update_index_html(repo_root: Path, catalog: dict, jsonld: str, static_catalo
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2A2024" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
+  <meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}" />
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="{SITE_URL}/">
@@ -788,6 +790,35 @@ def verify_no_emoji(repo_root: Path) -> list:
     return issues
 
 
+def verify_google_verification(repo_root: Path) -> list:
+    """驗證 google-site-verification meta tag 存在且正確"""
+    issues = []
+    html_path = repo_root / "index.html"
+    
+    if not html_path.exists():
+        issues.append("index.html 不存在")
+        return issues
+    
+    with open(html_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    
+    expected_tag = f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}" />'
+    
+    if expected_tag not in content:
+        verification_pattern = r'<meta\s+name="google-site-verification"[^>]*/?>'
+        match = re.search(verification_pattern, content)
+        if match:
+            issues.append(
+                f"google-site-verification tag 存在但內容不正確\n"
+                f"    目前：{match.group()}\n"
+                f"    預期：{expected_tag}"
+            )
+        else:
+            issues.append(f"缺少 google-site-verification meta tag")
+    
+    return issues
+
+
 def main():
     script_dir = Path(__file__).parent
     repo_root = script_dir.parent
@@ -849,6 +880,14 @@ def main():
             print(f"  - {issue}")
     else:
         print("Emoji 檢查通過")
+    
+    gsc_issues = verify_google_verification(repo_root)
+    if gsc_issues:
+        print("警告：Google Search Console 驗證問題：")
+        for issue in gsc_issues:
+            print(f"  - {issue}")
+    else:
+        print("Google Search Console 驗證 tag 檢查通過")
     
     seasons = catalog.get("seasons", [])
     total_episodes = sum(s.get("episode_count", 0) for s in seasons)
