@@ -5,8 +5,8 @@ sync_seo.py - 為《漂亮寶藏故事屋》生成所有 SEO 靜態頁面
 生成內容：
 - 5 個季頁 (/seasons/s1/ .. /seasons/s5/)
 - 33 個單集頁 (/stories/s1ep01/ .. /stories/s5ep01/)
-- 3 個情境指南頁 (/guides/)
-- sitemap.xml
+- 8 個情境指南頁 (/guides/)
+- sitemap.xml (49 URLs)
 - llms.txt 和 llms-full.txt
 - 更新 index.html 中的內嵌目錄與導航連結
 
@@ -24,6 +24,7 @@ from html import escape
 
 SITE_URL = "https://treasure-stories-tw.pages.dev"
 GOOGLE_VERIFICATION = "4hScjPt4KIOhf84XGor0XzyCMqjho1Mg-jMj9Dv7e3A"
+OG_IMAGE_BASE = f"{SITE_URL}/assets/og"
 
 SEASON_PALETTES = {
     1: {"bg": "#FFF9F5", "border": "#E8B4B8", "primary": "#8E3B46", "dark_bg": "#3D2830", "dark_border": "#6B4048"},
@@ -32,6 +33,17 @@ SEASON_PALETTES = {
     4: {"bg": "#FAF8F5", "border": "#2B2826", "primary": "#2B2826", "dark_bg": "#2E2C2A", "dark_border": "#5A5856"},
     5: {"bg": "#FFFDF9", "border": "#81D8D0", "primary": "#1D5F5B", "dark_bg": "#252E2D", "dark_border": "#4A8A86"},
 }
+
+ALL_GUIDES = [
+    {"slug": "bedtime-playlists", "name": "睡前故事組合"},
+    {"slug": "screen-free-bedtime", "name": "無螢幕睡前指南"},
+    {"slug": "brand-history-for-kids", "name": "品牌歷史故事"},
+    {"slug": "3-year-old-bedtime-stories", "name": "3 歲睡前故事"},
+    {"slug": "4-to-6-bedtime-stories", "name": "4 到 6 歲睡前故事"},
+    {"slug": "car-ride-kids-stories", "name": "搭車聽的故事"},
+    {"slug": "kids-podcast-3-to-6", "name": "幼兒 Podcast 推薦"},
+    {"slug": "kids-history-biography-stories", "name": "兒童歷史人物故事"},
+]
 
 
 def load_data(repo_root: Path):
@@ -316,12 +328,54 @@ def get_common_head_styles():
     .playlist-title { font-weight: 600; color: var(--card-text); margin-bottom: 4px; }
     .playlist-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
     .playlist-eps { font-size: 0.9rem; color: var(--card-text); margin-bottom: 12px; }
+    .guide-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .guide-nav-title {
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .guide-nav a {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .guide-nav a:hover { border-color: var(--primary); text-decoration: none; }
+    .guide-nav a.active { background: var(--primary); color: var(--cta-text); border-color: var(--primary); }
+    .download-section {
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: center;
+    }
+    .download-section img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
     '''
 
 
 def get_common_head(title: str, description: str, canonical: str, og_image: str = None):
     """Generate common <head> content"""
-    og_img = og_image or f"{SITE_URL}/og-image.png"
+    og_img = og_image or f"{OG_IMAGE_BASE}/home.png"
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -335,6 +389,8 @@ def get_common_head(title: str, description: str, canonical: str, og_image: str 
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{og_img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="漂亮寶藏故事屋">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{escape(title)}">
@@ -365,6 +421,38 @@ def get_breadcrumb_jsonld(items: list) -> str:
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": list_items
+    }, ensure_ascii=False)
+
+
+def get_article_faqpage_jsonld(title: str, description: str, url: str, faqs: list) -> str:
+    """Generate Article + FAQPage JSON-LD"""
+    faq_items = []
+    for faq in faqs:
+        faq_items.append({
+            "@type": "Question",
+            "name": faq["q"],
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq["a"]
+            }
+        })
+    
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": title,
+                "description": description,
+                "url": url,
+                "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"},
+                "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": faq_items
+            }
+        ]
     }, ensure_ascii=False)
 
 
@@ -407,8 +495,24 @@ def get_podcast_episode_jsonld(ep: dict, catalog_ep: dict, season: dict) -> str:
     }, ensure_ascii=False)
 
 
+def get_guide_nav_html(current_slug: str) -> str:
+    """Generate navigation between all guide pages"""
+    links = []
+    for guide in ALL_GUIDES:
+        active_class = ' class="active"' if guide["slug"] == current_slug else ''
+        links.append(f'<a href="/guides/{guide["slug"]}/"{active_class}>{guide["name"]}</a>')
+    
+    return f'''
+    <nav class="guide-nav">
+      <div class="guide-nav-title">更多家長指南</div>
+      {" ".join(links)}
+    </nav>'''
+
+
 def get_footer_nav(catalog: dict) -> str:
     """Generate footer navigation HTML"""
+    guide_links = " ".join([f'<a href="/guides/{g["slug"]}/">{g["name"]}</a>' for g in ALL_GUIDES])
+    
     return f'''
   <footer class="footer-nav container">
     <div class="footer-links">
@@ -419,10 +523,8 @@ def get_footer_nav(catalog: dict) -> str:
       <a href="/seasons/s4/">S4 香奈兒</a>
       <a href="/seasons/s5/">S5 蒂芙尼</a>
     </div>
-    <div class="footer-links">
-      <a href="/guides/bedtime-playlists/">睡前故事組合</a>
-      <a href="/guides/screen-free-bedtime/">無螢幕睡前指南</a>
-      <a href="/guides/brand-history-for-kids/">品牌歷史故事</a>
+    <div class="footer-links" style="font-size:0.85rem;">
+      {guide_links}
     </div>
     <div class="footer-links">
       <a href="{catalog['links']['youtube_channel']}" target="_blank" rel="noopener">YouTube</a>
@@ -444,13 +546,13 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
     title = f"S{season_num} {brand_zh}｜漂亮寶藏故事屋"
     description = f"漂亮寶藏故事屋 S{season_num} {brand_zh}（{brand_en}）系列，共 {season['episode_count']} 集睡前故事，適合 3-6 歲孩子收聽。在 YouTube、Spotify、Apple Podcasts 收聽。"
     canonical = f"{SITE_URL}/seasons/s{season_num}/"
+    og_image = f"{OG_IMAGE_BASE}/s{season_num}.png"
     
     breadcrumb_items = [
         {"name": "首頁", "url": SITE_URL},
         {"name": f"S{season_num} {brand_zh}", "url": canonical}
     ]
     
-    # Episode list HTML
     episodes_html = ""
     for ep in season["episodes"]:
         code = ep["code"].lower()
@@ -465,8 +567,7 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
           </div>
         </a>'''
     
-    # Page content
-    html = f'''{get_common_head(title, description, canonical)}
+    html = f'''{get_common_head(title, description, canonical, og_image)}
 <body>
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
@@ -506,7 +607,6 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
 </body>
 </html>'''
     
-    # Write file
     output_dir = repo_root / "seasons" / f"s{season_num}"
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(html, encoding="utf-8")
@@ -521,7 +621,7 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
     title = f"{ep_data['title']}｜S{season_num} {ep_data['brand_zh']}｜漂亮寶藏故事屋"
     description = ep_data.get("synopsis", f"漂亮寶藏故事屋 {code} {ep_data['title']}，約 {catalog_ep['duration_min']:.1f} 分鐘，適合 3-6 歲孩子的睡前小故事。")[:160]
     canonical = f"{SITE_URL}/stories/{code_lower}/"
-    og_image = f"https://i.ytimg.com/vi/{catalog_ep['youtube_video_id']}/hqdefault.jpg"
+    og_image = f"{OG_IMAGE_BASE}/s{season_num}.png"
     
     breadcrumb_items = [
         {"name": "首頁", "url": SITE_URL},
@@ -529,7 +629,6 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
         {"name": ep_data["title"], "url": canonical}
     ]
     
-    # Navigation to prev/next
     all_episodes = []
     for s in catalog["seasons"]:
         for e in s["episodes"]:
@@ -539,7 +638,6 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
     prev_ep = all_episodes[current_idx - 1] if current_idx > 0 else None
     next_ep = all_episodes[current_idx + 1] if current_idx < len(all_episodes) - 1 else None
     
-    # Bedtime prompts HTML
     prompts = ep_data.get("bedtime_prompts", [])
     prompts_html = ""
     if prompts:
@@ -550,12 +648,10 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
       <ul>{prompts_li}</ul>
     </div>'''
     
-    # Listen buttons
     podcast_ready = catalog_ep.get("podcast_status", "").startswith("已上架")
     spotify_btn = f'<a href="{catalog["links"]["spotify_show"]}" target="_blank" rel="noopener" class="btn btn-secondary">Spotify</a>' if podcast_ready else ''
     apple_btn = f'<a href="{catalog_ep["apple_episode_url"]}" target="_blank" rel="noopener" class="btn btn-secondary">Apple Podcasts</a>' if catalog_ep.get("apple_episode_url") else ''
     
-    # Nav buttons
     prev_btn = f'<a href="/stories/{prev_ep["code"].lower()}/" class="nav-btn"><span class="nav-btn-label">上一集</span>{escape(prev_ep["title"])}</a>' if prev_ep else '<span></span>'
     next_btn = f'<a href="/stories/{next_ep["code"].lower()}/" class="nav-btn"><span class="nav-btn-label">下一集</span>{escape(next_ep["title"])}</a>' if next_ep else '<span></span>'
     
@@ -620,7 +716,6 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
 </body>
 </html>'''
     
-    # Write file
     output_dir = repo_root / "stories" / code_lower
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(html, encoding="utf-8")
@@ -637,7 +732,6 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
         {"name": "睡前故事組合", "url": canonical}
     ]
     
-    # Playlist cards HTML
     playlists_html = ""
     for playlist in catalog.get("bedtime_quick_start_sets", []):
         eps_links = []
@@ -654,6 +748,14 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
       <a href="{playlist["start_url"]}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
     </div>'''
     
+    download_section = f'''
+    <section class="download-section">
+      <h2 style="font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
+      <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;">
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
+      <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" class="btn btn-primary">下載每週睡前故事表</a>
+    </section>'''
+    
     html = f'''{get_common_head(title, description, canonical)}
 <body>
   <main class="container">
@@ -666,11 +768,15 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
       <p class="page-subtitle">每組 3-4 集、約 10-15 分鐘，聽完一組就能安心睡覺</p>
     </header>
     
+    {get_guide_nav_html("bedtime-playlists")}
+    
     <section class="guide-section">
       <p style="margin-bottom:20px;">漂亮寶藏故事屋的每一集約 3 分鐘，以下是我們精選的睡前故事組合，讓你不用煩惱今晚要聽什麼。點擊播放後會自動連播，聽完一組後暫停就好。</p>
       
       {playlists_html}
     </section>
+    
+    {download_section}
     
     <section class="guide-section">
       <h2>睡前故事小提醒</h2>
@@ -705,7 +811,6 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
         {"name": "無螢幕睡前指南", "url": canonical}
     ]
     
-    # Sample episodes for recommendations
     sample_eps = ["S1EP01", "S2EP01", "S3EP01", "S4EP01"]
     sample_links = []
     for code in sample_eps:
@@ -723,6 +828,8 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
       <h1 class="page-title">3 到 6 歲無螢幕睡前故事指南</h1>
       <p class="page-subtitle">用聲音打造溫暖的睡前時光</p>
     </header>
+    
+    {get_guide_nav_html("screen-free-bedtime")}
     
     <section class="card">
       <h2 style="font-size:1rem;color:var(--primary);margin-bottom:12px;">什麼是無螢幕故事時間？</h2>
@@ -809,7 +916,6 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
         {"name": "品牌歷史故事", "url": canonical}
     ]
     
-    # Season cards
     seasons_html = ""
     brand_descriptions = {
         1: "從「會飛的手錶」到「紅色小盒子」，講述路易卡地爾如何為飛行家朋友設計腕錶、三個手牽手的圓圈怎麼變成經典戒指、會魔法的時鐘是什麼樣子。",
@@ -844,6 +950,8 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
       <h1 class="page-title">給孩子的 5 個經典品牌歷史故事</h1>
       <p class="page-subtitle">美，藏在每一個故事裡</p>
     </header>
+    
+    {get_guide_nav_html("brand-history-for-kids")}
     
     <section class="card">
       <p>漂亮寶藏故事屋把卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼背後的真實歷史，改編成 3-6 歲孩子也能聽懂的睡前故事。</p>
@@ -882,15 +990,504 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
     (output_dir / "index.html").write_text(html, encoding="utf-8")
 
 
+def generate_guide_3_year_old(catalog: dict, story_guides: dict, repo_root: Path):
+    """Generate 3-year-old bedtime stories guide page"""
+    title = "3 歲睡前故事推薦｜3 分鐘短篇睡前故事｜漂亮寶藏故事屋"
+    description = "精選適合 3 歲孩子的睡前故事，每集約 3 分鐘的短篇故事，溫和的節奏與簡單的情節，幫助幼兒放鬆入睡。"
+    canonical = f"{SITE_URL}/guides/3-year-old-bedtime-stories/"
+    
+    breadcrumb_items = [
+        {"name": "首頁", "url": SITE_URL},
+        {"name": "3 歲睡前故事", "url": canonical}
+    ]
+    
+    recommended_codes = ["S1EP01", "S1EP04", "S2EP05", "S3EP04", "S4EP06"]
+    recommended_html = ""
+    for code in recommended_codes:
+        guide = story_guides.get(code, {})
+        for season in catalog["seasons"]:
+            for ep in season["episodes"]:
+                if ep["code"] == code:
+                    thumb_url = f"https://i.ytimg.com/vi/{ep['youtube_video_id']}/mqdefault.jpg"
+                    recommended_html += f'''
+        <a href="/stories/{code.lower()}/" class="episode-link">
+          <img src="{thumb_url}" alt="{escape(guide.get('title', ep['title']))}" class="episode-thumb" loading="lazy">
+          <div class="episode-info">
+            <div class="episode-code">{code}｜約 {ep['duration_min']:.0f} 分鐘</div>
+            <div class="episode-title">{escape(guide.get('title', ep['title']))}</div>
+          </div>
+        </a>'''
+    
+    faqs = [
+        {"q": "3 歲的孩子聽得懂這些故事嗎？", "a": "我們的故事用簡單的詞彙和具體的畫面描述，像是「會飛的手錶」「小馬的家」這樣的概念，3 歲孩子很容易理解和記住。"},
+        {"q": "每集 3 分鐘會不會太短？", "a": "3 歲孩子的專注力約 5-10 分鐘，3 分鐘的短篇故事剛好能聽完整個情節，不會因為太長而分心或坐不住。"},
+        {"q": "睡前應該聽幾集比較好？", "a": "建議從 1-2 集開始，觀察孩子的反應。如果孩子還想聽，可以慢慢增加到 3 集（約 10 分鐘）。"},
+        {"q": "3 歲適合聽哪幾集？", "a": "建議從動物或簡單物品相關的故事開始，像是「珠寶店裡的小豹」「小馬的家」「山茶花」等，情節溫和、節奏舒緩。"}
+    ]
+    
+    faqs_html = ""
+    for faq in faqs:
+        faqs_html += f'''
+      <div class="faq-item">
+        <div class="faq-q">{faq["q"]}</div>
+        <div class="faq-a">{faq["a"]}</div>
+      </div>'''
+    
+    html = f'''{get_common_head(title, description, canonical)}
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導航">
+      <a href="/">首頁</a> &gt; 3 歲睡前故事
+    </nav>
+    
+    <header class="page-header">
+      <h1 class="page-title">3 歲睡前故事推薦</h1>
+      <p class="page-subtitle">3 分鐘短篇睡前故事，溫和節奏幫助幼兒入睡</p>
+    </header>
+    
+    {get_guide_nav_html("3-year-old-bedtime-stories")}
+    
+    <section class="card">
+      <p>3 歲的孩子開始喜歡聽故事，但專注力還在發展中。漂亮寶藏故事屋的每一集約 3 分鐘，用溫和的聲音、簡單的情節，幫助 3 歲孩子建立睡前聽故事的習慣。</p>
+    </section>
+    
+    <section class="guide-section">
+      <h2>3 歲適合聽哪幾集？</h2>
+      <p style="margin-bottom:16px;">以下是我們特別推薦給 3 歲孩子的入門故事，節奏溫和、情節簡單：</p>
+      <div class="episode-list">
+        {recommended_html}
+      </div>
+    </section>
+    
+    <section class="guide-section">
+      <h2>給 3 歲孩子家長的建議</h2>
+      <div class="card">
+        <ul style="padding-left:20px;color:var(--text-muted);">
+          <li style="margin-bottom:8px;">睡前 10-15 分鐘開始播放，讓孩子躺在床上</li>
+          <li style="margin-bottom:8px;">把螢幕蓋起來或轉向牆壁，專注用聽的</li>
+          <li style="margin-bottom:8px;">聽完一集後問孩子「你最喜歡故事裡的什麼？」</li>
+          <li style="margin-bottom:8px;">固定時間播放，幫助建立睡前儀式</li>
+        </ul>
+      </div>
+    </section>
+    
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      {faqs_html}
+    </section>
+    
+    <div class="btn-group" style="justify-content:center;">
+      <a href="/guides/bedtime-playlists/" class="btn btn-primary">查看睡前故事組合</a>
+      <a href="{catalog['links']['youtube_channel']}" target="_blank" rel="noopener" class="btn btn-secondary">YouTube 頻道</a>
+    </div>
+  </main>
+  
+  {get_footer_nav(catalog)}
+  
+  <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+</body>
+</html>'''
+    
+    output_dir = repo_root / "guides" / "3-year-old-bedtime-stories"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
+    """Generate 4-6 year old bedtime stories guide page"""
+    title = "4 到 6 歲睡前故事推薦｜繁體中文短篇睡前故事｜漂亮寶藏故事屋"
+    description = "精選適合 4 歲、5 歲、6 歲孩子的繁體中文睡前故事，分齡推薦、每集約 3 分鐘，幫助學齡前兒童在故事中學習與放鬆。"
+    canonical = f"{SITE_URL}/guides/4-to-6-bedtime-stories/"
+    
+    breadcrumb_items = [
+        {"name": "首頁", "url": SITE_URL},
+        {"name": "4 到 6 歲睡前故事", "url": canonical}
+    ]
+    
+    age_recommendations = {
+        4: {"codes": ["S1EP02", "S2EP02", "S3EP01"], "desc": "4 歲的孩子開始理解因果關係，推薦有簡單邏輯的故事"},
+        5: {"codes": ["S1EP03", "S2EP07", "S4EP03"], "desc": "5 歲孩子好奇心旺盛，推薦有趣味知識的故事"},
+        6: {"codes": ["S3EP03", "S4EP05", "S4EP07"], "desc": "6 歲孩子即將上小學，推薦有更多細節的故事"}
+    }
+    
+    age_sections_html = ""
+    for age, rec in age_recommendations.items():
+        eps_html = ""
+        for code in rec["codes"]:
+            guide = story_guides.get(code, {})
+            for season in catalog["seasons"]:
+                for ep in season["episodes"]:
+                    if ep["code"] == code:
+                        eps_html += f'<a href="/stories/{code.lower()}/" class="btn btn-secondary" style="font-size:0.85rem;">{guide.get("title", ep["title"])}</a> '
+        
+        age_sections_html += f'''
+    <div class="card">
+      <h3 style="color:var(--primary);margin-bottom:8px;">{age} 歲睡前故事推薦</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">{rec["desc"]}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        {eps_html}
+      </div>
+    </div>'''
+    
+    faqs = [
+        {"q": "4 歲和 6 歲聽的故事有什麼不同？", "a": "4 歲適合節奏較慢、情節簡單的故事；6 歲可以聽有更多細節和小知識的故事。但每個孩子發展不同，可以讓孩子自己選喜歡的。"},
+        {"q": "繁體中文的睡前故事有什麼好處？", "a": "繁體中文故事幫助孩子建立正確的語感和詞彙，睡前聽故事也是親子共讀的好時機。"},
+        {"q": "每晚聽幾集比較好？", "a": "4-6 歲的孩子專注力約 10-15 分鐘，建議每晚 3-4 集（約 10-12 分鐘），可以搭配我們的睡前故事組合自動連播。"}
+    ]
+    
+    faqs_html = ""
+    for faq in faqs:
+        faqs_html += f'''
+      <div class="faq-item">
+        <div class="faq-q">{faq["q"]}</div>
+        <div class="faq-a">{faq["a"]}</div>
+      </div>'''
+    
+    html = f'''{get_common_head(title, description, canonical)}
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導航">
+      <a href="/">首頁</a> &gt; 4 到 6 歲睡前故事
+    </nav>
+    
+    <header class="page-header">
+      <h1 class="page-title">4 到 6 歲睡前故事推薦</h1>
+      <p class="page-subtitle">繁體中文短篇睡前故事，分齡推薦</p>
+    </header>
+    
+    {get_guide_nav_html("4-to-6-bedtime-stories")}
+    
+    <section class="card">
+      <p>4 到 6 歲是孩子語言發展和想像力蓬勃的階段。漂亮寶藏故事屋的繁體中文短篇故事，用真實的歷史故事啟發孩子的好奇心，每集約 3 分鐘剛好適合睡前聆聽。</p>
+    </section>
+    
+    <section class="guide-section">
+      <h2>分齡推薦故事</h2>
+      {age_sections_html}
+    </section>
+    
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      {faqs_html}
+    </section>
+    
+    <div class="btn-group" style="justify-content:center;">
+      <a href="/guides/bedtime-playlists/" class="btn btn-primary">查看睡前故事組合</a>
+      <a href="{catalog['links']['apple_podcasts_tw']}" target="_blank" rel="noopener" class="btn btn-secondary">Apple Podcasts</a>
+    </div>
+  </main>
+  
+  {get_footer_nav(catalog)}
+  
+  <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+</body>
+</html>'''
+    
+    output_dir = repo_root / "guides" / "4-to-6-bedtime-stories"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def generate_guide_car_ride(catalog: dict, story_guides: dict, repo_root: Path):
+    """Generate car ride kids stories guide page"""
+    title = "搭車聽的兒童故事｜坐車聽的故事清單｜漂亮寶藏故事屋"
+    description = "長途車程不給手機的兒童故事清單，適合搭車聽的 3 分鐘音訊故事，讓孩子在車上不無聊、不暈車、不看螢幕。"
+    canonical = f"{SITE_URL}/guides/car-ride-kids-stories/"
+    
+    breadcrumb_items = [
+        {"name": "首頁", "url": SITE_URL},
+        {"name": "搭車聽的故事", "url": canonical}
+    ]
+    
+    playlists_for_car = []
+    for playlist in catalog.get("bedtime_quick_start_sets", [])[:4]:
+        playlists_for_car.append(playlist)
+    
+    playlists_html = ""
+    for playlist in playlists_for_car:
+        eps_links = []
+        for code in playlist["episodes"]:
+            guide = story_guides.get(code, {})
+            eps_links.append(guide.get("title", code))
+        eps_str = "、".join(eps_links)
+        
+        playlists_html += f'''
+    <div class="playlist-card">
+      <div class="playlist-title">{playlist["label"]}</div>
+      <div class="playlist-info">共約 {playlist["minutes"]:.0f} 分鐘｜{len(playlist["episodes"])} 集</div>
+      <div class="playlist-eps">{eps_str}</div>
+      <a href="{playlist["start_url"]}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>'''
+    
+    faqs = [
+        {"q": "搭車聽故事會暈車嗎？", "a": "聽音訊故事比看螢幕更不容易暈車！因為不需要盯著螢幕，眼睛可以看窗外或閉上，大幅減少暈車機率。"},
+        {"q": "搭長途車不給手機，孩子會吵嗎？", "a": "試試看用藍牙音響播放故事，讓全車一起聽。故事每集 3 分鐘，節奏剛好，孩子通常會專心聽完。"},
+        {"q": "適合在餐廳等餐時聽嗎？", "a": "當然可以！用耳機或小聲播放，讓孩子在等餐時專心聽故事，比給手機看影片更能減少螢幕時間。"}
+    ]
+    
+    faqs_html = ""
+    for faq in faqs:
+        faqs_html += f'''
+      <div class="faq-item">
+        <div class="faq-q">{faq["q"]}</div>
+        <div class="faq-a">{faq["a"]}</div>
+      </div>'''
+    
+    html = f'''{get_common_head(title, description, canonical)}
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導航">
+      <a href="/">首頁</a> &gt; 搭車聽的故事
+    </nav>
+    
+    <header class="page-header">
+      <h1 class="page-title">搭車聽的兒童故事</h1>
+      <p class="page-subtitle">長途車程不給手機的兒童故事清單</p>
+    </header>
+    
+    {get_guide_nav_html("car-ride-kids-stories")}
+    
+    <section class="card">
+      <p>長途車程、等餐、旅行途中，孩子常常喊無聊想看手機。漂亮寶藏故事屋的音訊故事是最佳替代方案：不需要螢幕、不會暈車、每集 3 分鐘剛好適合車上聽。</p>
+    </section>
+    
+    <section class="guide-section">
+      <h2>坐車聽的故事推薦組合</h2>
+      <p style="margin-bottom:16px;">以下每組約 10-15 分鐘，適合一段車程：</p>
+      {playlists_html}
+    </section>
+    
+    <section class="guide-section">
+      <h2>車上聽故事的小技巧</h2>
+      <div class="card">
+        <ul style="padding-left:20px;color:var(--text-muted);">
+          <li style="margin-bottom:8px;">用藍牙連接車上音響，全車一起聽更有氣氛</li>
+          <li style="margin-bottom:8px;">出發前先下載到手機，避免山區沒網路</li>
+          <li style="margin-bottom:8px;">準備一組「車上專用」的故事，增加期待感</li>
+          <li style="margin-bottom:8px;">聽完問孩子「剛才故事裡發生什麼事？」促進對話</li>
+        </ul>
+      </div>
+    </section>
+    
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      {faqs_html}
+    </section>
+    
+    <div class="btn-group" style="justify-content:center;">
+      <a href="{catalog['links']['spotify_show']}" target="_blank" rel="noopener" class="btn btn-primary">Spotify（可離線下載）</a>
+      <a href="{catalog['links']['apple_podcasts_tw']}" target="_blank" rel="noopener" class="btn btn-secondary">Apple Podcasts</a>
+    </div>
+  </main>
+  
+  {get_footer_nav(catalog)}
+  
+  <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+</body>
+</html>'''
+    
+    output_dir = repo_root / "guides" / "car-ride-kids-stories"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def generate_guide_kids_podcast(catalog: dict, story_guides: dict, repo_root: Path):
+    """Generate kids podcast 3-6 guide page"""
+    title = "3 到 6 歲兒童 Podcast 推薦｜睡前 10 分鐘收心儀式｜漂亮寶藏故事屋"
+    description = "幼兒 Podcast 繁體中文推薦，教你如何用 3 集故事組成 10 分鐘的睡前收心儀式，在 Apple Podcasts、Spotify、YouTube 收聽。"
+    canonical = f"{SITE_URL}/guides/kids-podcast-3-to-6/"
+    
+    breadcrumb_items = [
+        {"name": "首頁", "url": SITE_URL},
+        {"name": "幼兒 Podcast 推薦", "url": canonical}
+    ]
+    
+    routine_html = ""
+    routine_sets = [
+        {"label": "第一組：入門組合", "codes": ["S1EP01", "S1EP04", "S1EP05"], "time": "約 11 分鐘"},
+        {"label": "第二組：動物主題", "codes": ["S1EP04", "S2EP01", "S2EP07"], "time": "約 11 分鐘"},
+        {"label": "第三組：創意發明", "codes": ["S1EP01", "S3EP02", "S4EP05"], "time": "約 10 分鐘"},
+    ]
+    
+    for routine in routine_sets:
+        eps_html = ""
+        for code in routine["codes"]:
+            guide = story_guides.get(code, {})
+            eps_html += f'<a href="/stories/{code.lower()}/">{guide.get("title", code)}</a>、'
+        eps_html = eps_html.rstrip("、")
+        
+        routine_html += f'''
+    <div class="card">
+      <div style="font-weight:600;color:var(--primary);margin-bottom:8px;">{routine["label"]}（{routine["time"]}）</div>
+      <p style="font-size:0.9rem;color:var(--card-text);">{eps_html}</p>
+    </div>'''
+    
+    faqs = [
+        {"q": "什麼是睡前 10 分鐘收心儀式？", "a": "在固定時間播放 3 集故事（約 10 分鐘），讓孩子從興奮的狀態慢慢平靜下來，建立「聽完故事就睡覺」的習慣。"},
+        {"q": "幼兒 Podcast 和 YouTube 有什麼不同？", "a": "Podcast 是純音訊，沒有螢幕吸引孩子。在 Apple Podcasts 或 Spotify 播放時，可以把手機放旁邊或螢幕蓋起來。"},
+        {"q": "推薦用哪個 App 聽？", "a": "Apple Podcasts 和 Spotify 都有漂亮寶藏故事屋，選你平常用的就好。兩個 App 都可以設定睡眠定時器。"},
+        {"q": "如何設定睡眠定時器？", "a": "在 Apple Podcasts 點右上角月亮圖示，選擇「播完此集時」；Spotify 點右上角月亮圖示選擇「播完此集時停止」。"}
+    ]
+    
+    faqs_html = ""
+    for faq in faqs:
+        faqs_html += f'''
+      <div class="faq-item">
+        <div class="faq-q">{faq["q"]}</div>
+        <div class="faq-a">{faq["a"]}</div>
+      </div>'''
+    
+    html = f'''{get_common_head(title, description, canonical)}
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導航">
+      <a href="/">首頁</a> &gt; 幼兒 Podcast 推薦
+    </nav>
+    
+    <header class="page-header">
+      <h1 class="page-title">3 到 6 歲兒童 Podcast 推薦</h1>
+      <p class="page-subtitle">睡前 10 分鐘收心儀式，幼兒繁體中文 Podcast</p>
+    </header>
+    
+    {get_guide_nav_html("kids-podcast-3-to-6")}
+    
+    <section class="card">
+      <p>漂亮寶藏故事屋是專為 3 到 6 歲孩子設計的繁體中文 Podcast。每集約 3 分鐘，組合 3 集剛好 10 分鐘，是最佳的睡前收心儀式長度。</p>
+    </section>
+    
+    <section class="guide-section">
+      <h2>睡前 10 分鐘收心儀式組合</h2>
+      <p style="margin-bottom:16px;">以下是我們推薦的 3 集組合，每組約 10 分鐘：</p>
+      {routine_html}
+    </section>
+    
+    <section class="guide-section">
+      <h2>在哪裡聽？</h2>
+      <div style="display:grid;gap:12px;">
+        <a href="{catalog['links']['apple_podcasts_tw']}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Apple Podcasts</a>
+        <a href="{catalog['links']['spotify_show']}" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">Spotify</a>
+        <a href="{catalog['links']['youtube_channel']}" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">YouTube（有畫面）</a>
+      </div>
+    </section>
+    
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      {faqs_html}
+    </section>
+  </main>
+  
+  {get_footer_nav(catalog)}
+  
+  <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+</body>
+</html>'''
+    
+    output_dir = repo_root / "guides" / "kids-podcast-3-to-6"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def generate_guide_history_biography(catalog: dict, story_guides: dict, repo_root: Path):
+    """Generate kids history biography stories guide page"""
+    title = "給小孩聽的歷史故事｜兒童人物傳記故事｜漂亮寶藏故事屋"
+    description = "幼兒歷史故事推薦，用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼真實創辦人的故事，啟發 3-6 歲孩子的好奇心與毅力。"
+    canonical = f"{SITE_URL}/guides/kids-history-biography-stories/"
+    
+    breadcrumb_items = [
+        {"name": "首頁", "url": SITE_URL},
+        {"name": "兒童歷史人物故事", "url": canonical}
+    ]
+    
+    founders_html = ""
+    founders = [
+        {"season": 1, "brand": "卡地亞", "person": "路易卡地爾", "story": "會飛的手錶", "code": "S1EP01", "lesson": "為朋友解決問題，發明了腕錶"},
+        {"season": 2, "brand": "愛馬仕", "person": "提耶里愛馬仕", "story": "小馬的家", "code": "S2EP01", "lesson": "從做馬具開始，一針一針建立百年品牌"},
+        {"season": 3, "brand": "路易威登", "person": "路易威登", "story": "走路去巴黎的小男孩", "code": "S3EP01", "lesson": "14 歲走 400 公里追夢，永不放棄"},
+        {"season": 4, "brand": "香奈兒", "person": "可可香奈兒", "story": "戴帽子的小女孩", "code": "S4EP01", "lesson": "從做帽子開始，改變女性穿著的歷史"},
+        {"season": 5, "brand": "蒂芙尼", "person": "查爾斯蒂芙尼", "story": "知更鳥蛋的小藍盒", "code": "S5EP01", "lesson": "用一個藍色小盒子，創造送禮的儀式感"},
+    ]
+    
+    for f in founders:
+        founders_html += f'''
+    <div class="card">
+      <h3 style="color:var(--primary);margin-bottom:4px;">S{f["season"]} {f["brand"]}：{f["person"]}</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:8px;">{f["lesson"]}</p>
+      <a href="/stories/{f["code"].lower()}/" class="btn btn-secondary" style="font-size:0.85rem;">聽「{f["story"]}」</a>
+    </div>'''
+    
+    faqs = [
+        {"q": "給小孩聽的歷史故事會不會太難？", "a": "我們把真實歷史改編成孩子聽得懂的故事，用「會飛的手錶」「走路去巴黎的小男孩」這樣的標題，讓孩子先被故事吸引，自然學到歷史。"},
+        {"q": "孩子能從這些故事學到什麼？", "a": "每個創辦人都展現了不同的品格：解決問題的創意、堅持夢想的勇氣、簡單也能很美的道理。這些價值觀會在故事中自然傳遞。"},
+        {"q": "為什麼選這些品牌的故事？", "a": "這五個品牌都有超過百年歷史，創辦人的故事經過時間驗證，而且每個故事都有具體的物品（手錶、包包、箱子）讓孩子容易理解和記憶。"},
+        {"q": "幼兒歷史故事推薦從哪一季開始？", "a": "建議從 S1 卡地亞或 S3 路易威登開始，前者有會飛的手錶、神奇時鐘等有趣元素，後者講述 14 歲男孩追夢的勵志故事。"}
+    ]
+    
+    faqs_html = ""
+    for faq in faqs:
+        faqs_html += f'''
+      <div class="faq-item">
+        <div class="faq-q">{faq["q"]}</div>
+        <div class="faq-a">{faq["a"]}</div>
+      </div>'''
+    
+    html = f'''{get_common_head(title, description, canonical)}
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導航">
+      <a href="/">首頁</a> &gt; 兒童歷史人物故事
+    </nav>
+    
+    <header class="page-header">
+      <h1 class="page-title">給小孩聽的歷史故事</h1>
+      <p class="page-subtitle">兒童人物傳記故事，啟發好奇心與毅力</p>
+    </header>
+    
+    {get_guide_nav_html("kids-history-biography-stories")}
+    
+    <section class="card">
+      <p>漂亮寶藏故事屋用五個經典品牌創辦人的真實歷史，改編成 3-6 歲孩子聽得懂的睡前故事。每個故事都展現創辦人如何從零開始、解決問題、堅持夢想，讓孩子在聽故事的同時學習這些可貴的品格。</p>
+    </section>
+    
+    <section class="guide-section">
+      <h2>五位創辦人的故事</h2>
+      {founders_html}
+    </section>
+    
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      {faqs_html}
+    </section>
+    
+    <div class="btn-group" style="justify-content:center;">
+      <a href="/guides/brand-history-for-kids/" class="btn btn-primary">查看五季品牌故事</a>
+      <a href="{catalog['links']['youtube_channel']}" target="_blank" rel="noopener" class="btn btn-secondary">YouTube 頻道</a>
+    </div>
+  </main>
+  
+  {get_footer_nav(catalog)}
+  
+  <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+</body>
+</html>'''
+    
+    output_dir = repo_root / "guides" / "kids-history-biography-stories"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
 def generate_sitemap(catalog: dict, repo_root: Path):
-    """Generate sitemap.xml"""
+    """Generate sitemap.xml with 49 URLs"""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     
     urls = [
         {"loc": SITE_URL + "/", "priority": "1.0", "changefreq": "weekly"},
     ]
     
-    # Season pages
     for season in catalog["seasons"]:
         urls.append({
             "loc": f"{SITE_URL}/seasons/s{season['season']}/",
@@ -898,7 +1495,6 @@ def generate_sitemap(catalog: dict, repo_root: Path):
             "changefreq": "monthly"
         })
     
-    # Episode pages
     for season in catalog["seasons"]:
         for ep in season["episodes"]:
             urls.append({
@@ -907,15 +1503,13 @@ def generate_sitemap(catalog: dict, repo_root: Path):
                 "changefreq": "monthly"
             })
     
-    # Guide pages
-    for guide in ["bedtime-playlists", "screen-free-bedtime", "brand-history-for-kids"]:
+    for guide in ALL_GUIDES:
         urls.append({
-            "loc": f"{SITE_URL}/guides/{guide}/",
+            "loc": f"{SITE_URL}/guides/{guide['slug']}/",
             "priority": "0.6",
             "changefreq": "monthly"
         })
     
-    # SEO files
     for f in ["llms.txt", "llms-full.txt"]:
         urls.append({
             "loc": f"{SITE_URL}/{f}",
@@ -938,13 +1532,13 @@ def generate_sitemap(catalog: dict, repo_root: Path):
 </urlset>'''
     
     (repo_root / "sitemap.xml").write_text(xml, encoding="utf-8")
+    return len(urls)
 
 
 def generate_llms_txt(catalog: dict, story_guides: dict, repo_root: Path):
     """Generate llms.txt and llms-full.txt"""
     brand = catalog["brand"]
     
-    # llms.txt - short version
     llms_short = f"""# {brand}
 
 > 給 3-6 歲孩子的睡前小故事，一集三分鐘左右。
@@ -977,7 +1571,6 @@ def generate_llms_txt(catalog: dict, story_guides: dict, repo_root: Path):
 Threads: {catalog['links']['threads']}
 """
     
-    # llms-full.txt - full version with all episodes
     episodes_list = []
     for season in catalog["seasons"]:
         episodes_list.append(f"\n### S{season['season']} {season['brand_zh']} ({season['brand_en']})\n")
@@ -1046,16 +1639,14 @@ Threads: {catalog['links']['threads']}
 
 
 def update_index_html(catalog: dict, repo_root: Path):
-    """Update index.html with embedded catalog and navigation links (idempotent)"""
+    """Update index.html with embedded catalog, navigation links, OG images, and download section"""
     html_path = repo_root / "index.html"
     
     with open(html_path, "r", encoding="utf-8") as f:
         html_content = f.read()
     
-    # Compress JSON (remove unnecessary whitespace)
     catalog_json = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
     
-    # Replace EMBEDDED_CATALOG
     pattern = r"const EMBEDDED_CATALOG = .*?;"
     replacement = f"const EMBEDDED_CATALOG = {catalog_json};"
     new_html, count = re.subn(pattern, replacement, html_content, count=1)
@@ -1064,43 +1655,45 @@ def update_index_html(catalog: dict, repo_root: Path):
         print("Warning: Could not find EMBEDDED_CATALOG in index.html")
         return
     
-    # Verify Google Search Console meta tag is present
     if GOOGLE_VERIFICATION not in new_html:
-        # Add verification meta tag if missing
         insert_pos = new_html.find('<meta name="viewport"')
         if insert_pos > 0:
             verification_tag = f'  <meta name="google-site-verification" content="{GOOGLE_VERIFICATION}" />\n'
             new_html = new_html[:insert_pos] + verification_tag + new_html[insert_pos:]
             print("Added Google Search Console verification meta tag")
     
-    # Footer navigation links we want to ensure exist
-    season_nav = '''<div class="footer-links" style="margin-bottom:12px;">
-      <a href="/seasons/s1/" style="color:var(--card-text);font-size:0.85rem;">S1 卡地亞</a>
-      <a href="/seasons/s2/" style="color:var(--card-text);font-size:0.85rem;">S2 愛馬仕</a>
-      <a href="/seasons/s3/" style="color:var(--card-text);font-size:0.85rem;">S3 路易威登</a>
-      <a href="/seasons/s4/" style="color:var(--card-text);font-size:0.85rem;">S4 香奈兒</a>
-      <a href="/seasons/s5/" style="color:var(--card-text);font-size:0.85rem;">S5 蒂芙尼</a>
-    </div>'''
+    old_og_pattern = r'<meta property="og:image" content="[^"]*">'
+    new_og_tag = f'<meta property="og:image" content="{OG_IMAGE_BASE}/home.png">'
+    new_html = re.sub(old_og_pattern, new_og_tag, new_html)
     
-    guide_nav = '''<div class="footer-links" style="margin-bottom:12px;">
-      <a href="/guides/bedtime-playlists/" style="color:var(--card-text);font-size:0.85rem;">睡前故事組合</a>
-      <a href="/guides/screen-free-bedtime/" style="color:var(--card-text);font-size:0.85rem;">無螢幕睡前指南</a>
-      <a href="/guides/brand-history-for-kids/" style="color:var(--card-text);font-size:0.85rem;">品牌歷史故事</a>
-    </div>'''
+    if '<meta property="og:image:width"' not in new_html:
+        insert_pos = new_html.find(new_og_tag) + len(new_og_tag)
+        og_size_tags = '\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">'
+        new_html = new_html[:insert_pos] + og_size_tags + new_html[insert_pos:]
     
-    youtube_link_pattern = '''<div class="footer-links">
-      <a href="https://www.youtube.com/@TreasureStoriesTW" target="_blank" rel="noopener" class="footer-link">'''
+    old_twitter_img_pattern = r'<meta name="twitter:image" content="[^"]*">'
+    new_twitter_img = f'<meta name="twitter:image" content="{OG_IMAGE_BASE}/home.png">'
+    new_html = re.sub(old_twitter_img_pattern, new_twitter_img, new_html)
     
-    # Check if navigation links already exist (idempotency check)
-    has_season_nav = '/seasons/s1/' in new_html
-    has_guide_nav = '/guides/bedtime-playlists/' in new_html
+    guide_links_html = " ".join([f'<a href="/guides/{g["slug"]}/" style="color:var(--card-text);font-size:0.85rem;">{g["name"]}</a>' for g in ALL_GUIDES])
     
-    if not has_season_nav or not has_guide_nav:
-        # Add navigation links before the YouTube link
-        new_footer_section = season_nav + '\n    ' + guide_nav + '\n    ' + youtube_link_pattern
-        
-        if youtube_link_pattern in new_html:
-            new_html = new_html.replace(youtube_link_pattern, new_footer_section)
+    old_guide_nav_pattern = r'<div class="footer-links" style="margin-bottom:12px;">\s*<a href="/guides/bedtime-playlists/"[^>]*>.*?</div>'
+    new_guide_nav = f'<div class="footer-links" style="margin-bottom:12px;">\n        {guide_links_html}\n      </div>'
+    new_html = re.sub(old_guide_nav_pattern, new_guide_nav, new_html, flags=re.DOTALL)
+    
+    download_section_html = '''
+  <section id="weekly-menu" style="margin:24px 0;background:var(--bg-card);border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;">
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
+    <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 12px var(--shadow);">
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
+    <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;background:var(--primary);color:var(--cta-text);min-height:44px;">下載每週睡前故事表</a>
+  </section>'''
+    
+    if 'id="weekly-menu"' not in new_html:
+        insert_marker = '<section id="faq"'
+        if insert_marker in new_html:
+            insert_pos = new_html.find(insert_marker)
+            new_html = new_html[:insert_pos] + download_section_html + '\n\n    ' + new_html[insert_pos:]
     
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(new_html)
@@ -1110,42 +1703,47 @@ def verify_output(repo_root: Path):
     """Verify generated files"""
     errors = []
     
-    # Check required files exist
     required_files = [
         "index.html",
         "sitemap.xml",
         "llms.txt",
         "llms-full.txt",
         "data/story_guides.json",
+        "assets/og/home.png",
+        "assets/og/s1.png",
+        "assets/og/s2.png",
+        "assets/og/s3.png",
+        "assets/og/s4.png",
+        "assets/og/s5.png",
+        "assets/bedtime-weekly-menu.png",
     ]
     
     for f in required_files:
         if not (repo_root / f).exists():
             errors.append(f"Missing file: {f}")
     
-    # Check season pages
     for s in range(1, 6):
         season_path = repo_root / "seasons" / f"s{s}" / "index.html"
         if not season_path.exists():
             errors.append(f"Missing season page: seasons/s{s}/index.html")
     
-    # Check guide pages
-    for guide in ["bedtime-playlists", "screen-free-bedtime", "brand-history-for-kids"]:
-        guide_path = repo_root / "guides" / guide / "index.html"
+    for guide in ALL_GUIDES:
+        guide_path = repo_root / "guides" / guide["slug"] / "index.html"
         if not guide_path.exists():
-            errors.append(f"Missing guide page: guides/{guide}/index.html")
+            errors.append(f"Missing guide page: guides/{guide['slug']}/index.html")
     
-    # Check index.html for Google verification
     index_content = (repo_root / "index.html").read_text(encoding="utf-8")
     if GOOGLE_VERIFICATION not in index_content:
         errors.append("Google Search Console verification meta tag missing from index.html")
     
-    # Check sitemap.xml is valid XML
     sitemap_content = (repo_root / "sitemap.xml").read_text(encoding="utf-8")
     if not sitemap_content.startswith('<?xml'):
         errors.append("sitemap.xml is not valid XML")
     
-    # Check no forbidden words
+    sitemap_url_count = sitemap_content.count('<url>')
+    if sitemap_url_count != 49:
+        errors.append(f"sitemap.xml has {sitemap_url_count} URLs, expected 49")
+    
     forbidden = ["AI", "仿聲", "生成"]
     files_to_check = list(repo_root.glob("**/*.html")) + [repo_root / "llms.txt", repo_root / "llms-full.txt"]
     for f in files_to_check:
@@ -1155,14 +1753,12 @@ def verify_output(repo_root: Path):
                 if word in content:
                     errors.append(f"Forbidden word '{word}' found in {f.relative_to(repo_root)}")
     
-    # Check no emoji
     import unicodedata
     for f in files_to_check:
         if f.exists():
             content = f.read_text(encoding="utf-8")
             for char in content:
                 if unicodedata.category(char) == 'So' and ord(char) > 127:
-                    # Check if it's an emoji
                     if 0x1F300 <= ord(char) <= 0x1F9FF or 0x2600 <= ord(char) <= 0x26FF:
                         errors.append(f"Emoji found in {f.relative_to(repo_root)}: {char}")
                         break
@@ -1209,9 +1805,20 @@ def main():
     print("  Generated guides/screen-free-bedtime/index.html")
     generate_guide_brand_history(catalog, story_guides, repo_root)
     print("  Generated guides/brand-history-for-kids/index.html")
+    generate_guide_3_year_old(catalog, story_guides, repo_root)
+    print("  Generated guides/3-year-old-bedtime-stories/index.html")
+    generate_guide_4_to_6(catalog, story_guides, repo_root)
+    print("  Generated guides/4-to-6-bedtime-stories/index.html")
+    generate_guide_car_ride(catalog, story_guides, repo_root)
+    print("  Generated guides/car-ride-kids-stories/index.html")
+    generate_guide_kids_podcast(catalog, story_guides, repo_root)
+    print("  Generated guides/kids-podcast-3-to-6/index.html")
+    generate_guide_history_biography(catalog, story_guides, repo_root)
+    print("  Generated guides/kids-history-biography-stories/index.html")
     
     print("Generating sitemap.xml...")
-    generate_sitemap(catalog, repo_root)
+    url_count = generate_sitemap(catalog, repo_root)
+    print(f"  Generated sitemap.xml with {url_count} URLs")
     
     print("Generating llms.txt and llms-full.txt...")
     generate_llms_txt(catalog, story_guides, repo_root)
@@ -1232,8 +1839,8 @@ def main():
     print("\nSummary:")
     print(f"  - 5 season pages")
     print(f"  - {ep_count} episode pages")
-    print(f"  - 3 guide pages")
-    print(f"  - sitemap.xml")
+    print(f"  - 8 guide pages")
+    print(f"  - sitemap.xml ({url_count} URLs)")
     print(f"  - llms.txt, llms-full.txt")
     print(f"  - index.html updated")
     
