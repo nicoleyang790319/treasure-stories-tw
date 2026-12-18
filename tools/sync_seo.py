@@ -1678,11 +1678,11 @@ def update_index_html(catalog: dict, repo_root: Path):
     guide_links_html = " ".join([f'<a href="/guides/{g["slug"]}/" style="color:var(--card-text);font-size:0.85rem;">{g["name"]}</a>' for g in ALL_GUIDES])
     
     old_guide_nav_pattern = r'<div class="footer-links" style="margin-bottom:12px;">\s*<a href="/guides/bedtime-playlists/"[^>]*>.*?</div>'
-    new_guide_nav = f'<div class="footer-links" style="margin-bottom:12px;">\n      {guide_links_html}\n    </div>'
+    new_guide_nav = f'<div class="footer-links" style="margin-bottom:12px;">\n        {guide_links_html}\n      </div>'
     new_html = re.sub(old_guide_nav_pattern, new_guide_nav, new_html, flags=re.DOTALL)
     
     download_section_html = '''
-  <section id="weekly-menu" style="margin:24px 16px;background:var(--bg-card);border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;">
+  <section id="weekly-menu" style="margin:24px 0;background:var(--bg-card);border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;">
     <h2 style="font-family:'Noto Serif TC',serif;font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
     <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 12px var(--shadow);">
     <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
