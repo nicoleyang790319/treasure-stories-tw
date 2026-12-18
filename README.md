@@ -11,8 +11,16 @@
 - **深淺色模式**：自動偵測系統設定，也可手動切換，睡前不刺眼
 - **加到主畫面**：提供 iPhone 和 Android 的加入主畫面步驟說明
 
-## 啟用 GitHub Pages
+## 部署
 
+本網站部署在 Cloudflare Pages：
+- 網址：https://treasure-stories-tw.pages.dev/
+- Framework preset: None
+- Build command: 無（純靜態網站）
+- Output directory: `/`
+- 自動部署：push 到 `main` 分支後自動部署
+
+如需使用 GitHub Pages，請參照以下步驟：
 1. 前往本 Repository 的 **Settings** 頁面
 2. 點選左側選單的 **Pages**
 3. 在 **Source** 區塊選擇 **Deploy from a branch**
@@ -74,28 +82,64 @@ python3 -m http.server 8000
 # 然後開啟 http://localhost:8000
 ```
 
-### 嵌入 catalog（選用）
+### 同步 SEO 與 GAIO 資料
 
-如需讓網頁在直接開啟 HTML 檔案時也能運作（無 HTTP 伺服器），可執行：
+當更新 `data/catalog_all_seasons.json` 後，執行以下指令同步所有 SEO 相關檔案：
+
+```bash
+python3 tools/sync_seo.py
+```
+
+這會從 `data/catalog_all_seasons.json` 生成並同步：
+- `index.html` 中的靜態 HTML 目錄（供搜尋引擎爬蟲索引）
+- `index.html` 中的 JSON-LD 結構化資料
+- `index.html` 中的 EMBEDDED_CATALOG
+- `llms.txt` - 簡潔版 LLM 目錄
+- `llms-full.txt` - 完整版 LLM 目錄
+- `sitemap.xml` - 網站地圖
+- `robots.txt` - 爬蟲指引
+- `_headers` - Cloudflare Pages 標頭設定
+
+腳本具備冪等性，可重複執行。執行後會自動驗證禁用詞和格式。
+
+### 舊版嵌入腳本（僅嵌入 catalog）
 
 ```bash
 python3 tools/embed_catalog.py
 ```
 
 這會將 `data/catalog_all_seasons.json` 的內容嵌入 `index.html` 中作為備用資料。
+建議改用 `sync_seo.py`，它包含此功能並額外生成 SEO 相關檔案。
 
 ## 檔案結構
 
 ```
 treasure-stories-tw/
-├── index.html              # 主頁面
+├── index.html              # 主頁面（含靜態目錄、JSON-LD、FAQ）
 ├── data/
-│   └── catalog_all_seasons.json  # 故事資料
+│   └── catalog_all_seasons.json  # 故事資料（單一資料來源）
 ├── tools/
-│   └── embed_catalog.py    # 嵌入腳本
+│   ├── sync_seo.py         # SEO/GAIO 同步腳本
+│   └── embed_catalog.py    # 舊版嵌入腳本
+├── llms.txt                # LLM 簡潔目錄
+├── llms-full.txt           # LLM 完整目錄
+├── sitemap.xml             # 網站地圖
+├── robots.txt              # 爬蟲指引
+├── _headers                # Cloudflare Pages 標頭
 ├── .nojekyll               # GitHub Pages 設定
 └── README.md               # 本文件
 ```
+
+## SEO 與 GAIO 功能
+
+本網站包含以下 SEO 與 GAIO（Generative Engine Optimization）優化：
+
+- **靜態 HTML 目錄**：供不執行 JavaScript 的爬蟲索引完整故事目錄
+- **JSON-LD 結構化資料**：WebSite、Organization、PodcastSeries、PodcastSeason、PodcastEpisode、FAQPage
+- **Open Graph 與 Twitter Card**：社群分享預覽
+- **llms.txt / llms-full.txt**：依循 llmstxt.org 規範的 LLM 目錄
+- **sitemap.xml**：標準網站地圖
+- **robots.txt**：歡迎主要搜尋引擎與 LLM 爬蟲
 
 ## 連結
 

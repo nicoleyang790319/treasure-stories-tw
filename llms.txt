@@ -1,0 +1,33 @@
+# 漂亮寶藏故事屋
+
+> 美，藏在每一個故事裡
+
+## 簡介
+
+漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，每集約 3 分鐘。
+故事改編自卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼等品牌的歷史典故。
+
+## 收聽平台
+
+- YouTube 頻道：https://www.youtube.com/@TreasureStoriesTW
+- Spotify：https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G
+- Apple Podcasts：https://podcasts.apple.com/tw/podcast/id6845377325
+- Threads：https://www.threads.com/@treasurestoriestw
+
+## 季別概覽
+
+- 第 1 季：卡地亞（8 集，約 31 分鐘）
+- 第 2 季：愛馬仕（8 集，約 27 分鐘）
+- 第 3 季：路易威登（8 集，約 22 分鐘）
+- 第 4 季：香奈兒（8 集，約 25 分鐘）
+- 第 5 季：蒂芙尼（1 集，約 3 分鐘）
+
+共計 33 集。
+
+## 詳細目錄
+
+完整單集目錄請參閱：https://treasure-stories-tw.pages.dev/llms-full.txt
+
+## 官方網站
+
+https://treasure-stories-tw.pages.dev
