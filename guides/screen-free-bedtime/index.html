@@ -10,12 +10,14 @@
   <meta property="og:title" content="3 到 6 歲無螢幕睡前故事指南｜漂亮寶藏故事屋">
   <meta property="og:description" content="如何用 3 分鐘音訊故事打造無螢幕睡前儀式，適合睡前、車上、安靜時間，讓孩子在溫暖的聲音中放鬆。">
   <meta property="og:url" content="https://treasure-stories-tw.pages.dev/guides/screen-free-bedtime/">
-  <meta property="og:image" content="https://treasure-stories-tw.pages.dev/og-image.png">
+  <meta property="og:image" content="https://treasure-stories-tw.pages.dev/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="漂亮寶藏故事屋">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="3 到 6 歲無螢幕睡前故事指南｜漂亮寶藏故事屋">
   <meta name="twitter:description" content="如何用 3 分鐘音訊故事打造無螢幕睡前儀式，適合睡前、車上、安靜時間，讓孩子在溫暖的聲音中放鬆。">
-  <meta name="twitter:image" content="https://treasure-stories-tw.pages.dev/og-image.png">
+  <meta name="twitter:image" content="https://treasure-stories-tw.pages.dev/assets/og/home.png">
   <meta name="theme-color" content="#2A2024" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
@@ -288,6 +290,48 @@
     .playlist-title { font-weight: 600; color: var(--card-text); margin-bottom: 4px; }
     .playlist-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
     .playlist-eps { font-size: 0.9rem; color: var(--card-text); margin-bottom: 12px; }
+    .guide-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .guide-nav-title {
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .guide-nav a {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .guide-nav a:hover { border-color: var(--primary); text-decoration: none; }
+    .guide-nav a.active { background: var(--primary); color: var(--cta-text); border-color: var(--primary); }
+    .download-section {
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: center;
+    }
+    .download-section img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
     </style>
 </head>
 <body>
@@ -300,6 +344,12 @@
       <h1 class="page-title">3 到 6 歲無螢幕睡前故事指南</h1>
       <p class="page-subtitle">用聲音打造溫暖的睡前時光</p>
     </header>
+    
+    
+    <nav class="guide-nav">
+      <div class="guide-nav-title">更多家長指南</div>
+      <a href="/guides/bedtime-playlists/">睡前故事組合</a> <a href="/guides/screen-free-bedtime/" class="active">無螢幕睡前指南</a> <a href="/guides/brand-history-for-kids/">品牌歷史故事</a> <a href="/guides/3-year-old-bedtime-stories/">3 歲睡前故事</a> <a href="/guides/4-to-6-bedtime-stories/">4 到 6 歲睡前故事</a> <a href="/guides/car-ride-kids-stories/">搭車聽的故事</a> <a href="/guides/kids-podcast-3-to-6/">幼兒 Podcast 推薦</a> <a href="/guides/kids-history-biography-stories/">兒童歷史人物故事</a>
+    </nav>
     
     <section class="card">
       <h2 style="font-size:1rem;color:var(--primary);margin-bottom:12px;">什麼是無螢幕故事時間？</h2>
@@ -374,10 +424,8 @@
       <a href="/seasons/s4/">S4 香奈兒</a>
       <a href="/seasons/s5/">S5 蒂芙尼</a>
     </div>
-    <div class="footer-links">
-      <a href="/guides/bedtime-playlists/">睡前故事組合</a>
-      <a href="/guides/screen-free-bedtime/">無螢幕睡前指南</a>
-      <a href="/guides/brand-history-for-kids/">品牌歷史故事</a>
+    <div class="footer-links" style="font-size:0.85rem;">
+      <a href="/guides/bedtime-playlists/">睡前故事組合</a> <a href="/guides/screen-free-bedtime/">無螢幕睡前指南</a> <a href="/guides/brand-history-for-kids/">品牌歷史故事</a> <a href="/guides/3-year-old-bedtime-stories/">3 歲睡前故事</a> <a href="/guides/4-to-6-bedtime-stories/">4 到 6 歲睡前故事</a> <a href="/guides/car-ride-kids-stories/">搭車聽的故事</a> <a href="/guides/kids-podcast-3-to-6/">幼兒 Podcast 推薦</a> <a href="/guides/kids-history-biography-stories/">兒童歷史人物故事</a>
     </div>
     <div class="footer-links">
       <a href="https://www.youtube.com/@TreasureStoriesTW" target="_blank" rel="noopener">YouTube</a>
