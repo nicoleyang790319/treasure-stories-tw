@@ -649,12 +649,16 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%23F7EAE8' width='180' height='180' rx='36'/%3E%3Cpath d='M90 36 L102.6 77.4 L144 77.4 L111.6 100.8 L122.4 144 L90 118.8 L57.6 144 L68.4 100.8 L36 77.4 L77.4 77.4 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/bedtime-weekly-menu-280.webp 280w, /assets/bedtime-weekly-menu-560.webp 560w, /assets/bedtime-weekly-menu-840.webp 840w" imagesizes="280px" fetchpriority="high">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap"></noscript>
+  <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: "Noto Serif TC";
+      src: url("/assets/fonts/noto-serif-tc.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
     @font-face {
       font-family: "Noto Serif TC Fallback";
       src: local("Songti TC"), local("STSong"), local("PMingLiU"), local("Noto Serif CJK TC"), local("Times New Roman");
