@@ -84,6 +84,7 @@ def get_common_head_styles():
       --text: #4A2E22;
       --text-muted: #7A5B50;
       --primary: #8E3B46;
+      --primary-fill: #8E3B46;
       --accent: #D4A55A;
       --rose-gold: #C08A7A;
       --rose-gold-light: #E2C8C0;
@@ -91,14 +92,16 @@ def get_common_head_styles():
       --shadow: rgba(74, 46, 34, 0.08);
       --card-text: #4A2E22;
       --cta-text: #FFFBF8;
+      color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #2A2024;
         --bg-card: #36292E;
         --text: #F7EAE8;
         --text-muted: #D4BEB8;
-        --primary: #A64956;
+        --primary: #E8B4B8;
+        --primary-fill: #A64956;
         --accent: #F2C46D;
         --rose-gold: #D9A08C;
         --rose-gold-light: #5A4A4F;
@@ -106,16 +109,81 @@ def get_common_head_styles():
         --shadow: rgba(0, 0, 0, 0.3);
         --card-text: #F7EAE8;
         --cta-text: #FFFBF8;
+        color-scheme: dark;
       }
     }
+    [data-theme="light"] {
+      --bg: #F7EAE8;
+      --bg-card: #FFFBF8;
+      --text: #4A2E22;
+      --text-muted: #7A5B50;
+      --primary: #8E3B46;
+      --primary-fill: #8E3B46;
+      --accent: #D4A55A;
+      --rose-gold: #C08A7A;
+      --rose-gold-light: #E2C8C0;
+      --border: #E2C8C0;
+      --shadow: rgba(74, 46, 34, 0.08);
+      --card-text: #4A2E22;
+      --cta-text: #FFFBF8;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #2A2024;
+      --bg-card: #36292E;
+      --text: #F7EAE8;
+      --text-muted: #D4BEB8;
+      --primary: #E8B4B8;
+      --primary-fill: #A64956;
+      --accent: #F2C46D;
+      --rose-gold: #D9A08C;
+      --rose-gold-light: #5A4A4F;
+      --border: #5A4A4F;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --card-text: #F7EAE8;
+      --cta-text: #FFFBF8;
+      color-scheme: dark;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+    html { font-size: 17px; -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--text); }
     body {
       font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+    }
+    .subpage-topbar {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+      min-height: 56px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .theme-toggle:hover { border-color: var(--rose-gold); }
+    .theme-toggle svg { width: 20px; height: 20px; fill: var(--text); }
+    .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+      :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
     }
     .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
     h1, h2, h3 { font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif; }
@@ -165,7 +233,7 @@ def get_common_head_styles():
       min-height: 44px;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.9; text-decoration: none; }
-    .btn-primary { background: var(--primary); color: var(--cta-text); }
+    .btn-primary { background: var(--primary-fill); color: var(--cta-text); }
     .btn-secondary { background: var(--bg); color: var(--card-text); border: 1px solid var(--border); }
     .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
     .episode-list { display: flex; flex-direction: column; gap: 12px; }
@@ -280,7 +348,7 @@ def get_common_head_styles():
       width: 16px;
       height: 16px;
       background: var(--accent);
-      color: var(--bg);
+      color: #4A2E22;
       border-radius: 50%;
       font-size: 0.7rem;
       display: flex;
@@ -369,7 +437,7 @@ def get_common_head_styles():
       color: var(--card-text);
     }
     .guide-nav a:hover { border-color: var(--primary); text-decoration: none; }
-    .guide-nav a.active { background: var(--primary); color: var(--cta-text); border-color: var(--primary); }
+    .guide-nav a.active { background: var(--primary-fill); color: var(--cta-text); border-color: var(--primary-fill); }
     .download-section {
       background: var(--bg-card);
       border: 2px solid var(--accent);
@@ -393,6 +461,32 @@ def get_common_head_styles():
     '''
 
 
+def get_theme_boot_script():
+    """Apply saved theme before first paint. Key and values match index.html."""
+    return '''<script>
+(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);}}catch(e){}})();
+</script>'''
+
+
+def get_body_open():
+    """Open body with a lightweight theme toggle matching index.html."""
+    return '''<body>
+  <div class="subpage-topbar">
+    <button type="button" class="theme-toggle" aria-label="切換深淺色模式" onclick="toggleTheme()">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+  </div>'''
+
+
+def get_theme_toggle_script():
+    """Theme toggle that writes the same localStorage key as index.html."""
+    return '''<script>
+function getPreferredTheme(){var s=localStorage.getItem('theme');if(s==='dark'||s==='light')return s;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')||getPreferredTheme();var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>'''
+
+
 def get_common_head(title: str, description: str, canonical: str, og_image: str = None):
     """Generate common <head> content"""
     og_img = og_image or f"{OG_IMAGE_BASE}/home.png"
@@ -400,6 +494,7 @@ def get_common_head(title: str, description: str, canonical: str, og_image: str 
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  {get_theme_boot_script()}
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
@@ -586,7 +681,7 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
         </a>'''
     
     html = f'''{get_common_head(title, description, canonical, og_image)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; S{season_num} {brand_zh}
@@ -622,6 +717,7 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
   {get_footer_nav(catalog)}
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -676,7 +772,7 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
     video_id = catalog_ep["youtube_video_id"]
     
     html = f'''{get_common_head(title, description, canonical, og_image)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; <a href="/seasons/s{season_num}/">S{season_num} {ep_data['brand_zh']}</a> &gt; {escape(ep_data['title'])}
@@ -731,6 +827,7 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_video_object_jsonld(ep_data, catalog_ep)}</script>
   <script type="application/ld+json">{get_podcast_episode_jsonld(ep_data, catalog_ep, season)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -778,7 +875,7 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
     </section>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 睡前故事組合
@@ -813,6 +910,7 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
   {get_footer_nav(catalog)}
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -839,7 +937,7 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
         sample_links.append(f'<a href="/stories/{code.lower()}/">{guide.get("title", code)}</a>')
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 無螢幕睡前指南
@@ -918,6 +1016,7 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
   {get_footer_nav(catalog)}
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -961,7 +1060,7 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
     </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 品牌歷史故事
@@ -1003,6 +1102,7 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
   {get_footer_nav(catalog)}
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1055,7 +1155,7 @@ def generate_guide_3_year_old(catalog: dict, story_guides: dict, repo_root: Path
       </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 3 歲睡前故事
@@ -1107,6 +1207,7 @@ def generate_guide_3_year_old(catalog: dict, story_guides: dict, repo_root: Path
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1166,7 +1267,7 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
       </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 4 到 6 歲睡前故事
@@ -1203,6 +1304,7 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1257,7 +1359,7 @@ def generate_guide_car_ride(catalog: dict, story_guides: dict, repo_root: Path):
       </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 搭車聽的故事
@@ -1307,6 +1409,7 @@ def generate_guide_car_ride(catalog: dict, story_guides: dict, repo_root: Path):
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1362,7 +1465,7 @@ def generate_guide_kids_podcast(catalog: dict, story_guides: dict, repo_root: Pa
       </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 幼兒 Podcast 推薦
@@ -1404,6 +1507,7 @@ def generate_guide_kids_podcast(catalog: dict, story_guides: dict, repo_root: Pa
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1456,7 +1560,7 @@ def generate_guide_history_biography(catalog: dict, story_guides: dict, repo_roo
       </div>'''
     
     html = f'''{get_common_head(title, description, canonical)}
-<body>
+{get_body_open()}
   <main class="container">
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; 兒童歷史人物故事
@@ -1493,6 +1597,7 @@ def generate_guide_history_biography(catalog: dict, story_guides: dict, repo_roo
   
   <script type="application/ld+json">{get_breadcrumb_jsonld(breadcrumb_items)}</script>
   <script type="application/ld+json">{get_article_faqpage_jsonld(title, description, canonical, faqs)}</script>
+  {get_theme_toggle_script()}
 </body>
 </html>'''
     
@@ -1914,6 +2019,30 @@ def verify_output(repo_root: Path):
         guide_path = repo_root / "guides" / guide["slug"] / "index.html"
         if not guide_path.exists():
             errors.append(f"Missing guide page: guides/{guide['slug']}/index.html")
+
+    theme_markers = [
+        "localStorage.getItem('theme')",
+        '[data-theme="dark"]',
+        '[data-theme="light"]',
+        ':root:not([data-theme="light"])',
+        'class="theme-toggle"',
+    ]
+    subpage_paths = (
+        list((repo_root / "seasons").glob("*/index.html"))
+        + list((repo_root / "stories").glob("*/index.html"))
+        + list((repo_root / "guides").glob("*/index.html"))
+    )
+    if len(subpage_paths) < 46:
+        errors.append(f"Expected at least 46 generated subpages, found {len(subpage_paths)}")
+    for page_path in subpage_paths:
+        content = page_path.read_text(encoding="utf-8")
+        for marker in theme_markers:
+            if marker not in content:
+                errors.append(f"Missing theme marker {marker!r} in {page_path.relative_to(repo_root)}")
+        boot_pos = content.find("localStorage.getItem('theme')")
+        style_pos = content.find("<style>")
+        if boot_pos < 0 or style_pos < 0 or boot_pos > style_pos:
+            errors.append(f"Theme boot script must appear before CSS in {page_path.relative_to(repo_root)}")
     
     index_content = (repo_root / "index.html").read_text(encoding="utf-8")
     if GOOGLE_VERIFICATION not in index_content:
