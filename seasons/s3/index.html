@@ -23,8 +23,17 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap"></noscript>
   <style>
+    @font-face {
+      font-family: "Noto Serif TC Fallback";
+      src: local("Songti TC"), local("STSong"), local("PMingLiU"), local("Noto Serif CJK TC"), local("Times New Roman");
+      size-adjust: 100%;
+      ascent-override: 115.1%;
+      descent-override: 28.6%;
+      line-gap-override: 0%;
+    }
     :root {
       --bg: #F7EAE8;
       --bg-card: #FFFBF8;
@@ -65,7 +74,7 @@
       min-height: 100vh;
     }
     .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
-    h1, h2, h3 { font-family: "Noto Serif TC", serif; }
+    h1, h2, h3 { font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif; }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .breadcrumb {
@@ -325,11 +334,16 @@
       margin: 24px 0;
       text-align: center;
     }
+    .download-section picture {
+      display: block;
+    }
     .download-section img {
-      max-width: 100%;
+      width: 100%;
+      max-width: 280px;
       height: auto;
+      aspect-ratio: 4 / 5;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
     </style>
@@ -359,56 +373,56 @@
       <div class="episode-list">
         
         <a href="/stories/s3ep01/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/nUJYB1bFLko/mqdefault.jpg" alt="走路去巴黎的小男孩" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/nUJYB1bFLko/mqdefault.jpg" alt="走路去巴黎的小男孩" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP01</div>
             <div class="episode-title">走路去巴黎的小男孩</div>
           </div>
         </a>
         <a href="/stories/s3ep02/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/ly82akiIcqw/mqdefault.jpg" alt="可以疊起來的箱子" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/ly82akiIcqw/mqdefault.jpg" alt="可以疊起來的箱子" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP02</div>
             <div class="episode-title">可以疊起來的箱子</div>
           </div>
         </a>
         <a href="/stories/s3ep03/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/R0-M1m_YWmI/mqdefault.jpg" alt="打不開的神秘鎖" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/R0-M1m_YWmI/mqdefault.jpg" alt="打不開的神秘鎖" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP03</div>
             <div class="episode-title">打不開的神秘鎖</div>
           </div>
         </a>
         <a href="/stories/s3ep04/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/barO9-fhM_0/mqdefault.jpg" alt="棋盤格的秘密" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/barO9-fhM_0/mqdefault.jpg" alt="棋盤格的秘密" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP04</div>
             <div class="episode-title">棋盤格的秘密</div>
           </div>
         </a>
         <a href="/stories/s3ep05/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/QH_zG8-CZ4E/mqdefault.jpg" alt="兒子的花花圖案" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/QH_zG8-CZ4E/mqdefault.jpg" alt="兒子的花花圖案" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP05</div>
             <div class="episode-title">兒子的花花圖案</div>
           </div>
         </a>
         <a href="/stories/s3ep06/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/5C2fWON4nDg/mqdefault.jpg" alt="探險家的床箱子" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/5C2fWON4nDg/mqdefault.jpg" alt="探險家的床箱子" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP06</div>
             <div class="episode-title">探險家的床箱子</div>
           </div>
         </a>
         <a href="/stories/s3ep07/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/ft6EbuNr02g/mqdefault.jpg" alt="輕輕的旅行包" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/ft6EbuNr02g/mqdefault.jpg" alt="輕輕的旅行包" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP07</div>
             <div class="episode-title">輕輕的旅行包</div>
           </div>
         </a>
         <a href="/stories/s3ep08/" class="episode-link">
-          <img src="https://i.ytimg.com/vi/hBATP026lfE/mqdefault.jpg" alt="寶藏屋大回顧" class="episode-thumb" loading="lazy">
+          <img src="https://i.ytimg.com/vi/hBATP026lfE/mqdefault.jpg" alt="寶藏屋大回顧" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">S3EP08</div>
             <div class="episode-title">寶藏屋大回顧</div>

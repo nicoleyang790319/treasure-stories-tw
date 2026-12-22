@@ -23,8 +23,17 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap"></noscript>
   <style>
+    @font-face {
+      font-family: "Noto Serif TC Fallback";
+      src: local("Songti TC"), local("STSong"), local("PMingLiU"), local("Noto Serif CJK TC"), local("Times New Roman");
+      size-adjust: 100%;
+      ascent-override: 115.1%;
+      descent-override: 28.6%;
+      line-gap-override: 0%;
+    }
     :root {
       --bg: #F7EAE8;
       --bg-card: #FFFBF8;
@@ -65,7 +74,7 @@
       min-height: 100vh;
     }
     .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
-    h1, h2, h3 { font-family: "Noto Serif TC", serif; }
+    h1, h2, h3 { font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif; }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .breadcrumb {
@@ -325,11 +334,16 @@
       margin: 24px 0;
       text-align: center;
     }
+    .download-section picture {
+      display: block;
+    }
     .download-section img {
-      max-width: 100%;
+      width: 100%;
+      max-width: 280px;
       height: auto;
+      aspect-ratio: 4 / 5;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
     </style>
@@ -408,7 +422,10 @@
     
     <section class="download-section">
       <h2 style="font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
-      <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;">
+      <picture>
+        <source type="image/webp" srcset="/assets/bedtime-weekly-menu-280.webp 280w, /assets/bedtime-weekly-menu-560.webp 560w, /assets/bedtime-weekly-menu-840.webp 840w" sizes="280px">
+        <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" width="280" height="350" loading="lazy" decoding="async">
+      </picture>
       <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
       <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" class="btn btn-primary">下載每週睡前故事表</a>
     </section>
