@@ -1370,6 +1370,12 @@
     [data-theme="dark"] .btn-spotify { border-color: #4CD97B; color: #4CD97B; }
     [data-theme="dark"] .btn-apple { border-color: #D9A08C; color: #D9A08C; }
 
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-youtube { border-color: #E8B4B8; color: #E8B4B8; }
+      :root:not([data-theme="light"]) .btn-spotify { border-color: #4CD97B; color: #4CD97B; }
+      :root:not([data-theme="light"]) .btn-apple { border-color: #D9A08C; color: #D9A08C; }
+    }
+
     .btn-episode.disabled {
       background: var(--bg);
       border-color: var(--border);
