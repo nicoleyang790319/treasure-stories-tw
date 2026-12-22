@@ -63,6 +63,21 @@ def load_data(repo_root: Path):
 def get_common_head_styles():
     """Return common CSS styles for all pages"""
     return '''
+    @font-face {
+      font-family: "Noto Serif TC";
+      src: url("/assets/fonts/noto-serif-tc.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif TC Fallback";
+      src: local("Songti TC"), local("STSong"), local("PMingLiU"), local("Noto Serif CJK TC"), local("Times New Roman");
+      size-adjust: 100%;
+      ascent-override: 115.1%;
+      descent-override: 28.6%;
+      line-gap-override: 0%;
+    }
     :root {
       --bg: #F7EAE8;
       --bg-card: #FFFBF8;
@@ -103,7 +118,7 @@ def get_common_head_styles():
       min-height: 100vh;
     }
     .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
-    h1, h2, h3 { font-family: "Noto Serif TC", serif; }
+    h1, h2, h3 { font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif; }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .breadcrumb {
@@ -363,11 +378,16 @@ def get_common_head_styles():
       margin: 24px 0;
       text-align: center;
     }
+    .download-section picture {
+      display: block;
+    }
     .download-section img {
-      max-width: 100%;
+      width: 100%;
+      max-width: 280px;
       height: auto;
+      aspect-ratio: 4 / 5;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
     '''
@@ -399,9 +419,7 @@ def get_common_head(title: str, description: str, canonical: str, og_image: str 
   <meta name="theme-color" content="#2A2024" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
   <style>{get_common_head_styles()}</style>
 </head>'''
 
@@ -560,7 +578,7 @@ def generate_season_page(season: dict, catalog: dict, story_guides: dict, repo_r
         thumb_url = f"https://i.ytimg.com/vi/{ep['youtube_video_id']}/mqdefault.jpg"
         episodes_html += f'''
         <a href="/stories/{code}/" class="episode-link">
-          <img src="{thumb_url}" alt="{escape(ep['title'])}" class="episode-thumb" loading="lazy">
+          <img src="{thumb_url}" alt="{escape(ep['title'])}" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">{ep['code']}</div>
             <div class="episode-title">{escape(ep['title'])}</div>
@@ -672,7 +690,7 @@ def generate_episode_page(ep_data: dict, catalog_ep: dict, season: dict, catalog
     
     <div class="video-container" id="video-{video_id}">
       <div class="video-facade" onclick="loadVideo('{video_id}')" role="button" aria-label="播放影片">
-        <img src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" alt="{escape(ep_data['title'])} 影片縮圖" loading="lazy">
+        <img src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" alt="{escape(ep_data['title'])} 影片縮圖" width="480" height="360" loading="lazy" decoding="async">
         <div class="play-btn"></div>
       </div>
     </div>
@@ -751,7 +769,10 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
     download_section = f'''
     <section class="download-section">
       <h2 style="font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
-      <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;">
+      <picture>
+        <source type="image/webp" srcset="/assets/bedtime-weekly-menu-280.webp 280w, /assets/bedtime-weekly-menu-560.webp 560w, /assets/bedtime-weekly-menu-840.webp 840w" sizes="280px">
+        <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" width="280" height="350" loading="lazy" decoding="async">
+      </picture>
       <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
       <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" class="btn btn-primary">下載每週睡前故事表</a>
     </section>'''
@@ -1011,7 +1032,7 @@ def generate_guide_3_year_old(catalog: dict, story_guides: dict, repo_root: Path
                     thumb_url = f"https://i.ytimg.com/vi/{ep['youtube_video_id']}/mqdefault.jpg"
                     recommended_html += f'''
         <a href="/stories/{code.lower()}/" class="episode-link">
-          <img src="{thumb_url}" alt="{escape(guide.get('title', ep['title']))}" class="episode-thumb" loading="lazy">
+          <img src="{thumb_url}" alt="{escape(guide.get('title', ep['title']))}" class="episode-thumb" width="320" height="180" loading="lazy" decoding="async">
           <div class="episode-info">
             <div class="episode-code">{code}｜約 {ep['duration_min']:.0f} 分鐘</div>
             <div class="episode-title">{escape(guide.get('title', ep['title']))}</div>
@@ -1638,6 +1659,134 @@ Threads: {catalog['links']['threads']}
     (repo_root / "llms-full.txt").write_text(llms_full, encoding="utf-8")
 
 
+YT_ICON = '<svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>'
+SPOTIFY_ICON = '<svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>'
+APPLE_ICON = '<svg viewBox="0 0 24 24"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>'
+PLAY_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+SPARKLE_ICON = '<svg class="sparkle-icon" viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--accent)"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>'
+
+
+def taipei_day_of_year() -> int:
+    """Match the homepage JS day-of-year calculation in Asia/Taipei."""
+    now = datetime.now(timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo("Asia/Taipei"))
+    start = datetime(now.year, 1, 1, tzinfo=now.tzinfo)
+    return (now.date() - start.date()).days + 1
+
+
+def render_home_hero_html(catalog: dict) -> str:
+    sets = catalog.get("bedtime_quick_start_sets") or []
+    if not sets:
+        return '<div class="loading">載入中...</div>'
+    set_index = taipei_day_of_year() % len(sets)
+    current = sets[set_index]
+    duration_text = round(current["minutes"])
+    titles = "、".join(escape(t) for t in current.get("titles", []))
+    return f'''
+        <div class="hero-divider">
+          <div class="hero-divider-line"></div>
+          {SPARKLE_ICON}
+          <div class="hero-divider-line"></div>
+        </div>
+        <div class="hero-label">今晚的睡前故事</div>
+        <div class="hero-title">今晚的睡前故事｜約 {duration_text} 分鐘</div>
+        <div class="hero-set-name">{escape(current["label"])}</div>
+        <div class="hero-episodes">{titles}</div>
+        <div class="hero-duration">共約 {current["minutes"]:.1f} 分鐘</div>
+        <div class="hero-buttons">
+          <a href="{escape(current["start_url"])}" target="_blank" rel="noopener" class="btn-primary">
+            {PLAY_ICON}
+            用 YouTube 播放
+          </a>
+          <div class="hero-secondary-buttons">
+            <a href="{escape(catalog["links"]["spotify_show"])}" target="_blank" rel="noopener" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              用 Spotify 聽
+            </a>
+            <a href="{escape(catalog["links"]["apple_podcasts_tw"])}" target="_blank" rel="noopener" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864-.36 2.07-1.2 3.73-2.6 5.136-1.608 1.608-3.504 2.47-5.735 2.616-1.368.096-2.639-.12-3.86-.65-.637-.277-1.6-.837-1.743-.977-.09-.096-.03-.264.18-.528.36-.45.47-.525.636-.45.084.037.503.233.924.425 1.4.645 2.747.9 4.272.78 1.656-.12 3.07-.69 4.356-1.746 1.056-.87 1.86-2.024 2.3-3.322.26-.764.4-1.5.436-2.396.08-1.903-.48-3.636-1.64-5.075-1.308-1.616-3.14-2.61-5.206-2.82-.48-.048-1.464-.024-1.952.048-1.344.204-2.556.684-3.6 1.428-.336.236-.412.258-.528.168-.36-.264-.48-.398-.396-.535.168-.264 1.116-.996 1.86-1.428 1.68-.985 3.6-1.49 5.472-1.46.312.004.608.016.797.034z"/></svg>
+              用 Apple Podcasts 聽
+            </a>
+          </div>
+        </div>
+        <button class="btn-shuffle" onclick="shuffleSet()">換一組</button>'''
+
+
+def render_home_season_tabs_html(catalog: dict) -> str:
+    tabs = []
+    for index, season in enumerate(catalog.get("seasons", [])):
+        active = " active" if index == 0 else ""
+        selected = "true" if index == 0 else "false"
+        tabs.append(
+            f'<button class="season-tab{active}" role="tab" aria-selected="{selected}" onclick="switchSeason({index})">S{season["season"]} {escape(season["brand_zh"])}</button>'
+        )
+    return "".join(tabs)
+
+
+def render_home_episode_card(ep: dict, catalog: dict) -> str:
+    thumb_url = f"https://i.ytimg.com/vi/{ep['youtube_video_id']}/mqdefault.jpg"
+    podcast_ready = "已上架" in (ep.get("podcast_status") or "")
+    if podcast_ready:
+        spotify_btn = f'<a href="{escape(catalog["links"]["spotify_show"])}" target="_blank" rel="noopener" class="btn-episode btn-spotify">{SPOTIFY_ICON} Spotify</a>'
+    else:
+        spotify_btn = f'<span class="btn-episode btn-spotify disabled" aria-disabled="true">{SPOTIFY_ICON} 即將上架</span>'
+    if podcast_ready and ep.get("apple_episode_url"):
+        apple_btn = f'<a href="{escape(ep["apple_episode_url"])}" target="_blank" rel="noopener" class="btn-episode btn-apple">{APPLE_ICON} Apple</a>'
+    else:
+        apple_btn = f'<span class="btn-episode btn-apple disabled" aria-disabled="true">{APPLE_ICON} 即將上架</span>'
+    return f'''
+            <div class="episode-card">
+              <div class="episode-thumb">
+                <img src="{thumb_url}" alt="{escape(ep["title"])}" width="320" height="180" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <span class="episode-badge">{escape(ep["code"])}</span>
+              </div>
+              <div class="episode-info">
+                <div class="episode-title">{escape(ep["title"])}</div>
+                <div class="episode-duration">約 {ep["duration_min"]:.1f} 分鐘</div>
+                <div class="episode-buttons">
+                  <a href="{escape(ep["youtube_url"])}" target="_blank" rel="noopener" class="btn-episode btn-youtube">{YT_ICON} YouTube</a>
+                  {spotify_btn}
+                  {apple_btn}
+                </div>
+              </div>
+            </div>'''
+
+
+def render_home_season_content_html(catalog: dict) -> str:
+    """Pre-render the default S1 panel so first paint matches the JS layout."""
+    seasons = catalog.get("seasons") or []
+    if not seasons:
+        return ""
+    season = seasons[0]
+    status_text = season.get("status") or ""
+    status_badge = f'<span class="status-badge">{escape(status_text)}</span>' if status_text else ""
+    episodes_html = "".join(render_home_episode_card(ep, catalog) for ep in season.get("episodes", []))
+    return f'''
+        <div class="season-panel season-{season["season"]} active" role="tabpanel" id="season-{season["season"]}">
+          <div class="season-summary">
+            <div class="season-summary-header">
+              <div class="season-summary-title">S{season["season"]} {escape(season["brand_zh"])}</div>
+              {status_badge}
+            </div>
+            <div class="season-summary-info">{season["episode_count"]} 集，共約 {season["total_minutes_approx"]:.0f} 分鐘</div>
+            <a href="{escape(season["play_all_url"])}" target="_blank" rel="noopener" class="btn-season-play">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              整季連播
+            </a>
+          </div>
+          <div class="episode-list">{episodes_html}
+          </div>
+        </div>'''
+
+
+def replace_between(html: str, start_marker: str, end_marker: str, inner_html: str) -> str:
+    start = html.find(start_marker)
+    end = html.find(end_marker, start + len(start_marker) if start >= 0 else 0)
+    if start < 0 or end < 0:
+        print(f"Warning: Could not replace block starting at {start_marker}")
+        return html
+    return html[: start + len(start_marker)] + inner_html + html[end:]
+
+
 def update_index_html(catalog: dict, repo_root: Path):
     """Update index.html with embedded catalog, navigation links, OG images, and download section"""
     html_path = repo_root / "index.html"
@@ -1683,8 +1832,11 @@ def update_index_html(catalog: dict, repo_root: Path):
     
     download_section_html = '''
   <section id="weekly-menu" style="margin:24px 0;background:var(--bg-card);border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;">
-    <h2 style="font-family:'Noto Serif TC',serif;font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
-    <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" style="max-width:280px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 12px var(--shadow);">
+    <h2 style="font-family:'Noto Serif TC','Noto Serif TC Fallback',serif;font-size:1.1rem;color:var(--primary);margin-bottom:12px;">每週睡前故事表（可存手機）</h2>
+    <picture>
+      <source type="image/webp" srcset="/assets/bedtime-weekly-menu-280.webp 280w, /assets/bedtime-weekly-menu-560.webp 560w, /assets/bedtime-weekly-menu-840.webp 840w" sizes="280px">
+      <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" width="280" height="350" fetchpriority="high" decoding="async">
+    </picture>
     <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
     <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;background:var(--primary);color:var(--cta-text);min-height:44px;">下載每週睡前故事表</a>
   </section>'''
@@ -1694,6 +1846,31 @@ def update_index_html(catalog: dict, repo_root: Path):
         if insert_marker in new_html:
             insert_pos = new_html.find(insert_marker)
             new_html = new_html[:insert_pos] + download_section_html + '\n\n    ' + new_html[insert_pos:]
+
+    new_html = replace_between(
+        new_html,
+        '<section class="hero-card" id="heroCard">',
+        '</section>',
+        render_home_hero_html(catalog) + '\n    ',
+    )
+    new_html = replace_between(
+        new_html,
+        '<nav class="season-tabs" id="seasonTabs" role="tablist">',
+        '</nav>',
+        '\n      ' + render_home_season_tabs_html(catalog) + '\n    ',
+    )
+    season_start = new_html.find('<div class="season-content" id="seasonContent">')
+    weekly_start = new_html.find('<section id="weekly-menu"')
+    if season_start >= 0 and weekly_start > season_start:
+        season_open_end = season_start + len('<div class="season-content" id="seasonContent">')
+        new_html = (
+            new_html[:season_open_end]
+            + render_home_season_content_html(catalog)
+            + '\n    </div>\n\n      \n  '
+            + new_html[weekly_start:]
+        )
+    else:
+        print("Warning: Could not pre-render homepage season content")
     
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(new_html)
@@ -1716,6 +1893,12 @@ def verify_output(repo_root: Path):
         "assets/og/s4.png",
         "assets/og/s5.png",
         "assets/bedtime-weekly-menu.png",
+        "assets/bedtime-weekly-menu-280.webp",
+        "assets/bedtime-weekly-menu-560.webp",
+        "assets/bedtime-weekly-menu-840.webp",
+        "assets/brand-avatar.webp",
+        "assets/fonts/noto-serif-tc.woff2",
+        "assets/fonts/OFL.txt",
     ]
     
     for f in required_files:
