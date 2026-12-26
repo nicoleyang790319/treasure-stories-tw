@@ -2414,6 +2414,15 @@ def verify_output(repo_root: Path):
     index_content = (repo_root / "index.html").read_text(encoding="utf-8")
     if GOOGLE_VERIFICATION not in index_content:
         errors.append("Google Search Console verification meta tag missing from index.html")
+    homepage_theme_markers = [
+        ':root:not([data-theme="light"]) .theme-toggle .icon-moon',
+        ':root:not([data-theme="light"]) .season-1 .season-summary',
+        ':root:not([data-theme="light"]) .season-5 .status-badge',
+        ':root:not([data-theme="light"]) .season-2 .btn-season-play',
+    ]
+    for marker in homepage_theme_markers:
+        if marker not in index_content:
+            errors.append(f"Homepage missing system dark-mode style {marker!r}")
     
     sitemap_content = (repo_root / "sitemap.xml").read_text(encoding="utf-8")
     if not sitemap_content.startswith('<?xml'):
@@ -2498,6 +2507,15 @@ def verify_output(repo_root: Path):
             errors.append(f"Season s{season_num} main CJK count is {count}, expected >= 300")
         if "CollectionPage" not in season_html:
             errors.append(f"Season s{season_num} missing CollectionPage JSON-LD")
+        desc_match = _re.search(r'<meta name="description" content="([^"]*)"', season_html)
+        season_desc = desc_match.group(1) if desc_match else ""
+        if "故事介紹" not in season_desc:
+            errors.append(f"Season s{season_num} meta description should mention episode story intro links")
+        for banned in ("共讀提問", "睡前提問", "頁面提問", "親子提問"):
+            if banned in season_desc:
+                errors.append(f"Season s{season_num} meta description claims missing section: {banned}")
+        if "每一集的一句話重點" not in season_html or 'href="/stories/' not in season_html:
+            errors.append(f"Season s{season_num} missing episode highlight links")
 
     for guide in ALL_GUIDES:
         guide_html = (repo_root / "guides" / guide["slug"] / "index.html").read_text(encoding="utf-8")
@@ -2541,6 +2559,19 @@ def verify_output(repo_root: Path):
             for word in forbidden:
                 if word in content:
                     errors.append(f"Forbidden word '{word}' found in {f.relative_to(repo_root)}")
+
+    simplified_hits = ["着急"]
+    source_and_html = (
+        list((repo_root / "data").glob("*.json"))
+        + list(repo_root.glob("**/*.html"))
+        + [repo_root / "llms.txt", repo_root / "llms-full.txt"]
+    )
+    for f in source_and_html:
+        if f.exists():
+            content = f.read_text(encoding="utf-8")
+            for word in simplified_hits:
+                if word in content:
+                    errors.append(f"Simplified Chinese '{word}' found in {f.relative_to(repo_root)}")
     
     import unicodedata
     for f in files_to_check:
