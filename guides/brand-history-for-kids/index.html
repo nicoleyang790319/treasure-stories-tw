@@ -25,6 +25,7 @@
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  
   <style>
     @font-face {
       font-family: "Noto Serif TC";
@@ -421,6 +422,41 @@
       margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .related-list a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--card-text);
+    }
+    .related-list a:hover { border-color: var(--primary); text-decoration: none; }
+    .section-title {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .listen-links { font-size: 0.85rem; margin-top: 8px; }
+    .listen-links a { margin-right: 8px; }
     </style>
 </head>
 <body>
@@ -456,31 +492,36 @@
       
     <div class="card">
       <h3 style="color:var(--primary);margin-bottom:8px;">S1 卡地亞（Cartier）</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從「會飛的手錶」到「紅色小盒子」，講述路易卡地爾如何為飛行家朋友設計腕錶、三個手牽手的圓圈怎麼變成經典戒指、會魔法的時鐘是什麼樣子。</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從會飛的手錶到紅色小盒子，講述路易卡地爾如何為飛行家朋友設計腕錶、三個手牽手的圓圈怎麼變成經典戒指、神祕時鐘的秘密藏在哪裡。</p>
+      <p class="listen-links" style="margin-bottom:12px;">故事介紹：<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s1ep02/">三個手牽手的小圓圈</a>、<a href="/stories/s1ep03/">會魔法的神奇時鐘</a>、<a href="/stories/s1ep08/">裝滿驚喜的紅色小盒子</a></p>
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">8 集｜共約 31 分鐘</div>
       <a href="/seasons/s1/" class="btn btn-secondary" style="width:100%;">查看 S1 全部單集</a>
     </div>
     <div class="card">
       <h3 style="color:var(--primary);margin-bottom:8px;">S2 愛馬仕（Hermès）</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從「小馬的家」到「橘色盒子」，講述愛馬仕從馬具店變成精品品牌的故事，還有會唱歌的包包、公主最愛的凱莉包是怎麼來的。</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從小馬的家到橘色盒子，講述愛馬仕從馬具店慢慢長大的故事，還有會唱歌的包包、公主最愛的包包是怎麼來的。</p>
+      <p class="listen-links" style="margin-bottom:12px;">故事介紹：<a href="/stories/s2ep01/">小馬的家</a>、<a href="/stories/s2ep02/">會唱歌的包包</a>、<a href="/stories/s2ep05/">意外的橘色盒子</a>、<a href="/stories/s2ep06/">公主最愛的包包</a></p>
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">8 集｜共約 28 分鐘</div>
       <a href="/seasons/s2/" class="btn btn-secondary" style="width:100%;">查看 S2 全部單集</a>
     </div>
     <div class="card">
       <h3 style="color:var(--primary);margin-bottom:8px;">S3 路易威登（Louis Vuitton）</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從「走路去巴黎的小男孩」到「輕輕的旅行包」，講述 14 歲的路易威登如何徒步走到巴黎追夢，發明可以疊起來的平頂箱子。</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從走路去巴黎的小男孩到輕輕的旅行包，講述 14 歲的路易威登如何徒步走到巴黎追夢，發明可以疊起來的平頂箱子。</p>
+      <p class="listen-links" style="margin-bottom:12px;">故事介紹：<a href="/stories/s3ep01/">走路去巴黎的小男孩</a>、<a href="/stories/s3ep02/">可以疊起來的箱子</a>、<a href="/stories/s3ep07/">輕輕的旅行包</a></p>
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">8 集｜共約 22 分鐘</div>
       <a href="/seasons/s3/" class="btn btn-secondary" style="width:100%;">查看 S3 全部單集</a>
     </div>
     <div class="card">
       <h3 style="color:var(--primary);margin-bottom:8px;">S4 香奈兒（Chanel）</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從「戴帽子的小女孩」到「兩個 C」，講述香奈兒可可小姐如何從做帽子開始，讓女生也能穿條紋衣、設計出 5 號香水和菱格紋包包。</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從戴帽子的小女孩到兩個 C，講述香奈兒可可小姐如何從做帽子開始，讓人穿上舒服的條紋衣，並做出 5 號香水與能背在肩上的包包。</p>
+      <p class="listen-links" style="margin-bottom:12px;">故事介紹：<a href="/stories/s4ep01/">戴帽子的小女孩</a>、<a href="/stories/s4ep02/">舒服的條紋衣</a>、<a href="/stories/s4ep04/">5號香水瓶</a>、<a href="/stories/s4ep05/">菱格紋包包</a>、<a href="/stories/s4ep07/">兩個C</a></p>
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">8 集｜共約 25 分鐘</div>
       <a href="/seasons/s4/" class="btn btn-secondary" style="width:100%;">查看 S4 全部單集</a>
     </div>
     <div class="card">
       <h3 style="color:var(--primary);margin-bottom:8px;">S5 蒂芙尼（Tiffany & Co.）</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從「知更鳥蛋的小藍盒」開始，講述蒂芙尼如何用一個藍色小盒子，讓送禮變得更有儀式感。</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">從知更鳥蛋的小藍盒開始，講述蒂芙尼如何用一個藍色小盒子，讓送禮變得更有儀式感。</p>
+      <p class="listen-links" style="margin-bottom:12px;">故事介紹：<a href="/stories/s5ep01/">知更鳥蛋的小藍盒</a></p>
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">1 集｜共約 4 分鐘</div>
       <a href="/seasons/s5/" class="btn btn-secondary" style="width:100%;">查看 S5 全部單集</a>
     </div>
@@ -489,11 +530,16 @@
     <section class="guide-section">
       <h2>孩子會學到什麼？</h2>
       <ul style="padding-left:20px;color:var(--text-muted);">
-        <li><strong style="color:var(--card-text);">解決問題的創意</strong>：飛行家的朋友想看時間，所以發明了腕錶</li>
-        <li><strong style="color:var(--card-text);">堅持夢想的勇氣</strong>：14 歲的男孩走了 400 公里去巴黎追夢</li>
-        <li><strong style="color:var(--card-text);">簡單也能很美</strong>：三個圓圈、一朵白花、一個藍盒子都能成為經典</li>
-        <li><strong style="color:var(--card-text);">改變世界的想法</strong>：讓女生也能穿舒服的條紋衣</li>
+        <li><strong style="color:var(--card-text);">解決問題的創意</strong>：飛行家的朋友想看時間，所以把錶戴上手腕。可先聽 <a href="/stories/s1ep01/">會飛的手錶</a></li>
+        <li><strong style="color:var(--card-text);">堅持夢想的勇氣</strong>：14 歲的男孩走了很遠的路去巴黎追夢。可先聽 <a href="/stories/s3ep01/">走路去巴黎的小男孩</a></li>
+        <li><strong style="color:var(--card-text);">簡單也能很美</strong>：三個圓圈、一朵白花、一個藍盒子都能成為經典。可聽 <a href="/stories/s1ep02/">三個手牽手的小圓圈</a>、<a href="/stories/s4ep06/">山茶花</a>、<a href="/stories/s5ep01/">知更鳥蛋的小藍盒</a></li>
+        <li><strong style="color:var(--card-text);">舒服也能很自在</strong>：讓人跑跳也舒服的條紋衣。可先聽 <a href="/stories/s4ep02/">舒服的條紋衣</a></li>
       </ul>
+    </section>
+
+    <section class="guide-section">
+      <h2>常見問題</h2>
+      <div class="faq-item"><div class="faq-q">孩子需要先認識這些品牌嗎？</div><div class="faq-a">不需要。故事用孩子聽得懂的畫面，例如<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s3ep01/">走路去巴黎的小男孩</a>，讓他們先被情節吸引。</div></div><div class="faq-item"><div class="faq-q">這些故事是在介紹商品嗎？</div><div class="faq-a">不是。故事說的是創辦人遇到的困難、友情與點子，讓孩子認識漂亮的東西是怎麼被想出來的。</div></div><div class="faq-item"><div class="faq-q">第一次聽建議從哪一集開始？</div><div class="faq-a">可以從<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s2ep01/">小馬的家</a>或<a href="/stories/s3ep01/">走路去巴黎的小男孩</a>開始，這三集情節清楚，也方便聽完一起聊。</div></div>
     </section>
     
     <div class="btn-group" style="justify-content:center;">
@@ -526,6 +572,7 @@
 
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://treasure-stories-tw.pages.dev"}, {"@type": "ListItem", "position": 2, "name": "品牌歷史故事", "item": "https://treasure-stories-tw.pages.dev/guides/brand-history-for-kids/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "給孩子的 5 個經典品牌歷史故事｜漂亮寶藏故事屋", "description": "用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼的真實歷史改編成孩子聽得懂的睡前故事，讓 3-6 歲的孩子認識創辦人的故事與設計靈感。", "url": "https://treasure-stories-tw.pages.dev/guides/brand-history-for-kids/", "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"}, "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "孩子需要先認識這些品牌嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。故事用孩子聽得懂的畫面，例如會飛的手錶、走路去巴黎的小男孩，讓他們先被情節吸引。"}}, {"@type": "Question", "name": "這些故事是在介紹商品嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。故事說的是創辦人遇到的困難、友情與點子，讓孩子認識漂亮的東西是怎麼被想出來的。"}}, {"@type": "Question", "name": "第一次聽建議從哪一集開始？", "acceptedAnswer": {"@type": "Answer", "text": "可以從會飛的手錶、小馬的家或走路去巴黎的小男孩開始，這三集情節清楚，也方便聽完一起聊。"}}]}]}</script>
   <script>
 function getPreferredTheme(){var s=localStorage.getItem('theme');if(s==='dark'||s==='light')return s;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')||getPreferredTheme();var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}

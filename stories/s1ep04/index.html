@@ -7,11 +7,11 @@
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>珠寶店裡的小豹｜S1 卡地亞｜漂亮寶藏故事屋</title>
-  <meta name="description" content="小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！">
+  <meta name="description" content="小豹不住樹林，卻出現在珠寶店。從腕錶上的斑點到可以別在衣服上的小豹，帶 3 到 6 歲孩子練習觀察動物花紋，約 3.7 分鐘。頁內有完整摘要、適讀標籤與三個睡前親子提問，方便聽完一起聊。">
   <link rel="canonical" href="https://treasure-stories-tw.pages.dev/stories/s1ep04/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="珠寶店裡的小豹｜S1 卡地亞｜漂亮寶藏故事屋">
-  <meta property="og:description" content="小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！">
+  <meta property="og:description" content="小豹不住樹林，卻出現在珠寶店。從腕錶上的斑點到可以別在衣服上的小豹，帶 3 到 6 歲孩子練習觀察動物花紋，約 3.7 分鐘。頁內有完整摘要、適讀標籤與三個睡前親子提問，方便聽完一起聊。">
   <meta property="og:url" content="https://treasure-stories-tw.pages.dev/stories/s1ep04/">
   <meta property="og:image" content="https://treasure-stories-tw.pages.dev/assets/og/s1.png">
   <meta property="og:image:width" content="1200">
@@ -19,12 +19,13 @@
   <meta property="og:site_name" content="漂亮寶藏故事屋">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="珠寶店裡的小豹｜S1 卡地亞｜漂亮寶藏故事屋">
-  <meta name="twitter:description" content="小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！">
+  <meta name="twitter:description" content="小豹不住樹林，卻出現在珠寶店。從腕錶上的斑點到可以別在衣服上的小豹，帶 3 到 6 歲孩子練習觀察動物花紋，約 3.7 分鐘。頁內有完整摘要、適讀標籤與三個睡前親子提問，方便聽完一起聊。">
   <meta name="twitter:image" content="https://treasure-stories-tw.pages.dev/assets/og/s1.png">
   <meta name="theme-color" content="#2A2024" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  
   <style>
     @font-face {
       font-family: "Noto Serif TC";
@@ -421,6 +422,41 @@
       margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .related-list a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--card-text);
+    }
+    .related-list a:hover { border-color: var(--primary); text-decoration: none; }
+    .section-title {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .listen-links { font-size: 0.85rem; margin-top: 8px; }
+    .listen-links a { margin-right: 8px; }
     </style>
 </head>
 <body>
@@ -434,49 +470,74 @@
     <nav class="breadcrumb" aria-label="麵包屑導航">
       <a href="/">首頁</a> &gt; <a href="/seasons/s1/">S1 卡地亞</a> &gt; 珠寶店裡的小豹
     </nav>
-    
+
     <header class="page-header">
       <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">S1EP04</div>
       <h1 class="page-title">珠寶店裡的小豹</h1>
       <p class="page-subtitle">S1 卡地亞（Cartier）</p>
     </header>
-    
+
     <div class="video-container" id="video-aNrJlzTrsAg">
       <div class="video-facade" onclick="loadVideo('aNrJlzTrsAg')" role="button" aria-label="播放影片">
         <img src="https://i.ytimg.com/vi/aNrJlzTrsAg/hqdefault.jpg" alt="珠寶店裡的小豹 影片縮圖" width="480" height="360" loading="lazy" decoding="async">
         <div class="play-btn"></div>
       </div>
     </div>
-    
+
     <div class="meta-row">
       <span class="meta-item">約 3.7 分鐘</span>
-      <span class="meta-item">適合 3-6 歲</span>
+      <span class="meta-item">適合 3 到 6 歲</span>
       <span class="meta-item">卡地亞 系列</span>
     </div>
-    
+
     <div class="btn-group">
       <a href="https://youtu.be/aNrJlzTrsAg" target="_blank" rel="noopener" class="btn btn-primary">YouTube</a>
       <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn btn-secondary">Spotify</a>
       <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400" target="_blank" rel="noopener" class="btn btn-secondary">Apple Podcasts</a>
     </div>
-    
+
     <section class="card" style="margin-top:24px;">
-      <h2 style="font-size:1rem;color:var(--primary);margin-bottom:12px;">故事簡介</h2>
-      <p class="synopsis">小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！</p>
+      <h2 class="section-title">完整故事摘要</h2>
+      <p class="synopsis">故事先請孩子猜：今天這隻小豹會出現在哪裡？樹林？動物園？都不是，牠出現在一間珠寶店。小豹有圓圓的耳朵、長長的尾巴，身上好多黑色斑點。孩子會先在手錶上看見這些斑點，好像動物的花紋跑到了錶面上。後來設計師珍妮一步一步想：如果斑點可以變成一隻真正站得住的小豹呢？她從頭、腳、尾巴慢慢畫、慢慢做，最後金色的小豹完成了，還能別在衣服上。故事用四歲孩子熟悉的動物出發，不談價格，也不鼓勵擁有珠寶，只練習觀察、想像與欣賞。孩子會注意到斑點、姿態，以及「把看到的動物變成一個小裝飾」這件事。結尾請孩子想想自己最喜歡哪一種動物，牠身上哪個地方最特別，也可以一起畫出來。</p>
     </section>
-    
+
+    <section class="card" style="margin-top:16px;">
+      <h2 class="section-title">本集主題與適讀情境標籤</h2>
+      <div class="tag-row"><span class="tag">觀察</span><span class="tag">動物</span><span class="tag">想像</span><span class="tag">美感</span><span class="tag">適合 3 到 6 歲</span><span class="tag">睡前</span><span class="tag">安靜時間</span><span class="tag">親子共聽</span></div>
+      <p style="margin-top:12px;">一隻有圓耳朵、長尾巴和黑色斑點的小豹，不住樹林也不住動物園，竟然出現在珠寶店裡。孩子從腕錶上的斑點，看到後來立體的小豹胸針，練習觀察動物身上的花紋。</p>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2 class="section-title">家長共讀觀察與陪伴建議</h2>
+      <p>三歲孩子聽這集，通常先興奮於「小豹跑進店裡」。你可以請他在自己手臂上用手指點斑點，把聽覺變成觸覺遊戲。有的孩子會擔心小豹是真的動物被關起來，請清楚說故事裡的小豹是做出來的樣子，不是把動物關在店裡。四五歲孩子會問珍妮是誰，你可以用「很會做東西的阿姨」帶過，不必一次講完職稱。聽完一起找找衣服、杯子或繪本上有沒有動物花紋，練習「我看見什麼」。若孩子怕大型貓科動物，就把焦點放在圓耳朵和斑點，而不是牙齒。</p>
+    </section>
+
     
     <div class="bedtime-prompts">
       <div class="bedtime-title">睡前親子聊一聊</div>
-      <ul><li>珠寶店裡有一隻小豹，你會想養什麼特別的動物？</li><li>珍妮小姐很勇敢，你有沒有做過勇敢的事？</li></ul>
+      <ul><li>小豹為什麼不住在樹林，卻出現在珠寶店裡？你最先注意到牠身上哪一個地方？</li><li>如果你想把最喜歡的動物變成一個小裝飾，你會留下牠的斑點、耳朵還是尾巴？</li><li>珍妮一步一步才做出小豹。你學一件新事情時，會不會也想先慢慢看、慢慢試？</li></ul>
     </div>
-    
+
+    <section class="card" style="margin-top:16px;">
+      <h2 class="section-title">延伸閱讀指南</h2>
+      <div class="related-list">
+        <a href="/guides/3-year-old-bedtime-stories/">3 歲睡前故事</a><a href="/guides/kids-podcast-3-to-6/">幼兒 Podcast 推薦</a><a href="/guides/bedtime-playlists/">睡前故事組合</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2 class="section-title">你可能也會喜歡的故事</h2>
+      <div class="related-list">
+        <a href="/stories/s2ep01/">S2EP01 小馬的家</a><a href="/stories/s4ep06/">S4EP06 山茶花</a><a href="/stories/s5ep01/">S5EP01 知更鳥蛋的小藍盒</a>
+      </div>
+    </section>
+
     <nav class="nav-buttons">
       <a href="/stories/s1ep03/" class="nav-btn"><span class="nav-btn-label">上一集</span>會魔法的神奇時鐘</a>
       <a href="/stories/s1ep05/" class="nav-btn"><span class="nav-btn-label">下一集</span>彩色的寶石水果園</a>
     </nav>
   </main>
-  
+
   
   <footer class="footer-nav container">
     <div class="footer-links">
@@ -499,7 +560,7 @@
     <p class="copyright">獨立創作的兒童故事，非品牌官方或業配</p>
   </footer>
 
-  
+
   <script>
     function loadVideo(id) {
       const container = document.getElementById('video-' + id);
@@ -507,8 +568,8 @@
     }
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://treasure-stories-tw.pages.dev"}, {"@type": "ListItem", "position": 2, "name": "S1 卡地亞", "item": "https://treasure-stories-tw.pages.dev/seasons/s1/"}, {"@type": "ListItem", "position": 3, "name": "珠寶店裡的小豹", "item": "https://treasure-stories-tw.pages.dev/stories/s1ep04/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "兒童故事｜卡地亞 珠寶店裡的小豹｜漂亮寶藏故事屋 EP04", "description": "小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！", "thumbnailUrl": "https://i.ytimg.com/vi/aNrJlzTrsAg/hqdefault.jpg", "uploadDate": "2026-01-01", "contentUrl": "https://youtu.be/aNrJlzTrsAg", "embedUrl": "https://www.youtube-nocookie.com/embed/aNrJlzTrsAg", "duration": "PT3M"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PodcastEpisode", "name": "珠寶店裡的小豹", "description": "小朋友，歡迎來到漂亮寶藏故事屋！今天，我們要來找一隻小豹。牠有圓圓的耳朵、長長的尾巴，身上還有好多黑色的斑點。你猜猜看，今天這隻小豹會出現在哪裡呢？是在樹林裡嗎？還是在動物園裡呢？都不是喔！牠竟然出現在一間珠寶店裡！", "episodeNumber": 4, "partOfSeason": {"@type": "PodcastSeason", "seasonNumber": 1, "name": "S1 卡地亞"}, "partOfSeries": {"@type": "PodcastSeries", "name": "漂亮寶藏故事屋", "url": "https://treasure-stories-tw.pages.dev"}, "url": "https://youtu.be/aNrJlzTrsAg", "timeRequired": "PT3M"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "兒童故事｜卡地亞 珠寶店裡的小豹｜漂亮寶藏故事屋 EP04", "description": "一隻有圓耳朵、長尾巴和黑色斑點的小豹，不住樹林也不住動物園，竟然出現在珠寶店裡。孩子從腕錶上的斑點，看到後來立體的小豹胸針，練習觀察動物身上的花紋。", "thumbnailUrl": "https://i.ytimg.com/vi/aNrJlzTrsAg/hqdefault.jpg", "uploadDate": "2026-01-01", "contentUrl": "https://youtu.be/aNrJlzTrsAg", "embedUrl": "https://www.youtube-nocookie.com/embed/aNrJlzTrsAg", "duration": "PT3M"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PodcastEpisode", "name": "珠寶店裡的小豹", "description": "一隻有圓耳朵、長尾巴和黑色斑點的小豹，不住樹林也不住動物園，竟然出現在珠寶店裡。孩子從腕錶上的斑點，看到後來立體的小豹胸針，練習觀察動物身上的花紋。", "episodeNumber": 4, "partOfSeason": {"@type": "PodcastSeason", "seasonNumber": 1, "name": "S1 卡地亞"}, "partOfSeries": {"@type": "PodcastSeries", "name": "漂亮寶藏故事屋", "url": "https://treasure-stories-tw.pages.dev"}, "url": "https://youtu.be/aNrJlzTrsAg", "timeRequired": "PT3M"}</script>
   <script>
 function getPreferredTheme(){var s=localStorage.getItem('theme');if(s==='dark'||s==='light')return s;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')||getPreferredTheme();var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
