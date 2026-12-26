@@ -2,6 +2,9 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
+  <script>
+(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);}}catch(e){}})();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>漂亮寶藏故事屋｜給 3 到 6 歲孩子的睡前小故事</title>
   <meta name="description" content="漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，一集三分鐘左右。用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼背後的歷史改編，在 YouTube、Spotify、Apple Podcasts 收聽。">
@@ -674,6 +677,7 @@
       --text: #4A2E22;
       --text-muted: #7A5B50;
       --primary: #8E3B46;
+      --primary-fill: #8E3B46;
       --accent: #D4A55A;
       --rose-gold: #C08A7A;
       --rose-gold-light: #E2C8C0;
@@ -690,7 +694,8 @@
         --bg-elevated: #423339;
         --text: #F7EAE8;
         --text-muted: #D4BEB8;
-        --primary: #A64956;
+        --primary: #E8B4B8;
+        --primary-fill: #A64956;
         --accent: #F2C46D;
         --rose-gold: #D9A08C;
         --rose-gold-light: #5A4A4F;
@@ -707,6 +712,7 @@
       --text: #4A2E22;
       --text-muted: #7A5B50;
       --primary: #8E3B46;
+      --primary-fill: #8E3B46;
       --accent: #D4A55A;
       --rose-gold: #C08A7A;
       --rose-gold-light: #E2C8C0;
@@ -722,7 +728,8 @@
       --bg-elevated: #423339;
       --text: #F7EAE8;
       --text-muted: #D4BEB8;
-      --primary: #A64956;
+      --primary: #E8B4B8;
+      --primary-fill: #A64956;
       --accent: #F2C46D;
       --rose-gold: #D9A08C;
       --rose-gold-light: #5A4A4F;
@@ -977,7 +984,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--primary);
+      background: var(--primary-fill);
       color: var(--cta-text);
       font-size: 1.05rem;
       font-weight: 600;
@@ -1072,9 +1079,9 @@
     }
 
     .season-tab.active {
-      background: var(--primary);
+      background: var(--primary-fill);
       color: var(--cta-text);
-      border-color: var(--primary);
+      border-color: var(--primary-fill);
     }
 
     .season-tab:hover:not(.active) {
@@ -1299,7 +1306,7 @@
       font-weight: 600;
       padding: 2px 6px;
       border-radius: 4px;
-      background: var(--primary);
+      background: var(--primary-fill);
       color: var(--cta-text);
     }
 
@@ -1321,6 +1328,14 @@
     .episode-duration {
       font-size: 0.8rem;
       color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .episode-story-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
       margin-bottom: 8px;
     }
 
@@ -1574,10 +1589,46 @@
       line-height: 1.7;
     }
 
-    /* Static catalog - hidden when JS loads, visible for crawlers */
+    /* Static catalog stays in HTML for crawlers; JS catalog replaces the interactive view. */
     .static-catalog {
       padding: 24px 16px;
       margin: 0;
+    }
+
+    .episode-directory {
+      padding: 8px 16px 24px;
+    }
+
+    .episode-directory h2 {
+      font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .episode-directory h3 {
+      font-size: 1rem;
+      margin: 16px 0 8px;
+    }
+
+    .episode-directory h3 a,
+    .episode-directory li a,
+    .episode-directory p a {
+      color: var(--primary);
+    }
+
+    .episode-directory p {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .episode-directory ul {
+      padding-left: 20px;
+      color: var(--card-text);
+    }
+
+    .episode-directory li {
+      margin-bottom: 6px;
     }
 
     .static-catalog h2 {
@@ -1699,12 +1750,12 @@
           <div class="hero-divider-line"></div>
         </div>
         <div class="hero-label">今晚的睡前故事</div>
-        <div class="hero-title">今晚的睡前故事｜約 11 分鐘</div>
-        <div class="hero-set-name">路易威登 S3 EP01–EP04</div>
-        <div class="hero-episodes">走路去巴黎的小男孩、可以疊起來的箱子、打不開的神秘鎖、棋盤格的秘密</div>
-        <div class="hero-duration">共約 11.2 分鐘</div>
+        <div class="hero-title">今晚的睡前故事｜約 15 分鐘</div>
+        <div class="hero-set-name">卡地亞 S1 EP01–EP03</div>
+        <div class="hero-episodes">會飛的手錶、三個手牽手的小圓圈、會魔法的神奇時鐘</div>
+        <div class="hero-duration">共約 14.8 分鐘</div>
         <div class="hero-buttons">
-          <a href="https://www.youtube.com/watch?v=nUJYB1bFLko&amp;list=PLCZeBDlOQM8U" target="_blank" rel="noopener" class="btn-primary">
+          <a href="https://www.youtube.com/watch?v=9tuMRSexsjk&amp;list=PLWDBw7imfDhM" target="_blank" rel="noopener" class="btn-primary">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             用 YouTube 播放
           </a>
@@ -1748,6 +1799,7 @@
               <div class="episode-info">
                 <div class="episode-title">會飛的手錶</div>
                 <div class="episode-duration">約 3.6 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep01/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/9tuMRSexsjk" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1763,6 +1815,7 @@
               <div class="episode-info">
                 <div class="episode-title">三個手牽手的小圓圈</div>
                 <div class="episode-duration">約 6.0 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep02/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/DyDfgWcbhbE" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1778,6 +1831,7 @@
               <div class="episode-info">
                 <div class="episode-title">會魔法的神奇時鐘</div>
                 <div class="episode-duration">約 5.2 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep03/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/kwscG_NOgpk" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1793,6 +1847,7 @@
               <div class="episode-info">
                 <div class="episode-title">珠寶店裡的小豹</div>
                 <div class="episode-duration">約 3.7 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep04/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/aNrJlzTrsAg" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1808,6 +1863,7 @@
               <div class="episode-info">
                 <div class="episode-title">彩色的寶石水果園</div>
                 <div class="episode-duration">約 3.3 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep05/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/Gz_U3iLS9C4" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1823,6 +1879,7 @@
               <div class="episode-info">
                 <div class="episode-title">用小螺絲鎖住的愛</div>
                 <div class="episode-duration">約 3.4 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep06/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/rk8VTtSA1SY" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1838,6 +1895,7 @@
               <div class="episode-info">
                 <div class="episode-title">變身手環的小釘子</div>
                 <div class="episode-duration">約 3.2 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep07/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/VdTD6G-w9uQ" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1853,6 +1911,7 @@
               <div class="episode-info">
                 <div class="episode-title">裝滿驚喜的紅色小盒子</div>
                 <div class="episode-duration">約 3.0 分鐘</div>
+                <a class="episode-story-link" href="/stories/s1ep08/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="https://youtu.be/z1d_FzFNH8k" target="_blank" rel="noopener" class="btn-episode btn-youtube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg> YouTube</a>
                   <a href="https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G" target="_blank" rel="noopener" class="btn-episode btn-spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
@@ -1872,7 +1931,7 @@
       <img src="/assets/bedtime-weekly-menu.png" alt="每週睡前故事表" width="280" height="350" fetchpriority="high" decoding="async">
     </picture>
     <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">精選一週七天的故事，存到手機方便查看</p>
-    <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;background:var(--primary);color:var(--cta-text);min-height:44px;">下載每週睡前故事表</a>
+    <a href="/assets/bedtime-weekly-menu.png" download="漂亮寶藏故事屋_每週睡前故事表.png" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;background:var(--primary-fill);color:var(--cta-text);min-height:44px;">下載每週睡前故事表</a>
   </section>
 
     <section id="faq" class="faq-section">
@@ -1932,8 +1991,7 @@
 
   <section id="static-catalog" class="static-catalog">
     <h2>故事目錄</h2>
-    <p>漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，每集約 3 分鐘。目前共有 5 季、33 集，總長約 109 分鐘。</p>
-    
+    <p>漂亮寶藏故事屋是給 3 到 6 歲孩子的睡前小故事，每集約 3 分鐘。目前共有 5 季、33 集。每一集都有故事介紹與共讀提問。</p>
     <h3>收聽平台</h3>
     <ul>
       <li><a href="https://www.youtube.com/@TreasureStoriesTW">YouTube 頻道</a></li>
@@ -1941,90 +1999,142 @@
       <li><a href="https://podcasts.apple.com/tw/podcast/id6845377325">Apple Podcasts</a></li>
       <li><a href="https://www.threads.com/@treasurestoriestw">Threads</a></li>
     </ul>
-
     <article id="season-1-static">
       <h3>第 1 季：卡地亞（Cartier）</h3>
       <p>8 集，共約 31 分鐘。完結（8 集）</p>
-      <p><a href="https://www.youtube.com/playlist?list=PLWDBw7imfDhM">YouTube 播放清單</a></p>
+      <p><a href="/seasons/s1/">查看第 1 季介紹</a>｜<a href="https://www.youtube.com/playlist?list=PLWDBw7imfDhM">YouTube 播放清單</a></p>
       <ol>
-        <li id="S1EP01">會飛的手錶（約 3.6 分鐘） - <a href="https://youtu.be/9tuMRSexsjk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711342">Apple Podcasts</a></li>
-        <li id="S1EP02">三個手牽手的小圓圈（約 6.0 分鐘） - <a href="https://youtu.be/DyDfgWcbhbE">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711425">Apple Podcasts</a></li>
-        <li id="S1EP03">會魔法的神奇時鐘（約 5.2 分鐘） - <a href="https://youtu.be/kwscG_NOgpk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711505">Apple Podcasts</a></li>
-        <li id="S1EP04">珠寶店裡的小豹（約 3.7 分鐘） - <a href="https://youtu.be/aNrJlzTrsAg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400">Apple Podcasts</a></li>
-        <li id="S1EP05">彩色的寶石水果園（約 3.3 分鐘） - <a href="https://youtu.be/Gz_U3iLS9C4">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807090731">Apple Podcasts</a></li>
-        <li id="S1EP06">用小螺絲鎖住的愛（約 3.4 分鐘） - <a href="https://youtu.be/rk8VTtSA1SY">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807091006">Apple Podcasts</a></li>
-        <li id="S1EP07">變身手環的小釘子（約 3.2 分鐘） - <a href="https://youtu.be/VdTD6G-w9uQ">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093187">Apple Podcasts</a></li>
-        <li id="S1EP08">裝滿驚喜的紅色小盒子（約 3.0 分鐘） - <a href="https://youtu.be/z1d_FzFNH8k">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093300">Apple Podcasts</a></li>
+        <li id="S1EP01"><a href="/stories/s1ep01/">會飛的手錶</a>（約 3.6 分鐘） - <a href="https://youtu.be/9tuMRSexsjk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711342">Apple Podcasts</a></li>
+        <li id="S1EP02"><a href="/stories/s1ep02/">三個手牽手的小圓圈</a>（約 6.0 分鐘） - <a href="https://youtu.be/DyDfgWcbhbE">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711425">Apple Podcasts</a></li>
+        <li id="S1EP03"><a href="/stories/s1ep03/">會魔法的神奇時鐘</a>（約 5.2 分鐘） - <a href="https://youtu.be/kwscG_NOgpk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711505">Apple Podcasts</a></li>
+        <li id="S1EP04"><a href="/stories/s1ep04/">珠寶店裡的小豹</a>（約 3.7 分鐘） - <a href="https://youtu.be/aNrJlzTrsAg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400">Apple Podcasts</a></li>
+        <li id="S1EP05"><a href="/stories/s1ep05/">彩色的寶石水果園</a>（約 3.3 分鐘） - <a href="https://youtu.be/Gz_U3iLS9C4">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807090731">Apple Podcasts</a></li>
+        <li id="S1EP06"><a href="/stories/s1ep06/">用小螺絲鎖住的愛</a>（約 3.4 分鐘） - <a href="https://youtu.be/rk8VTtSA1SY">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807091006">Apple Podcasts</a></li>
+        <li id="S1EP07"><a href="/stories/s1ep07/">變身手環的小釘子</a>（約 3.2 分鐘） - <a href="https://youtu.be/VdTD6G-w9uQ">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093187">Apple Podcasts</a></li>
+        <li id="S1EP08"><a href="/stories/s1ep08/">裝滿驚喜的紅色小盒子</a>（約 3.0 分鐘） - <a href="https://youtu.be/z1d_FzFNH8k">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093300">Apple Podcasts</a></li>
       </ol>
     </article>
     <article id="season-2-static">
       <h3>第 2 季：愛馬仕（Hermès）</h3>
       <p>8 集，共約 28 分鐘。完結（8 集）</p>
-      <p><a href="https://www.youtube.com/playlist?list=PLINMOv8dfTHY">YouTube 播放清單</a></p>
+      <p><a href="/seasons/s2/">查看第 2 季介紹</a>｜<a href="https://www.youtube.com/playlist?list=PLINMOv8dfTHY">YouTube 播放清單</a></p>
       <ol>
-        <li id="S2EP01">小馬的家（約 4.3 分鐘） - <a href="https://youtu.be/lSsymMPiQSk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711452">Apple Podcasts</a></li>
-        <li id="S2EP02">會唱歌的包包（約 5.3 分鐘） - <a href="https://youtu.be/SrHt49Dc3dg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711451">Apple Podcasts</a></li>
-        <li id="S2EP03">生日派對的漂亮方巾（約 3.4 分鐘） - <a href="https://youtu.be/puyqE016DLU">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711504">Apple Podcasts</a></li>
-        <li id="S2EP04">海邊的鍊子寶藏（約 3.0 分鐘） - <a href="https://youtu.be/eDbPX2UqP60">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711424">Apple Podcasts</a></li>
-        <li id="S2EP05">意外的橘色盒子（約 2.8 分鐘） - <a href="https://youtu.be/ZfVx4bEwpes">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711482">Apple Podcasts</a></li>
-        <li id="S2EP06">公主最愛的包包（約 2.7 分鐘） - <a href="https://youtu.be/HyAkqJQlOcM">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711450">Apple Podcasts</a></li>
-        <li id="S2EP07">掉滿地的籃子（約 2.9 分鐘） - <a href="https://youtu.be/ioN6slXrqws">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711399">Apple Podcasts</a></li>
-        <li id="S2EP08">寶藏屋大回顧（約 3.1 分鐘） - <a href="https://youtu.be/RLCzuwm2pLA">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711397">Apple Podcasts</a></li>
+        <li id="S2EP01"><a href="/stories/s2ep01/">小馬的家</a>（約 4.3 分鐘） - <a href="https://youtu.be/lSsymMPiQSk">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711452">Apple Podcasts</a></li>
+        <li id="S2EP02"><a href="/stories/s2ep02/">會唱歌的包包</a>（約 5.3 分鐘） - <a href="https://youtu.be/SrHt49Dc3dg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711451">Apple Podcasts</a></li>
+        <li id="S2EP03"><a href="/stories/s2ep03/">生日派對的漂亮方巾</a>（約 3.4 分鐘） - <a href="https://youtu.be/puyqE016DLU">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711504">Apple Podcasts</a></li>
+        <li id="S2EP04"><a href="/stories/s2ep04/">海邊的鍊子寶藏</a>（約 3.0 分鐘） - <a href="https://youtu.be/eDbPX2UqP60">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711424">Apple Podcasts</a></li>
+        <li id="S2EP05"><a href="/stories/s2ep05/">意外的橘色盒子</a>（約 2.8 分鐘） - <a href="https://youtu.be/ZfVx4bEwpes">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711482">Apple Podcasts</a></li>
+        <li id="S2EP06"><a href="/stories/s2ep06/">公主最愛的包包</a>（約 2.7 分鐘） - <a href="https://youtu.be/HyAkqJQlOcM">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711450">Apple Podcasts</a></li>
+        <li id="S2EP07"><a href="/stories/s2ep07/">掉滿地的籃子</a>（約 2.9 分鐘） - <a href="https://youtu.be/ioN6slXrqws">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711399">Apple Podcasts</a></li>
+        <li id="S2EP08"><a href="/stories/s2ep08/">寶藏屋大回顧</a>（約 3.1 分鐘） - <a href="https://youtu.be/RLCzuwm2pLA">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711397">Apple Podcasts</a></li>
       </ol>
     </article>
     <article id="season-3-static">
       <h3>第 3 季：路易威登（Louis Vuitton）</h3>
       <p>8 集，共約 22 分鐘。完結（8 集）</p>
-      <p><a href="https://www.youtube.com/playlist?list=PLCZeBDlOQM8U">YouTube 播放清單</a></p>
+      <p><a href="/seasons/s3/">查看第 3 季介紹</a>｜<a href="https://www.youtube.com/playlist?list=PLCZeBDlOQM8U">YouTube 播放清單</a></p>
       <ol>
-        <li id="S3EP01">走路去巴黎的小男孩（約 2.9 分鐘） - <a href="https://youtu.be/nUJYB1bFLko">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711449">Apple Podcasts</a></li>
-        <li id="S3EP02">可以疊起來的箱子（約 3.0 分鐘） - <a href="https://youtu.be/ly82akiIcqw">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711423">Apple Podcasts</a></li>
-        <li id="S3EP03">打不開的神秘鎖（約 2.8 分鐘） - <a href="https://youtu.be/R0-M1m_YWmI">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711479">Apple Podcasts</a></li>
-        <li id="S3EP04">棋盤格的秘密（約 2.5 分鐘） - <a href="https://youtu.be/barO9-fhM_0">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711503">Apple Podcasts</a></li>
-        <li id="S3EP05">兒子的花花圖案（約 2.6 分鐘） - <a href="https://youtu.be/QH_zG8-CZ4E">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711448">Apple Podcasts</a></li>
-        <li id="S3EP06">探險家的床箱子（約 2.8 分鐘） - <a href="https://youtu.be/5C2fWON4nDg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711481">Apple Podcasts</a></li>
-        <li id="S3EP07">輕輕的旅行包（約 2.6 分鐘） - <a href="https://youtu.be/ft6EbuNr02g">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711480">Apple Podcasts</a></li>
-        <li id="S3EP08">寶藏屋大回顧（約 2.8 分鐘） - <a href="https://youtu.be/hBATP026lfE">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711398">Apple Podcasts</a></li>
+        <li id="S3EP01"><a href="/stories/s3ep01/">走路去巴黎的小男孩</a>（約 2.9 分鐘） - <a href="https://youtu.be/nUJYB1bFLko">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711449">Apple Podcasts</a></li>
+        <li id="S3EP02"><a href="/stories/s3ep02/">可以疊起來的箱子</a>（約 3.0 分鐘） - <a href="https://youtu.be/ly82akiIcqw">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711423">Apple Podcasts</a></li>
+        <li id="S3EP03"><a href="/stories/s3ep03/">打不開的神秘鎖</a>（約 2.8 分鐘） - <a href="https://youtu.be/R0-M1m_YWmI">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711479">Apple Podcasts</a></li>
+        <li id="S3EP04"><a href="/stories/s3ep04/">棋盤格的秘密</a>（約 2.5 分鐘） - <a href="https://youtu.be/barO9-fhM_0">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711503">Apple Podcasts</a></li>
+        <li id="S3EP05"><a href="/stories/s3ep05/">兒子的花花圖案</a>（約 2.6 分鐘） - <a href="https://youtu.be/QH_zG8-CZ4E">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711448">Apple Podcasts</a></li>
+        <li id="S3EP06"><a href="/stories/s3ep06/">探險家的床箱子</a>（約 2.8 分鐘） - <a href="https://youtu.be/5C2fWON4nDg">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711481">Apple Podcasts</a></li>
+        <li id="S3EP07"><a href="/stories/s3ep07/">輕輕的旅行包</a>（約 2.6 分鐘） - <a href="https://youtu.be/ft6EbuNr02g">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711480">Apple Podcasts</a></li>
+        <li id="S3EP08"><a href="/stories/s3ep08/">寶藏屋大回顧</a>（約 2.8 分鐘） - <a href="https://youtu.be/hBATP026lfE">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711398">Apple Podcasts</a></li>
       </ol>
     </article>
     <article id="season-4-static">
       <h3>第 4 季：香奈兒（Chanel）</h3>
       <p>8 集，共約 25 分鐘。完結（8 集）</p>
-      <p><a href="https://www.youtube.com/playlist?list=PLekYT-KUbu4w">YouTube 播放清單</a></p>
+      <p><a href="/seasons/s4/">查看第 4 季介紹</a>｜<a href="https://www.youtube.com/playlist?list=PLekYT-KUbu4w">YouTube 播放清單</a></p>
       <ol>
-        <li id="S4EP01">戴帽子的小女孩（約 3.2 分鐘） - <a href="https://youtu.be/HCtyGLvwm-M">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886049">Apple Podcasts</a></li>
-        <li id="S4EP02">舒服的條紋衣（約 3.1 分鐘） - <a href="https://youtu.be/v6bcWXlLgSo">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806885995">Apple Podcasts</a></li>
-        <li id="S4EP03">小小黑洋裝（約 3.0 分鐘） - <a href="https://youtu.be/x28JMa9H1e0">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886711">Apple Podcasts</a></li>
-        <li id="S4EP04">5號香水瓶（約 3.1 分鐘） - <a href="https://youtu.be/mPdzBsNCoVI">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886595">Apple Podcasts</a></li>
-        <li id="S4EP05">菱格紋包包（約 3.1 分鐘） - <a href="https://youtu.be/3QjkhYC-plY">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886736">Apple Podcasts</a></li>
-        <li id="S4EP06">山茶花（約 3.0 分鐘） - <a href="https://youtu.be/ZJ_6Hg-vLvM">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886653">Apple Podcasts</a></li>
-        <li id="S4EP07">兩個C（約 3.2 分鐘） - <a href="https://youtu.be/vu_Ar3h2I3c">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888199">Apple Podcasts</a></li>
-        <li id="S4EP08">寶藏屋大回顧（約 3.4 分鐘） - <a href="https://youtu.be/MxH_EN5TqGo">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888145">Apple Podcasts</a></li>
+        <li id="S4EP01"><a href="/stories/s4ep01/">戴帽子的小女孩</a>（約 3.2 分鐘） - <a href="https://youtu.be/HCtyGLvwm-M">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886049">Apple Podcasts</a></li>
+        <li id="S4EP02"><a href="/stories/s4ep02/">舒服的條紋衣</a>（約 3.1 分鐘） - <a href="https://youtu.be/v6bcWXlLgSo">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806885995">Apple Podcasts</a></li>
+        <li id="S4EP03"><a href="/stories/s4ep03/">小小黑洋裝</a>（約 3.0 分鐘） - <a href="https://youtu.be/x28JMa9H1e0">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886711">Apple Podcasts</a></li>
+        <li id="S4EP04"><a href="/stories/s4ep04/">5號香水瓶</a>（約 3.1 分鐘） - <a href="https://youtu.be/mPdzBsNCoVI">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886595">Apple Podcasts</a></li>
+        <li id="S4EP05"><a href="/stories/s4ep05/">菱格紋包包</a>（約 3.1 分鐘） - <a href="https://youtu.be/3QjkhYC-plY">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886736">Apple Podcasts</a></li>
+        <li id="S4EP06"><a href="/stories/s4ep06/">山茶花</a>（約 3.0 分鐘） - <a href="https://youtu.be/ZJ_6Hg-vLvM">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886653">Apple Podcasts</a></li>
+        <li id="S4EP07"><a href="/stories/s4ep07/">兩個C</a>（約 3.2 分鐘） - <a href="https://youtu.be/vu_Ar3h2I3c">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888199">Apple Podcasts</a></li>
+        <li id="S4EP08"><a href="/stories/s4ep08/">寶藏屋大回顧</a>（約 3.4 分鐘） - <a href="https://youtu.be/MxH_EN5TqGo">YouTube</a> | <a href="https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888145">Apple Podcasts</a></li>
       </ol>
     </article>
     <article id="season-5-static">
-      <h3>第 5 季：蒂芙尼（Tiffany & Co.）</h3>
+      <h3>第 5 季：蒂芙尼（Tiffany &amp; Co.）</h3>
       <p>1 集，共約 4 分鐘。連載中（目前 1 集，未上 Podcast）</p>
-      <p><a href="https://www.youtube.com/playlist?list=PLRAD3Y6eyv2A">YouTube 播放清單</a></p>
+      <p><a href="/seasons/s5/">查看第 5 季介紹</a>｜<a href="https://www.youtube.com/playlist?list=PLRAD3Y6eyv2A">YouTube 播放清單</a></p>
       <ol>
-        <li id="S5EP01">知更鳥蛋的小藍盒（約 3.5 分鐘） - <a href="https://youtu.be/d8RA_lYmG9k">YouTube</a></li>
+        <li id="S5EP01"><a href="/stories/s5ep01/">知更鳥蛋的小藍盒</a>（約 3.5 分鐘） - <a href="https://youtu.be/d8RA_lYmG9k">YouTube</a></li>
       </ol>
     </article>
-    
     <article id="bedtime-playlists-static">
       <h3>睡前故事組合（約 10 到 15 分鐘）</h3>
-      <p>以下是建議的睡前故事組合，每組 3 到 4 集，總長約 10 到 15 分鐘：</p>
+      <p>以下是建議的睡前故事組合，每組 3 到 4 集。每一集標題都會連到故事介紹頁。</p>
       <ul>
-        <li><a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM">卡地亞 S1 EP01–EP03</a>（約 15 分鐘）：會飛的手錶、三個手牽手的小圓圈、會魔法的神奇時鐘</li>
-        <li><a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM">卡地亞 S1 EP05–EP08</a>（約 13 分鐘）：彩色的寶石水果園、用小螺絲鎖住的愛、變身手環的小釘子、裝滿驚喜的紅色小盒子</li>
-        <li><a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY">愛馬仕 S2 EP01–EP03</a>（約 13 分鐘）：小馬的家、會唱歌的包包、生日派對的漂亮方巾</li>
-        <li><a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY">愛馬仕 S2 EP05–EP08</a>（約 12 分鐘）：意外的橘色盒子、公主最愛的包包、掉滿地的籃子、寶藏屋大回顧</li>
-        <li><a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U">路易威登 S3 EP01–EP04</a>（約 11 分鐘）：走路去巴黎的小男孩、可以疊起來的箱子、打不開的神秘鎖、棋盤格的秘密</li>
-        <li><a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U">路易威登 S3 EP05–EP08</a>（約 11 分鐘）：兒子的花花圖案、探險家的床箱子、輕輕的旅行包、寶藏屋大回顧</li>
-        <li><a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w">香奈兒 S4 EP01–EP04</a>（約 12 分鐘）：戴帽子的小女孩、舒服的條紋衣、小小黑洋裝、5號香水瓶</li>
-        <li><a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w">香奈兒 S4 EP05–EP08</a>（約 13 分鐘）：菱格紋包包、山茶花、兩個C、寶藏屋大回顧</li>
+        <li><a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM">卡地亞 S1 EP01–EP03</a>（約 15 分鐘）：<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s1ep02/">三個手牽手的小圓圈</a>、<a href="/stories/s1ep03/">會魔法的神奇時鐘</a></li>
+        <li><a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM">卡地亞 S1 EP05–EP08</a>（約 13 分鐘）：<a href="/stories/s1ep05/">彩色的寶石水果園</a>、<a href="/stories/s1ep06/">用小螺絲鎖住的愛</a>、<a href="/stories/s1ep07/">變身手環的小釘子</a>、<a href="/stories/s1ep08/">裝滿驚喜的紅色小盒子</a></li>
+        <li><a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY">愛馬仕 S2 EP01–EP03</a>（約 13 分鐘）：<a href="/stories/s2ep01/">小馬的家</a>、<a href="/stories/s2ep02/">會唱歌的包包</a>、<a href="/stories/s2ep03/">生日派對的漂亮方巾</a></li>
+        <li><a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY">愛馬仕 S2 EP05–EP08</a>（約 12 分鐘）：<a href="/stories/s2ep05/">意外的橘色盒子</a>、<a href="/stories/s2ep06/">公主最愛的包包</a>、<a href="/stories/s2ep07/">掉滿地的籃子</a>、<a href="/stories/s2ep08/">寶藏屋大回顧</a></li>
+        <li><a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U">路易威登 S3 EP01–EP04</a>（約 11 分鐘）：<a href="/stories/s3ep01/">走路去巴黎的小男孩</a>、<a href="/stories/s3ep02/">可以疊起來的箱子</a>、<a href="/stories/s3ep03/">打不開的神秘鎖</a>、<a href="/stories/s3ep04/">棋盤格的秘密</a></li>
+        <li><a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U">路易威登 S3 EP05–EP08</a>（約 11 分鐘）：<a href="/stories/s3ep05/">兒子的花花圖案</a>、<a href="/stories/s3ep06/">探險家的床箱子</a>、<a href="/stories/s3ep07/">輕輕的旅行包</a>、<a href="/stories/s3ep08/">寶藏屋大回顧</a></li>
+        <li><a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w">香奈兒 S4 EP01–EP04</a>（約 12 分鐘）：<a href="/stories/s4ep01/">戴帽子的小女孩</a>、<a href="/stories/s4ep02/">舒服的條紋衣</a>、<a href="/stories/s4ep03/">小小黑洋裝</a>、<a href="/stories/s4ep04/">5號香水瓶</a></li>
+        <li><a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w">香奈兒 S4 EP05–EP08</a>（約 13 分鐘）：<a href="/stories/s4ep05/">菱格紋包包</a>、<a href="/stories/s4ep06/">山茶花</a>、<a href="/stories/s4ep07/">兩個C</a>、<a href="/stories/s4ep08/">寶藏屋大回顧</a></li>
+        <li><a href="https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw">跨季補齊｜小豹、海邊鍊子與小藍盒</a>（約 10 分鐘）：<a href="/stories/s1ep04/">珠寶店裡的小豹</a>、<a href="/stories/s2ep04/">海邊的鍊子寶藏</a>、<a href="/stories/s5ep01/">知更鳥蛋的小藍盒</a></li>
       </ul>
     </article>
+  </section>
+        <section id="episode-directory" class="episode-directory">
+    <h2>全部集數一覽</h2>
+    <p>每一集都有故事介紹、適讀標籤與睡前親子提問。也可以先看 <a href="/guides/bedtime-playlists/">睡前故事組合</a>。</p>
+    <h3><a href="/seasons/s1/">S1 卡地亞</a></h3>
+    <ul>
+      <li><a href="/stories/s1ep01/">S1EP01 會飛的手錶</a></li>
+      <li><a href="/stories/s1ep02/">S1EP02 三個手牽手的小圓圈</a></li>
+      <li><a href="/stories/s1ep03/">S1EP03 會魔法的神奇時鐘</a></li>
+      <li><a href="/stories/s1ep04/">S1EP04 珠寶店裡的小豹</a></li>
+      <li><a href="/stories/s1ep05/">S1EP05 彩色的寶石水果園</a></li>
+      <li><a href="/stories/s1ep06/">S1EP06 用小螺絲鎖住的愛</a></li>
+      <li><a href="/stories/s1ep07/">S1EP07 變身手環的小釘子</a></li>
+      <li><a href="/stories/s1ep08/">S1EP08 裝滿驚喜的紅色小盒子</a></li>
+    </ul>
+    <h3><a href="/seasons/s2/">S2 愛馬仕</a></h3>
+    <ul>
+      <li><a href="/stories/s2ep01/">S2EP01 小馬的家</a></li>
+      <li><a href="/stories/s2ep02/">S2EP02 會唱歌的包包</a></li>
+      <li><a href="/stories/s2ep03/">S2EP03 生日派對的漂亮方巾</a></li>
+      <li><a href="/stories/s2ep04/">S2EP04 海邊的鍊子寶藏</a></li>
+      <li><a href="/stories/s2ep05/">S2EP05 意外的橘色盒子</a></li>
+      <li><a href="/stories/s2ep06/">S2EP06 公主最愛的包包</a></li>
+      <li><a href="/stories/s2ep07/">S2EP07 掉滿地的籃子</a></li>
+      <li><a href="/stories/s2ep08/">S2EP08 寶藏屋大回顧</a></li>
+    </ul>
+    <h3><a href="/seasons/s3/">S3 路易威登</a></h3>
+    <ul>
+      <li><a href="/stories/s3ep01/">S3EP01 走路去巴黎的小男孩</a></li>
+      <li><a href="/stories/s3ep02/">S3EP02 可以疊起來的箱子</a></li>
+      <li><a href="/stories/s3ep03/">S3EP03 打不開的神秘鎖</a></li>
+      <li><a href="/stories/s3ep04/">S3EP04 棋盤格的秘密</a></li>
+      <li><a href="/stories/s3ep05/">S3EP05 兒子的花花圖案</a></li>
+      <li><a href="/stories/s3ep06/">S3EP06 探險家的床箱子</a></li>
+      <li><a href="/stories/s3ep07/">S3EP07 輕輕的旅行包</a></li>
+      <li><a href="/stories/s3ep08/">S3EP08 寶藏屋大回顧</a></li>
+    </ul>
+    <h3><a href="/seasons/s4/">S4 香奈兒</a></h3>
+    <ul>
+      <li><a href="/stories/s4ep01/">S4EP01 戴帽子的小女孩</a></li>
+      <li><a href="/stories/s4ep02/">S4EP02 舒服的條紋衣</a></li>
+      <li><a href="/stories/s4ep03/">S4EP03 小小黑洋裝</a></li>
+      <li><a href="/stories/s4ep04/">S4EP04 5號香水瓶</a></li>
+      <li><a href="/stories/s4ep05/">S4EP05 菱格紋包包</a></li>
+      <li><a href="/stories/s4ep06/">S4EP06 山茶花</a></li>
+      <li><a href="/stories/s4ep07/">S4EP07 兩個C</a></li>
+      <li><a href="/stories/s4ep08/">S4EP08 寶藏屋大回顧</a></li>
+    </ul>
+    <h3><a href="/seasons/s5/">S5 蒂芙尼</a></h3>
+    <ul>
+      <li><a href="/stories/s5ep01/">S5EP01 知更鳥蛋的小藍盒</a></li>
+    </ul>
+    <p>家長指南：<a href="/guides/bedtime-playlists/">睡前故事組合</a> <a href="/guides/screen-free-bedtime/">無螢幕睡前指南</a> <a href="/guides/brand-history-for-kids/">品牌歷史故事</a> <a href="/guides/3-year-old-bedtime-stories/">3 歲睡前故事</a> <a href="/guides/4-to-6-bedtime-stories/">4 到 6 歲睡前故事</a> <a href="/guides/car-ride-kids-stories/">搭車聽的故事</a> <a href="/guides/kids-podcast-3-to-6/">幼兒 Podcast 推薦</a> <a href="/guides/kids-history-biography-stories/">兒童歷史人物故事</a></p>
   </section>
   </main>
 
@@ -2055,7 +2165,7 @@
   </footer>
 
   <script>
-    const EMBEDDED_CATALOG = {"brand":"漂亮寶藏故事屋","audience":"3–6 歲孩子與家長（睡前故事）","generated_at":"2026-12-17T21:45:00+08:00","verification":{"method":"YouTube 頻道播放清單頁與各播放清單頁（未登入公開檢視，2026-12-17 21:30 台北時間抓取）＋ Apple iTunes Lookup API（podcast id 6845377325）＋ Spotify for Creators RSS（anchor.fm/s/11ae19464）＋ /workspace/treasure_stories/episodes_master.md、/workspace/threads/episode_promo_schedule.md 交叉比對","notes":["YouTube 播放清單 ID 為 13 字元新版短 ID（PL + 11 字元），已由頻道播放清單頁直接確認為完整 ID，不是截斷","未登入檢視可見即代表該影片目前為公開","Spotify 單集 open.spotify.com 網址未在 /workspace 或公開頁取得，一律為 null；節目頁網址已確認","S5 尚未上 Podcast（Apple 與 RSS 皆只有 S1–S4 共 32 集）"]},"links":{"youtube_channel":"https://www.youtube.com/@TreasureStoriesTW","youtube_all_playlist":{"title":"漂亮寶藏故事屋｜全集","playlist_id":"PLNZIG9ATodsw","url":"https://www.youtube.com/playlist?list=PLNZIG9ATodsw","item_count_public":34,"note":"含 S5EP01 與 S5 Short；排序為上傳順序（S1EP05–08 排在 S4 之後）"},"spotify_show":"https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G","apple_podcasts":"https://podcasts.apple.com/us/podcast/id6845377325","apple_podcasts_tw":"https://podcasts.apple.com/tw/podcast/id6845377325","podcast_rss":"https://anchor.fm/s/11ae19464/podcast/rss","threads":"https://www.threads.com/@treasurestoriestw"},"seasons":[{"season":1,"brand_zh":"卡地亞","brand_en":"Cartier","playlist_title":"卡地亞 ｜漂亮寶藏故事屋｜S1","playlist_id":"PLWDBw7imfDhM","playlist_url":"https://www.youtube.com/playlist?list=PLWDBw7imfDhM","play_all_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episode_count":8,"total_minutes_approx":31.4,"episodes":[{"code":"S1EP01","season":1,"episode":1,"title":"會飛的手錶","youtube_title":"兒童故事｜卡地亞 Santos 腕錶 會飛的手錶？｜漂亮寶藏故事屋 EP01","youtube_video_id":"9tuMRSexsjk","youtube_url":"https://youtu.be/9tuMRSexsjk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711342","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.6},{"code":"S1EP02","season":1,"episode":2,"title":"三個手牽手的小圓圈","youtube_title":"兒童故事｜卡地亞 Trinity 三環戒 三個手牽手的小圓圈？｜漂亮寶藏故事屋 EP02","youtube_video_id":"DyDfgWcbhbE","youtube_url":"https://youtu.be/DyDfgWcbhbE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=DyDfgWcbhbE&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711425","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":6.0},{"code":"S1EP03","season":1,"episode":3,"title":"會魔法的神奇時鐘","youtube_title":"兒童故事｜卡地亞 神祕鐘 會魔法的神奇時鐘｜漂亮寶藏故事屋 EP03","youtube_video_id":"kwscG_NOgpk","youtube_url":"https://youtu.be/kwscG_NOgpk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=kwscG_NOgpk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711505","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.2},{"code":"S1EP04","season":1,"episode":4,"title":"珠寶店裡的小豹","youtube_title":"兒童故事｜卡地亞 珠寶店裡的小豹｜漂亮寶藏故事屋 EP04","youtube_video_id":"aNrJlzTrsAg","youtube_url":"https://youtu.be/aNrJlzTrsAg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.7},{"code":"S1EP05","season":1,"episode":5,"title":"彩色的寶石水果園","youtube_title":"兒童故事｜卡地亞 彩色的寶石水果園｜漂亮寶藏故事屋 S1 EP05","youtube_video_id":"Gz_U3iLS9C4","youtube_url":"https://youtu.be/Gz_U3iLS9C4","youtube_in_playlist_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807090731","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.3},{"code":"S1EP06","season":1,"episode":6,"title":"用小螺絲鎖住的愛","youtube_title":"兒童故事｜卡地亞 用小螺絲鎖住的愛｜漂亮寶藏故事屋 S1 EP06","youtube_video_id":"rk8VTtSA1SY","youtube_url":"https://youtu.be/rk8VTtSA1SY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=rk8VTtSA1SY&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807091006","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S1EP07","season":1,"episode":7,"title":"變身手環的小釘子","youtube_title":"兒童故事｜卡地亞 變身手環的小釘子｜漂亮寶藏故事屋 S1 EP07","youtube_video_id":"VdTD6G-w9uQ","youtube_url":"https://youtu.be/VdTD6G-w9uQ","youtube_in_playlist_url":"https://www.youtube.com/watch?v=VdTD6G-w9uQ&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093187","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S1EP08","season":1,"episode":8,"title":"裝滿驚喜的紅色小盒子","youtube_title":"兒童故事｜卡地亞 裝滿驚喜的紅色小盒子｜漂亮寶藏故事屋 S1 EP08","youtube_video_id":"z1d_FzFNH8k","youtube_url":"https://youtu.be/z1d_FzFNH8k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=z1d_FzFNH8k&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093300","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0}],"shorts":[],"status":"完結（8 集）"},{"season":2,"brand_zh":"愛馬仕","brand_en":"Hermès","playlist_title":"愛馬仕 ｜漂亮寶藏故事屋｜S2","playlist_id":"PLINMOv8dfTHY","playlist_url":"https://www.youtube.com/playlist?list=PLINMOv8dfTHY","play_all_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episode_count":8,"total_minutes_approx":27.5,"episodes":[{"code":"S2EP01","season":2,"episode":1,"title":"小馬的家","youtube_title":"兒童故事｜愛馬仕 小馬的家｜漂亮寶藏故事屋 S2 EP01","youtube_video_id":"lSsymMPiQSk","youtube_url":"https://youtu.be/lSsymMPiQSk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711452","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":4.3},{"code":"S2EP02","season":2,"episode":2,"title":"會唱歌的包包","youtube_title":"兒童故事｜愛馬仕 會唱歌的包包｜漂亮寶藏故事屋 S2 EP02","youtube_video_id":"SrHt49Dc3dg","youtube_url":"https://youtu.be/SrHt49Dc3dg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=SrHt49Dc3dg&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711451","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.3},{"code":"S2EP03","season":2,"episode":3,"title":"生日派對的漂亮方巾","youtube_title":"兒童故事｜愛馬仕 生日派對的漂亮方巾｜漂亮寶藏故事屋 S2 EP03","youtube_video_id":"puyqE016DLU","youtube_url":"https://youtu.be/puyqE016DLU","youtube_in_playlist_url":"https://www.youtube.com/watch?v=puyqE016DLU&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711504","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S2EP04","season":2,"episode":4,"title":"海邊的鍊子寶藏","youtube_title":"兒童故事｜愛馬仕 海邊的鍊子寶藏｜漂亮寶藏故事屋 S2 EP04","youtube_video_id":"eDbPX2UqP60","youtube_url":"https://youtu.be/eDbPX2UqP60","youtube_in_playlist_url":"https://www.youtube.com/watch?v=eDbPX2UqP60&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711424","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S2EP05","season":2,"episode":5,"title":"意外的橘色盒子","youtube_title":"兒童故事｜愛馬仕 意外的橘色盒子｜漂亮寶藏故事屋 S2 EP05","youtube_video_id":"ZfVx4bEwpes","youtube_url":"https://youtu.be/ZfVx4bEwpes","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711482","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S2EP06","season":2,"episode":6,"title":"公主最愛的包包","youtube_title":"兒童故事｜愛馬仕 公主最愛的包包｜漂亮寶藏故事屋 S2 EP06","youtube_video_id":"HyAkqJQlOcM","youtube_url":"https://youtu.be/HyAkqJQlOcM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HyAkqJQlOcM&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711450","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.7},{"code":"S2EP07","season":2,"episode":7,"title":"掉滿地的籃子","youtube_title":"兒童故事｜愛馬仕 掉滿地的籃子｜漂亮寶藏故事屋 S2 EP07","youtube_video_id":"ioN6slXrqws","youtube_url":"https://youtu.be/ioN6slXrqws","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ioN6slXrqws&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711399","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S2EP08","season":2,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜愛馬仕 寶藏屋大回顧｜漂亮寶藏故事屋 S2 EP08","youtube_video_id":"RLCzuwm2pLA","youtube_url":"https://youtu.be/RLCzuwm2pLA","youtube_in_playlist_url":"https://www.youtube.com/watch?v=RLCzuwm2pLA&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711397","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1}],"shorts":[],"status":"完結（8 集）"},{"season":3,"brand_zh":"路易威登","brand_en":"Louis Vuitton","playlist_title":"路易威登 ｜漂亮寶藏故事屋｜S3","playlist_id":"PLCZeBDlOQM8U","playlist_url":"https://www.youtube.com/playlist?list=PLCZeBDlOQM8U","play_all_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episode_count":8,"total_minutes_approx":22.0,"episodes":[{"code":"S3EP01","season":3,"episode":1,"title":"走路去巴黎的小男孩","youtube_title":"兒童故事｜路易威登 走路去巴黎的小男孩｜漂亮寶藏故事屋 S3 EP01","youtube_video_id":"nUJYB1bFLko","youtube_url":"https://youtu.be/nUJYB1bFLko","youtube_in_playlist_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711449","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S3EP02","season":3,"episode":2,"title":"可以疊起來的箱子","youtube_title":"兒童故事｜路易威登 可以疊起來的箱子｜漂亮寶藏故事屋 S3 EP02","youtube_video_id":"ly82akiIcqw","youtube_url":"https://youtu.be/ly82akiIcqw","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ly82akiIcqw&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711423","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S3EP03","season":3,"episode":3,"title":"打不開的神秘鎖","youtube_title":"兒童故事｜路易威登 打不開的神秘鎖｜漂亮寶藏故事屋 S3 EP03","youtube_video_id":"R0-M1m_YWmI","youtube_url":"https://youtu.be/R0-M1m_YWmI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=R0-M1m_YWmI&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711479","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP04","season":3,"episode":4,"title":"棋盤格的秘密","youtube_title":"兒童故事｜路易威登 棋盤格的秘密｜漂亮寶藏故事屋 S3 EP04","youtube_video_id":"barO9-fhM_0","youtube_url":"https://youtu.be/barO9-fhM_0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=barO9-fhM_0&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711503","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.5},{"code":"S3EP05","season":3,"episode":5,"title":"兒子的花花圖案","youtube_title":"兒童故事｜路易威登 兒子的花花圖案｜漂亮寶藏故事屋 S3 EP05","youtube_video_id":"QH_zG8-CZ4E","youtube_url":"https://youtu.be/QH_zG8-CZ4E","youtube_in_playlist_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711448","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP06","season":3,"episode":6,"title":"探險家的床箱子","youtube_title":"兒童故事｜路易威登 探險家的床箱子｜漂亮寶藏故事屋 S3 EP06","youtube_video_id":"5C2fWON4nDg","youtube_url":"https://youtu.be/5C2fWON4nDg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=5C2fWON4nDg&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711481","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP07","season":3,"episode":7,"title":"輕輕的旅行包","youtube_title":"兒童故事｜路易威登 輕輕的旅行包｜漂亮寶藏故事屋 S3 EP07","youtube_video_id":"ft6EbuNr02g","youtube_url":"https://youtu.be/ft6EbuNr02g","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ft6EbuNr02g&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711480","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP08","season":3,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜路易威登 寶藏屋大回顧｜漂亮寶藏故事屋 S3 EP08","youtube_video_id":"hBATP026lfE","youtube_url":"https://youtu.be/hBATP026lfE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=hBATP026lfE&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711398","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8}],"shorts":[],"status":"完結（8 集）"},{"season":4,"brand_zh":"香奈兒","brand_en":"Chanel","playlist_title":"香奈兒 ｜漂亮寶藏故事屋｜S4","playlist_id":"PLekYT-KUbu4w","playlist_url":"https://www.youtube.com/playlist?list=PLekYT-KUbu4w","play_all_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episode_count":8,"total_minutes_approx":25.1,"episodes":[{"code":"S4EP01","season":4,"episode":1,"title":"戴帽子的小女孩","youtube_title":"兒童故事｜香奈兒 戴帽子的小女孩｜漂亮寶藏故事屋 S4 EP01","youtube_video_id":"HCtyGLvwm-M","youtube_url":"https://youtu.be/HCtyGLvwm-M","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886049","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP02","season":4,"episode":2,"title":"舒服的條紋衣","youtube_title":"兒童故事｜香奈兒 舒服的條紋衣｜漂亮寶藏故事屋 S4 EP02","youtube_video_id":"v6bcWXlLgSo","youtube_url":"https://youtu.be/v6bcWXlLgSo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=v6bcWXlLgSo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806885995","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP03","season":4,"episode":3,"title":"小小黑洋裝","youtube_title":"兒童故事｜香奈兒 小小黑洋裝｜漂亮寶藏故事屋 S4 EP03","youtube_video_id":"x28JMa9H1e0","youtube_url":"https://youtu.be/x28JMa9H1e0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=x28JMa9H1e0&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886711","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP04","season":4,"episode":4,"title":"5號香水瓶","youtube_title":"兒童故事｜香奈兒 5號香水瓶｜漂亮寶藏故事屋 S4 EP04","youtube_video_id":"mPdzBsNCoVI","youtube_url":"https://youtu.be/mPdzBsNCoVI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=mPdzBsNCoVI&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886595","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP05","season":4,"episode":5,"title":"菱格紋包包","youtube_title":"兒童故事｜香奈兒 菱格紋包包｜漂亮寶藏故事屋 S4 EP05","youtube_video_id":"3QjkhYC-plY","youtube_url":"https://youtu.be/3QjkhYC-plY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886736","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP06","season":4,"episode":6,"title":"山茶花","youtube_title":"兒童故事｜香奈兒 山茶花｜漂亮寶藏故事屋 S4 EP06","youtube_video_id":"ZJ_6Hg-vLvM","youtube_url":"https://youtu.be/ZJ_6Hg-vLvM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZJ_6Hg-vLvM&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886653","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP07","season":4,"episode":7,"title":"兩個C","youtube_title":"兒童故事｜香奈兒 兩個C｜漂亮寶藏故事屋 S4 EP07","youtube_video_id":"vu_Ar3h2I3c","youtube_url":"https://youtu.be/vu_Ar3h2I3c","youtube_in_playlist_url":"https://www.youtube.com/watch?v=vu_Ar3h2I3c&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888199","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP08","season":4,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜香奈兒 寶藏屋大回顧｜漂亮寶藏故事屋 S4 EP08","youtube_video_id":"MxH_EN5TqGo","youtube_url":"https://youtu.be/MxH_EN5TqGo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=MxH_EN5TqGo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888145","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4}],"shorts":[],"status":"完結（8 集）"},{"season":5,"brand_zh":"蒂芙尼","brand_en":"Tiffany & Co.","playlist_title":"蒂芙尼 ｜漂亮寶藏故事屋｜S5","playlist_id":"PLRAD3Y6eyv2A","playlist_url":"https://www.youtube.com/playlist?list=PLRAD3Y6eyv2A","play_all_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","episode_count":1,"total_minutes_approx":3.5,"episodes":[{"code":"S5EP01","season":5,"episode":1,"title":"知更鳥蛋的小藍盒","youtube_title":"兒童故事｜蒂芙尼 知更鳥蛋的小藍盒｜漂亮寶藏故事屋 S5 EP01","youtube_video_id":"d8RA_lYmG9k","youtube_url":"https://youtu.be/d8RA_lYmG9k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","apple_episode_url":null,"spotify_episode_url":null,"podcast_status":"尚未上 Podcast","duration_min":3.5}],"shorts":[{"video_id":"du11nFo2nX0","title":"蒂芙尼小藍盒：空盒子竟然不賣？#Shorts","url":"https://youtube.com/shorts/du11nFo2nX0","duration_sec":35}],"status":"連載中（目前 1 集，未上 Podcast）"}],"bedtime_quick_start_sets":[{"label":"卡地亞 S1 EP01–EP03","minutes":14.8,"start_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episodes":["S1EP01","S1EP02","S1EP03"],"titles":["會飛的手錶","三個手牽手的小圓圈","會魔法的神奇時鐘"]},{"label":"卡地亞 S1 EP05–EP08","minutes":12.9,"start_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","episodes":["S1EP05","S1EP06","S1EP07","S1EP08"],"titles":["彩色的寶石水果園","用小螺絲鎖住的愛","變身手環的小釘子","裝滿驚喜的紅色小盒子"]},{"label":"愛馬仕 S2 EP01–EP03","minutes":13.0,"start_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episodes":["S2EP01","S2EP02","S2EP03"],"titles":["小馬的家","會唱歌的包包","生日派對的漂亮方巾"]},{"label":"愛馬仕 S2 EP05–EP08","minutes":11.5,"start_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","episodes":["S2EP05","S2EP06","S2EP07","S2EP08"],"titles":["意外的橘色盒子","公主最愛的包包","掉滿地的籃子","寶藏屋大回顧"]},{"label":"路易威登 S3 EP01–EP04","minutes":11.2,"start_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episodes":["S3EP01","S3EP02","S3EP03","S3EP04"],"titles":["走路去巴黎的小男孩","可以疊起來的箱子","打不開的神秘鎖","棋盤格的秘密"]},{"label":"路易威登 S3 EP05–EP08","minutes":10.8,"start_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","episodes":["S3EP05","S3EP06","S3EP07","S3EP08"],"titles":["兒子的花花圖案","探險家的床箱子","輕輕的旅行包","寶藏屋大回顧"]},{"label":"香奈兒 S4 EP01–EP04","minutes":12.4,"start_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episodes":["S4EP01","S4EP02","S4EP03","S4EP04"],"titles":["戴帽子的小女孩","舒服的條紋衣","小小黑洋裝","5號香水瓶"]},{"label":"香奈兒 S4 EP05–EP08","minutes":12.7,"start_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","episodes":["S4EP05","S4EP06","S4EP07","S4EP08"],"titles":["菱格紋包包","山茶花","兩個C","寶藏屋大回顧"]}],"totals":{"long_episodes":33,"on_podcast":32,"shorts_listed":1},"missing":["所有單集 spotify_episode_url（未取得 open.spotify.com 單集網址）","S5EP01 apple_episode_url／Podcast（尚未上架）","S5EP01 duration_min 為 YouTube 212 秒換算的近似值"],"bedtime_quick_start_note":"每集約 2.5–6 分鐘；每組 3–4 集、總長 10–15 分鐘。start_url 在該季播放清單內自動連播，聽完該組後可手動暫停。S1EP04、S2EP04 未列入快速組，但仍在整季播放清單中。"};
+    const EMBEDDED_CATALOG = {"brand":"漂亮寶藏故事屋","audience":"3–6 歲孩子與家長（睡前故事）","generated_at":"2026-12-17T21:45:00+08:00","verification":{"method":"YouTube 頻道播放清單頁與各播放清單頁（未登入公開檢視，2026-12-17 21:30 台北時間抓取）＋ Apple iTunes Lookup API（podcast id 6845377325）＋ Spotify for Creators RSS（anchor.fm/s/11ae19464）＋ /workspace/treasure_stories/episodes_master.md、/workspace/threads/episode_promo_schedule.md 交叉比對","notes":["YouTube 播放清單 ID 為 13 字元新版短 ID（PL + 11 字元），已由頻道播放清單頁直接確認為完整 ID，不是截斷","未登入檢視可見即代表該影片目前為公開","Spotify 單集 open.spotify.com 網址未在 /workspace 或公開頁取得，一律為 null；節目頁網址已確認","S5 尚未上 Podcast（Apple 與 RSS 皆只有 S1–S4 共 32 集）"]},"links":{"youtube_channel":"https://www.youtube.com/@TreasureStoriesTW","youtube_all_playlist":{"title":"漂亮寶藏故事屋｜全集","playlist_id":"PLNZIG9ATodsw","url":"https://www.youtube.com/playlist?list=PLNZIG9ATodsw","item_count_public":34,"note":"含 S5EP01 與 S5 Short；排序為上傳順序（S1EP05–08 排在 S4 之後）"},"spotify_show":"https://open.spotify.com/show/0pCgIGGl8msMGOQjeJcT8G","apple_podcasts":"https://podcasts.apple.com/us/podcast/id6845377325","apple_podcasts_tw":"https://podcasts.apple.com/tw/podcast/id6845377325","podcast_rss":"https://anchor.fm/s/11ae19464/podcast/rss","threads":"https://www.threads.com/@treasurestoriestw"},"seasons":[{"season":1,"brand_zh":"卡地亞","brand_en":"Cartier","playlist_title":"卡地亞 ｜漂亮寶藏故事屋｜S1","playlist_id":"PLWDBw7imfDhM","playlist_url":"https://www.youtube.com/playlist?list=PLWDBw7imfDhM","play_all_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episode_count":8,"total_minutes_approx":31.4,"episodes":[{"code":"S1EP01","season":1,"episode":1,"title":"會飛的手錶","youtube_title":"兒童故事｜卡地亞 Santos 腕錶 會飛的手錶？｜漂亮寶藏故事屋 EP01","youtube_video_id":"9tuMRSexsjk","youtube_url":"https://youtu.be/9tuMRSexsjk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711342","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.6},{"code":"S1EP02","season":1,"episode":2,"title":"三個手牽手的小圓圈","youtube_title":"兒童故事｜卡地亞 Trinity 三環戒 三個手牽手的小圓圈？｜漂亮寶藏故事屋 EP02","youtube_video_id":"DyDfgWcbhbE","youtube_url":"https://youtu.be/DyDfgWcbhbE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=DyDfgWcbhbE&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711425","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":6.0},{"code":"S1EP03","season":1,"episode":3,"title":"會魔法的神奇時鐘","youtube_title":"兒童故事｜卡地亞 神祕鐘 會魔法的神奇時鐘｜漂亮寶藏故事屋 EP03","youtube_video_id":"kwscG_NOgpk","youtube_url":"https://youtu.be/kwscG_NOgpk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=kwscG_NOgpk&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711505","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.2},{"code":"S1EP04","season":1,"episode":4,"title":"珠寶店裡的小豹","youtube_title":"兒童故事｜卡地亞 珠寶店裡的小豹｜漂亮寶藏故事屋 EP04","youtube_video_id":"aNrJlzTrsAg","youtube_url":"https://youtu.be/aNrJlzTrsAg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711400","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.7},{"code":"S1EP05","season":1,"episode":5,"title":"彩色的寶石水果園","youtube_title":"兒童故事｜卡地亞 彩色的寶石水果園｜漂亮寶藏故事屋 S1 EP05","youtube_video_id":"Gz_U3iLS9C4","youtube_url":"https://youtu.be/Gz_U3iLS9C4","youtube_in_playlist_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807090731","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.3},{"code":"S1EP06","season":1,"episode":6,"title":"用小螺絲鎖住的愛","youtube_title":"兒童故事｜卡地亞 用小螺絲鎖住的愛｜漂亮寶藏故事屋 S1 EP06","youtube_video_id":"rk8VTtSA1SY","youtube_url":"https://youtu.be/rk8VTtSA1SY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=rk8VTtSA1SY&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807091006","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S1EP07","season":1,"episode":7,"title":"變身手環的小釘子","youtube_title":"兒童故事｜卡地亞 變身手環的小釘子｜漂亮寶藏故事屋 S1 EP07","youtube_video_id":"VdTD6G-w9uQ","youtube_url":"https://youtu.be/VdTD6G-w9uQ","youtube_in_playlist_url":"https://www.youtube.com/watch?v=VdTD6G-w9uQ&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093187","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S1EP08","season":1,"episode":8,"title":"裝滿驚喜的紅色小盒子","youtube_title":"兒童故事｜卡地亞 裝滿驚喜的紅色小盒子｜漂亮寶藏故事屋 S1 EP08","youtube_video_id":"z1d_FzFNH8k","youtube_url":"https://youtu.be/z1d_FzFNH8k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=z1d_FzFNH8k&list=PLWDBw7imfDhM","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000807093300","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0}],"shorts":[],"status":"完結（8 集）"},{"season":2,"brand_zh":"愛馬仕","brand_en":"Hermès","playlist_title":"愛馬仕 ｜漂亮寶藏故事屋｜S2","playlist_id":"PLINMOv8dfTHY","playlist_url":"https://www.youtube.com/playlist?list=PLINMOv8dfTHY","play_all_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episode_count":8,"total_minutes_approx":27.5,"episodes":[{"code":"S2EP01","season":2,"episode":1,"title":"小馬的家","youtube_title":"兒童故事｜愛馬仕 小馬的家｜漂亮寶藏故事屋 S2 EP01","youtube_video_id":"lSsymMPiQSk","youtube_url":"https://youtu.be/lSsymMPiQSk","youtube_in_playlist_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711452","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":4.3},{"code":"S2EP02","season":2,"episode":2,"title":"會唱歌的包包","youtube_title":"兒童故事｜愛馬仕 會唱歌的包包｜漂亮寶藏故事屋 S2 EP02","youtube_video_id":"SrHt49Dc3dg","youtube_url":"https://youtu.be/SrHt49Dc3dg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=SrHt49Dc3dg&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711451","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":5.3},{"code":"S2EP03","season":2,"episode":3,"title":"生日派對的漂亮方巾","youtube_title":"兒童故事｜愛馬仕 生日派對的漂亮方巾｜漂亮寶藏故事屋 S2 EP03","youtube_video_id":"puyqE016DLU","youtube_url":"https://youtu.be/puyqE016DLU","youtube_in_playlist_url":"https://www.youtube.com/watch?v=puyqE016DLU&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711504","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4},{"code":"S2EP04","season":2,"episode":4,"title":"海邊的鍊子寶藏","youtube_title":"兒童故事｜愛馬仕 海邊的鍊子寶藏｜漂亮寶藏故事屋 S2 EP04","youtube_video_id":"eDbPX2UqP60","youtube_url":"https://youtu.be/eDbPX2UqP60","youtube_in_playlist_url":"https://www.youtube.com/watch?v=eDbPX2UqP60&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711424","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S2EP05","season":2,"episode":5,"title":"意外的橘色盒子","youtube_title":"兒童故事｜愛馬仕 意外的橘色盒子｜漂亮寶藏故事屋 S2 EP05","youtube_video_id":"ZfVx4bEwpes","youtube_url":"https://youtu.be/ZfVx4bEwpes","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711482","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S2EP06","season":2,"episode":6,"title":"公主最愛的包包","youtube_title":"兒童故事｜愛馬仕 公主最愛的包包｜漂亮寶藏故事屋 S2 EP06","youtube_video_id":"HyAkqJQlOcM","youtube_url":"https://youtu.be/HyAkqJQlOcM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HyAkqJQlOcM&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711450","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.7},{"code":"S2EP07","season":2,"episode":7,"title":"掉滿地的籃子","youtube_title":"兒童故事｜愛馬仕 掉滿地的籃子｜漂亮寶藏故事屋 S2 EP07","youtube_video_id":"ioN6slXrqws","youtube_url":"https://youtu.be/ioN6slXrqws","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ioN6slXrqws&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711399","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S2EP08","season":2,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜愛馬仕 寶藏屋大回顧｜漂亮寶藏故事屋 S2 EP08","youtube_video_id":"RLCzuwm2pLA","youtube_url":"https://youtu.be/RLCzuwm2pLA","youtube_in_playlist_url":"https://www.youtube.com/watch?v=RLCzuwm2pLA&list=PLINMOv8dfTHY","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711397","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1}],"shorts":[],"status":"完結（8 集）"},{"season":3,"brand_zh":"路易威登","brand_en":"Louis Vuitton","playlist_title":"路易威登 ｜漂亮寶藏故事屋｜S3","playlist_id":"PLCZeBDlOQM8U","playlist_url":"https://www.youtube.com/playlist?list=PLCZeBDlOQM8U","play_all_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episode_count":8,"total_minutes_approx":22.0,"episodes":[{"code":"S3EP01","season":3,"episode":1,"title":"走路去巴黎的小男孩","youtube_title":"兒童故事｜路易威登 走路去巴黎的小男孩｜漂亮寶藏故事屋 S3 EP01","youtube_video_id":"nUJYB1bFLko","youtube_url":"https://youtu.be/nUJYB1bFLko","youtube_in_playlist_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711449","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.9},{"code":"S3EP02","season":3,"episode":2,"title":"可以疊起來的箱子","youtube_title":"兒童故事｜路易威登 可以疊起來的箱子｜漂亮寶藏故事屋 S3 EP02","youtube_video_id":"ly82akiIcqw","youtube_url":"https://youtu.be/ly82akiIcqw","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ly82akiIcqw&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711423","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S3EP03","season":3,"episode":3,"title":"打不開的神秘鎖","youtube_title":"兒童故事｜路易威登 打不開的神秘鎖｜漂亮寶藏故事屋 S3 EP03","youtube_video_id":"R0-M1m_YWmI","youtube_url":"https://youtu.be/R0-M1m_YWmI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=R0-M1m_YWmI&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711479","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP04","season":3,"episode":4,"title":"棋盤格的秘密","youtube_title":"兒童故事｜路易威登 棋盤格的秘密｜漂亮寶藏故事屋 S3 EP04","youtube_video_id":"barO9-fhM_0","youtube_url":"https://youtu.be/barO9-fhM_0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=barO9-fhM_0&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711503","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.5},{"code":"S3EP05","season":3,"episode":5,"title":"兒子的花花圖案","youtube_title":"兒童故事｜路易威登 兒子的花花圖案｜漂亮寶藏故事屋 S3 EP05","youtube_video_id":"QH_zG8-CZ4E","youtube_url":"https://youtu.be/QH_zG8-CZ4E","youtube_in_playlist_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711448","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP06","season":3,"episode":6,"title":"探險家的床箱子","youtube_title":"兒童故事｜路易威登 探險家的床箱子｜漂亮寶藏故事屋 S3 EP06","youtube_video_id":"5C2fWON4nDg","youtube_url":"https://youtu.be/5C2fWON4nDg","youtube_in_playlist_url":"https://www.youtube.com/watch?v=5C2fWON4nDg&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711481","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8},{"code":"S3EP07","season":3,"episode":7,"title":"輕輕的旅行包","youtube_title":"兒童故事｜路易威登 輕輕的旅行包｜漂亮寶藏故事屋 S3 EP07","youtube_video_id":"ft6EbuNr02g","youtube_url":"https://youtu.be/ft6EbuNr02g","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ft6EbuNr02g&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711480","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.6},{"code":"S3EP08","season":3,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜路易威登 寶藏屋大回顧｜漂亮寶藏故事屋 S3 EP08","youtube_video_id":"hBATP026lfE","youtube_url":"https://youtu.be/hBATP026lfE","youtube_in_playlist_url":"https://www.youtube.com/watch?v=hBATP026lfE&list=PLCZeBDlOQM8U","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806711398","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":2.8}],"shorts":[],"status":"完結（8 集）"},{"season":4,"brand_zh":"香奈兒","brand_en":"Chanel","playlist_title":"香奈兒 ｜漂亮寶藏故事屋｜S4","playlist_id":"PLekYT-KUbu4w","playlist_url":"https://www.youtube.com/playlist?list=PLekYT-KUbu4w","play_all_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episode_count":8,"total_minutes_approx":25.1,"episodes":[{"code":"S4EP01","season":4,"episode":1,"title":"戴帽子的小女孩","youtube_title":"兒童故事｜香奈兒 戴帽子的小女孩｜漂亮寶藏故事屋 S4 EP01","youtube_video_id":"HCtyGLvwm-M","youtube_url":"https://youtu.be/HCtyGLvwm-M","youtube_in_playlist_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886049","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP02","season":4,"episode":2,"title":"舒服的條紋衣","youtube_title":"兒童故事｜香奈兒 舒服的條紋衣｜漂亮寶藏故事屋 S4 EP02","youtube_video_id":"v6bcWXlLgSo","youtube_url":"https://youtu.be/v6bcWXlLgSo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=v6bcWXlLgSo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806885995","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP03","season":4,"episode":3,"title":"小小黑洋裝","youtube_title":"兒童故事｜香奈兒 小小黑洋裝｜漂亮寶藏故事屋 S4 EP03","youtube_video_id":"x28JMa9H1e0","youtube_url":"https://youtu.be/x28JMa9H1e0","youtube_in_playlist_url":"https://www.youtube.com/watch?v=x28JMa9H1e0&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886711","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP04","season":4,"episode":4,"title":"5號香水瓶","youtube_title":"兒童故事｜香奈兒 5號香水瓶｜漂亮寶藏故事屋 S4 EP04","youtube_video_id":"mPdzBsNCoVI","youtube_url":"https://youtu.be/mPdzBsNCoVI","youtube_in_playlist_url":"https://www.youtube.com/watch?v=mPdzBsNCoVI&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886595","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP05","season":4,"episode":5,"title":"菱格紋包包","youtube_title":"兒童故事｜香奈兒 菱格紋包包｜漂亮寶藏故事屋 S4 EP05","youtube_video_id":"3QjkhYC-plY","youtube_url":"https://youtu.be/3QjkhYC-plY","youtube_in_playlist_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886736","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.1},{"code":"S4EP06","season":4,"episode":6,"title":"山茶花","youtube_title":"兒童故事｜香奈兒 山茶花｜漂亮寶藏故事屋 S4 EP06","youtube_video_id":"ZJ_6Hg-vLvM","youtube_url":"https://youtu.be/ZJ_6Hg-vLvM","youtube_in_playlist_url":"https://www.youtube.com/watch?v=ZJ_6Hg-vLvM&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806886653","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.0},{"code":"S4EP07","season":4,"episode":7,"title":"兩個C","youtube_title":"兒童故事｜香奈兒 兩個C｜漂亮寶藏故事屋 S4 EP07","youtube_video_id":"vu_Ar3h2I3c","youtube_url":"https://youtu.be/vu_Ar3h2I3c","youtube_in_playlist_url":"https://www.youtube.com/watch?v=vu_Ar3h2I3c&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888199","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.2},{"code":"S4EP08","season":4,"episode":8,"title":"寶藏屋大回顧","youtube_title":"兒童故事｜香奈兒 寶藏屋大回顧｜漂亮寶藏故事屋 S4 EP08","youtube_video_id":"MxH_EN5TqGo","youtube_url":"https://youtu.be/MxH_EN5TqGo","youtube_in_playlist_url":"https://www.youtube.com/watch?v=MxH_EN5TqGo&list=PLekYT-KUbu4w","apple_episode_url":"https://podcasts.apple.com/tw/podcast/id6845377325?i=1000806888145","spotify_episode_url":null,"podcast_status":"已上架（Apple＋RSS 確認）","duration_min":3.4}],"shorts":[],"status":"完結（8 集）"},{"season":5,"brand_zh":"蒂芙尼","brand_en":"Tiffany & Co.","playlist_title":"蒂芙尼 ｜漂亮寶藏故事屋｜S5","playlist_id":"PLRAD3Y6eyv2A","playlist_url":"https://www.youtube.com/playlist?list=PLRAD3Y6eyv2A","play_all_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","episode_count":1,"total_minutes_approx":3.5,"episodes":[{"code":"S5EP01","season":5,"episode":1,"title":"知更鳥蛋的小藍盒","youtube_title":"兒童故事｜蒂芙尼 知更鳥蛋的小藍盒｜漂亮寶藏故事屋 S5 EP01","youtube_video_id":"d8RA_lYmG9k","youtube_url":"https://youtu.be/d8RA_lYmG9k","youtube_in_playlist_url":"https://www.youtube.com/watch?v=d8RA_lYmG9k&list=PLRAD3Y6eyv2A","apple_episode_url":null,"spotify_episode_url":null,"podcast_status":"尚未上 Podcast","duration_min":3.5}],"shorts":[{"video_id":"du11nFo2nX0","title":"蒂芙尼小藍盒：空盒子竟然不賣？#Shorts","url":"https://youtube.com/shorts/du11nFo2nX0","duration_sec":35}],"status":"連載中（目前 1 集，未上 Podcast）"}],"bedtime_quick_start_sets":[{"label":"卡地亞 S1 EP01–EP03","minutes":14.8,"start_url":"https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM","episodes":["S1EP01","S1EP02","S1EP03"],"titles":["會飛的手錶","三個手牽手的小圓圈","會魔法的神奇時鐘"]},{"label":"卡地亞 S1 EP05–EP08","minutes":12.9,"start_url":"https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM","episodes":["S1EP05","S1EP06","S1EP07","S1EP08"],"titles":["彩色的寶石水果園","用小螺絲鎖住的愛","變身手環的小釘子","裝滿驚喜的紅色小盒子"]},{"label":"愛馬仕 S2 EP01–EP03","minutes":13.0,"start_url":"https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY","episodes":["S2EP01","S2EP02","S2EP03"],"titles":["小馬的家","會唱歌的包包","生日派對的漂亮方巾"]},{"label":"愛馬仕 S2 EP05–EP08","minutes":11.5,"start_url":"https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY","episodes":["S2EP05","S2EP06","S2EP07","S2EP08"],"titles":["意外的橘色盒子","公主最愛的包包","掉滿地的籃子","寶藏屋大回顧"]},{"label":"路易威登 S3 EP01–EP04","minutes":11.2,"start_url":"https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U","episodes":["S3EP01","S3EP02","S3EP03","S3EP04"],"titles":["走路去巴黎的小男孩","可以疊起來的箱子","打不開的神秘鎖","棋盤格的秘密"]},{"label":"路易威登 S3 EP05–EP08","minutes":10.8,"start_url":"https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U","episodes":["S3EP05","S3EP06","S3EP07","S3EP08"],"titles":["兒子的花花圖案","探險家的床箱子","輕輕的旅行包","寶藏屋大回顧"]},{"label":"香奈兒 S4 EP01–EP04","minutes":12.4,"start_url":"https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w","episodes":["S4EP01","S4EP02","S4EP03","S4EP04"],"titles":["戴帽子的小女孩","舒服的條紋衣","小小黑洋裝","5號香水瓶"]},{"label":"香奈兒 S4 EP05–EP08","minutes":12.7,"start_url":"https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w","episodes":["S4EP05","S4EP06","S4EP07","S4EP08"],"titles":["菱格紋包包","山茶花","兩個C","寶藏屋大回顧"]},{"label":"跨季補齊｜小豹、海邊鍊子與小藍盒","minutes":10.2,"start_url":"https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw","episodes":["S1EP04","S2EP04","S5EP01"],"titles":["珠寶店裡的小豹","海邊的鍊子寶藏","知更鳥蛋的小藍盒"]}],"totals":{"long_episodes":33,"on_podcast":32,"shorts_listed":1},"missing":["所有單集 spotify_episode_url（未取得 open.spotify.com 單集網址）","S5EP01 apple_episode_url／Podcast（尚未上架）","S5EP01 duration_min 為 YouTube 212 秒換算的近似值"],"bedtime_quick_start_note":"每集約 2.5–6 分鐘；每組 3–4 集、總長 10–15 分鐘。start_url 在該季播放清單內自動連播，聽完該組後可手動暫停。原先未列入快速組的 S1EP04、S2EP04，以及目前僅在 YouTube 上架的 S5EP01，已收在「跨季補齊」組合，33 集都能從睡前故事組合頁找到。"};
 
     let catalog = null;
     let currentSetIndex = 0;
@@ -2222,6 +2332,7 @@
               <div class="episode-info">
                 <div class="episode-title">${ep.title}</div>
                 <div class="episode-duration">約 ${ep.duration_min.toFixed(1)} 分鐘</div>
+                <a class="episode-story-link" href="/stories/${ep.code.toLowerCase()}/">閱讀故事介紹與共讀提問</a>
                 <div class="episode-buttons">
                   <a href="${ep.youtube_url}" target="_blank" rel="noopener" class="btn-episode btn-youtube">
                     <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>

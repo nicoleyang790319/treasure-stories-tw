@@ -704,6 +704,21 @@
         "兩個C",
         "寶藏屋大回顧"
       ]
+    },
+    {
+      "label": "跨季補齊｜小豹、海邊鍊子與小藍盒",
+      "minutes": 10.2,
+      "start_url": "https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw",
+      "episodes": [
+        "S1EP04",
+        "S2EP04",
+        "S5EP01"
+      ],
+      "titles": [
+        "珠寶店裡的小豹",
+        "海邊的鍊子寶藏",
+        "知更鳥蛋的小藍盒"
+      ]
     }
   ],
   "totals": {
@@ -716,5 +731,5 @@
     "S5EP01 apple_episode_url／Podcast（尚未上架）",
     "S5EP01 duration_min 為 YouTube 212 秒換算的近似值"
   ],
-  "bedtime_quick_start_note": "每集約 2.5–6 分鐘；每組 3–4 集、總長 10–15 分鐘。start_url 在該季播放清單內自動連播，聽完該組後可手動暫停。S1EP04、S2EP04 未列入快速組，但仍在整季播放清單中。"
+  "bedtime_quick_start_note": "每集約 2.5–6 分鐘；每組 3–4 集、總長 10–15 分鐘。start_url 在該季播放清單內自動連播，聽完該組後可手動暫停。原先未列入快速組的 S1EP04、S2EP04，以及目前僅在 YouTube 上架的 S5EP01，已收在「跨季補齊」組合，33 集都能從睡前故事組合頁找到。"
 }

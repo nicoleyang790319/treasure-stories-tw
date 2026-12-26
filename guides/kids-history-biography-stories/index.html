@@ -25,6 +25,7 @@
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  
   <style>
     @font-face {
       font-family: "Noto Serif TC";
@@ -421,6 +422,41 @@
       margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .related-list a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--card-text);
+    }
+    .related-list a:hover { border-color: var(--primary); text-decoration: none; }
+    .section-title {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .listen-links { font-size: 0.85rem; margin-top: 8px; }
+    .listen-links a { margin-right: 8px; }
     </style>
 </head>
 <body>
@@ -485,7 +521,7 @@
       
       <div class="faq-item">
         <div class="faq-q">給小孩聽的歷史故事會不會太難？</div>
-        <div class="faq-a">我們把真實歷史改編成孩子聽得懂的故事，用「會飛的手錶」「走路去巴黎的小男孩」這樣的標題，讓孩子先被故事吸引，自然學到歷史。</div>
+        <div class="faq-a">我們把真實歷史改編成孩子聽得懂的故事，用<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s3ep01/">走路去巴黎的小男孩</a>這樣的標題，讓孩子先被故事吸引，自然學到歷史。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">孩子能從這些故事學到什麼？</div>
@@ -497,7 +533,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">幼兒歷史故事推薦從哪一季開始？</div>
-        <div class="faq-a">建議從 S1 卡地亞或 S3 路易威登開始，前者有會飛的手錶、神奇時鐘等有趣元素，後者講述 14 歲男孩追夢的勵志故事。</div>
+        <div class="faq-a">建議從 S1 卡地亞或 S3 路易威登開始，前者有<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s1ep03/">會魔法的神奇時鐘</a>等有趣元素，後者講述 14 歲男孩追夢的勵志故事。</div>
       </div>
     </section>
     
@@ -531,7 +567,7 @@
 
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://treasure-stories-tw.pages.dev"}, {"@type": "ListItem", "position": 2, "name": "兒童歷史人物故事", "item": "https://treasure-stories-tw.pages.dev/guides/kids-history-biography-stories/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "給小孩聽的歷史故事｜兒童人物傳記故事｜漂亮寶藏故事屋", "description": "幼兒歷史故事推薦，用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼真實創辦人的故事，啟發 3-6 歲孩子的好奇心與毅力。", "url": "https://treasure-stories-tw.pages.dev/guides/kids-history-biography-stories/", "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"}, "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "給小孩聽的歷史故事會不會太難？", "acceptedAnswer": {"@type": "Answer", "text": "我們把真實歷史改編成孩子聽得懂的故事，用「會飛的手錶」「走路去巴黎的小男孩」這樣的標題，讓孩子先被故事吸引，自然學到歷史。"}}, {"@type": "Question", "name": "孩子能從這些故事學到什麼？", "acceptedAnswer": {"@type": "Answer", "text": "每個創辦人都展現了不同的品格：解決問題的創意、堅持夢想的勇氣、簡單也能很美的道理。這些價值觀會在故事中自然傳遞。"}}, {"@type": "Question", "name": "為什麼選這些品牌的故事？", "acceptedAnswer": {"@type": "Answer", "text": "這五個品牌都有超過百年歷史，創辦人的故事經過時間驗證，而且每個故事都有具體的物品（手錶、包包、箱子）讓孩子容易理解和記憶。"}}, {"@type": "Question", "name": "幼兒歷史故事推薦從哪一季開始？", "acceptedAnswer": {"@type": "Answer", "text": "建議從 S1 卡地亞或 S3 路易威登開始，前者有會飛的手錶、神奇時鐘等有趣元素，後者講述 14 歲男孩追夢的勵志故事。"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "給小孩聽的歷史故事｜兒童人物傳記故事｜漂亮寶藏故事屋", "description": "幼兒歷史故事推薦，用卡地亞、愛馬仕、路易威登、香奈兒、蒂芙尼真實創辦人的故事，啟發 3-6 歲孩子的好奇心與毅力。", "url": "https://treasure-stories-tw.pages.dev/guides/kids-history-biography-stories/", "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"}, "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "給小孩聽的歷史故事會不會太難？", "acceptedAnswer": {"@type": "Answer", "text": "我們把真實歷史改編成孩子聽得懂的故事，用會飛的手錶、走路去巴黎的小男孩這樣的標題，讓孩子先被故事吸引，自然學到歷史。"}}, {"@type": "Question", "name": "孩子能從這些故事學到什麼？", "acceptedAnswer": {"@type": "Answer", "text": "每個創辦人都展現了不同的品格：解決問題的創意、堅持夢想的勇氣、簡單也能很美的道理。這些價值觀會在故事中自然傳遞。"}}, {"@type": "Question", "name": "為什麼選這些品牌的故事？", "acceptedAnswer": {"@type": "Answer", "text": "這五個品牌都有超過百年歷史，創辦人的故事經過時間驗證，而且每個故事都有具體的物品（手錶、包包、箱子）讓孩子容易理解和記憶。"}}, {"@type": "Question", "name": "幼兒歷史故事推薦從哪一季開始？", "acceptedAnswer": {"@type": "Answer", "text": "建議從 S1 卡地亞或 S3 路易威登開始，前者有會飛的手錶、會魔法的神奇時鐘等有趣元素，後者講述 14 歲男孩追夢的勵志故事。"}}]}]}</script>
   <script>
 function getPreferredTheme(){var s=localStorage.getItem('theme');if(s==='dark'||s==='light')return s;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')||getPreferredTheme();var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}

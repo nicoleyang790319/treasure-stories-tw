@@ -25,6 +25,7 @@
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  
   <style>
     @font-face {
       font-family: "Noto Serif TC";
@@ -421,6 +422,41 @@
       margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .related-list a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--card-text);
+    }
+    .related-list a:hover { border-color: var(--primary); text-decoration: none; }
+    .section-title {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .listen-links { font-size: 0.85rem; margin-top: 8px; }
+    .listen-links a { margin-right: 8px; }
     </style>
 </head>
 <body>
@@ -510,7 +546,7 @@
       
       <div class="faq-item">
         <div class="faq-q">3 歲的孩子聽得懂這些故事嗎？</div>
-        <div class="faq-a">我們的故事用簡單的詞彙和具體的畫面描述，像是「會飛的手錶」「小馬的家」這樣的概念，3 歲孩子很容易理解和記住。</div>
+        <div class="faq-a">我們的故事用簡單的詞彙和具體的畫面描述，像是<a href="/stories/s1ep01/">會飛的手錶</a>、<a href="/stories/s2ep01/">小馬的家</a>這樣的概念，3 歲孩子很容易理解和記住。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">每集 3 分鐘會不會太短？</div>
@@ -522,7 +558,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">3 歲適合聽哪幾集？</div>
-        <div class="faq-a">建議從動物或簡單物品相關的故事開始，像是「珠寶店裡的小豹」「小馬的家」「山茶花」等，情節溫和、節奏舒緩。</div>
+        <div class="faq-a">建議從動物或簡單物品相關的故事開始，像是<a href="/stories/s1ep04/">珠寶店裡的小豹</a>、<a href="/stories/s2ep01/">小馬的家</a>、<a href="/stories/s4ep06/">山茶花</a>等，情節溫和、節奏舒緩。</div>
       </div>
     </section>
     
@@ -556,7 +592,7 @@
 
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://treasure-stories-tw.pages.dev"}, {"@type": "ListItem", "position": 2, "name": "3 歲睡前故事", "item": "https://treasure-stories-tw.pages.dev/guides/3-year-old-bedtime-stories/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "3 歲睡前故事推薦｜3 分鐘短篇睡前故事｜漂亮寶藏故事屋", "description": "精選適合 3 歲孩子的睡前故事，每集約 3 分鐘的短篇故事，溫和的節奏與簡單的情節，幫助幼兒放鬆入睡。", "url": "https://treasure-stories-tw.pages.dev/guides/3-year-old-bedtime-stories/", "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"}, "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3 歲的孩子聽得懂這些故事嗎？", "acceptedAnswer": {"@type": "Answer", "text": "我們的故事用簡單的詞彙和具體的畫面描述，像是「會飛的手錶」「小馬的家」這樣的概念，3 歲孩子很容易理解和記住。"}}, {"@type": "Question", "name": "每集 3 分鐘會不會太短？", "acceptedAnswer": {"@type": "Answer", "text": "3 歲孩子的專注力約 5-10 分鐘，3 分鐘的短篇故事剛好能聽完整個情節，不會因為太長而分心或坐不住。"}}, {"@type": "Question", "name": "睡前應該聽幾集比較好？", "acceptedAnswer": {"@type": "Answer", "text": "建議從 1-2 集開始，觀察孩子的反應。如果孩子還想聽，可以慢慢增加到 3 集（約 10 分鐘）。"}}, {"@type": "Question", "name": "3 歲適合聽哪幾集？", "acceptedAnswer": {"@type": "Answer", "text": "建議從動物或簡單物品相關的故事開始，像是「珠寶店裡的小豹」「小馬的家」「山茶花」等，情節溫和、節奏舒緩。"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "3 歲睡前故事推薦｜3 分鐘短篇睡前故事｜漂亮寶藏故事屋", "description": "精選適合 3 歲孩子的睡前故事，每集約 3 分鐘的短篇故事，溫和的節奏與簡單的情節，幫助幼兒放鬆入睡。", "url": "https://treasure-stories-tw.pages.dev/guides/3-year-old-bedtime-stories/", "author": {"@type": "Organization", "name": "漂亮寶藏故事屋"}, "publisher": {"@type": "Organization", "name": "漂亮寶藏故事屋"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3 歲的孩子聽得懂這些故事嗎？", "acceptedAnswer": {"@type": "Answer", "text": "我們的故事用簡單的詞彙和具體的畫面描述，像是會飛的手錶、小馬的家這樣的概念，3 歲孩子很容易理解和記住。"}}, {"@type": "Question", "name": "每集 3 分鐘會不會太短？", "acceptedAnswer": {"@type": "Answer", "text": "3 歲孩子的專注力約 5-10 分鐘，3 分鐘的短篇故事剛好能聽完整個情節，不會因為太長而分心或坐不住。"}}, {"@type": "Question", "name": "睡前應該聽幾集比較好？", "acceptedAnswer": {"@type": "Answer", "text": "建議從 1-2 集開始，觀察孩子的反應。如果孩子還想聽，可以慢慢增加到 3 集（約 10 分鐘）。"}}, {"@type": "Question", "name": "3 歲適合聽哪幾集？", "acceptedAnswer": {"@type": "Answer", "text": "建議從動物或簡單物品相關的故事開始，像是珠寶店裡的小豹、小馬的家、山茶花等，情節溫和、節奏舒緩。"}}]}]}</script>
   <script>
 function getPreferredTheme(){var s=localStorage.getItem('theme');if(s==='dark'||s==='light')return s;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')||getPreferredTheme();var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}

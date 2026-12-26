@@ -25,6 +25,7 @@
   <meta name="theme-color" content="#F7EAE8" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23F7EAE8' width='100' height='100' rx='20'/%3E%3Cpath d='M50 20 L57 43 L80 43 L62 56 L68 80 L50 66 L32 80 L38 56 L20 43 L43 43 Z' fill='%23C08A7A'/%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  
   <style>
     @font-face {
       font-family: "Noto Serif TC";
@@ -421,6 +422,41 @@
       margin: 0 auto 16px;
       box-shadow: 0 4px 12px var(--shadow);
     }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--card-text);
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .related-list a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--card-text);
+    }
+    .related-list a:hover { border-color: var(--primary); text-decoration: none; }
+    .section-title {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .listen-links { font-size: 0.85rem; margin-top: 8px; }
+    .listen-links a { margin-right: 8px; }
     </style>
 </head>
 <body>
@@ -452,31 +488,61 @@
     
     <section class="guide-section">
       <h2>坐車聽的故事推薦組合</h2>
-      <p style="margin-bottom:16px;">以下每組約 10-15 分鐘，適合一段車程：</p>
+      <p style="margin-bottom:16px;">以下每組約 10 到 15 分鐘，適合一段車程。每一集都附上故事介紹頁與車上連播連結：</p>
       
     <div class="playlist-card">
       <div class="playlist-title">卡地亞 S1 EP01–EP03</div>
       <div class="playlist-info">共約 15 分鐘｜3 集</div>
-      <div class="playlist-eps">會飛的手錶、三個手牽手的小圓圈、會魔法的神奇時鐘</div>
+      <div class="playlist-eps"><a href="/stories/s1ep01/">會飛的手錶</a>｜<a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s1ep02/">三個手牽手的小圓圈</a>｜<a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s1ep03/">會魔法的神奇時鐘</a>｜<a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a></div>
       <a href="https://www.youtube.com/watch?v=9tuMRSexsjk&list=PLWDBw7imfDhM" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
     </div>
     <div class="playlist-card">
       <div class="playlist-title">卡地亞 S1 EP05–EP08</div>
       <div class="playlist-info">共約 13 分鐘｜4 集</div>
-      <div class="playlist-eps">彩色的寶石水果園、用小螺絲鎖住的愛、變身手環的小釘子、裝滿驚喜的紅色小盒子</div>
+      <div class="playlist-eps"><a href="/stories/s1ep05/">彩色的寶石水果園</a>｜<a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s1ep06/">用小螺絲鎖住的愛</a>｜<a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s1ep07/">變身手環的小釘子</a>｜<a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s1ep08/">裝滿驚喜的紅色小盒子</a>｜<a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM" target="_blank" rel="noopener">車上連播</a></div>
       <a href="https://www.youtube.com/watch?v=Gz_U3iLS9C4&list=PLWDBw7imfDhM" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
     </div>
     <div class="playlist-card">
       <div class="playlist-title">愛馬仕 S2 EP01–EP03</div>
       <div class="playlist-info">共約 13 分鐘｜3 集</div>
-      <div class="playlist-eps">小馬的家、會唱歌的包包、生日派對的漂亮方巾</div>
+      <div class="playlist-eps"><a href="/stories/s2ep01/">小馬的家</a>｜<a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep02/">會唱歌的包包</a>｜<a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep03/">生日派對的漂亮方巾</a>｜<a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a></div>
       <a href="https://www.youtube.com/watch?v=lSsymMPiQSk&list=PLINMOv8dfTHY" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
     </div>
     <div class="playlist-card">
       <div class="playlist-title">愛馬仕 S2 EP05–EP08</div>
       <div class="playlist-info">共約 12 分鐘｜4 集</div>
-      <div class="playlist-eps">意外的橘色盒子、公主最愛的包包、掉滿地的籃子、寶藏屋大回顧</div>
+      <div class="playlist-eps"><a href="/stories/s2ep05/">意外的橘色盒子</a>｜<a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep06/">公主最愛的包包</a>｜<a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep07/">掉滿地的籃子</a>｜<a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep08/">寶藏屋大回顧</a>｜<a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY" target="_blank" rel="noopener">車上連播</a></div>
       <a href="https://www.youtube.com/watch?v=ZfVx4bEwpes&list=PLINMOv8dfTHY" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>
+    <div class="playlist-card">
+      <div class="playlist-title">路易威登 S3 EP01–EP04</div>
+      <div class="playlist-info">共約 11 分鐘｜4 集</div>
+      <div class="playlist-eps"><a href="/stories/s3ep01/">走路去巴黎的小男孩</a>｜<a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep02/">可以疊起來的箱子</a>｜<a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep03/">打不開的神秘鎖</a>｜<a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep04/">棋盤格的秘密</a>｜<a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a></div>
+      <a href="https://www.youtube.com/watch?v=nUJYB1bFLko&list=PLCZeBDlOQM8U" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>
+    <div class="playlist-card">
+      <div class="playlist-title">路易威登 S3 EP05–EP08</div>
+      <div class="playlist-info">共約 11 分鐘｜4 集</div>
+      <div class="playlist-eps"><a href="/stories/s3ep05/">兒子的花花圖案</a>｜<a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep06/">探險家的床箱子</a>｜<a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep07/">輕輕的旅行包</a>｜<a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s3ep08/">寶藏屋大回顧</a>｜<a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U" target="_blank" rel="noopener">車上連播</a></div>
+      <a href="https://www.youtube.com/watch?v=QH_zG8-CZ4E&list=PLCZeBDlOQM8U" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>
+    <div class="playlist-card">
+      <div class="playlist-title">香奈兒 S4 EP01–EP04</div>
+      <div class="playlist-info">共約 12 分鐘｜4 集</div>
+      <div class="playlist-eps"><a href="/stories/s4ep01/">戴帽子的小女孩</a>｜<a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep02/">舒服的條紋衣</a>｜<a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep03/">小小黑洋裝</a>｜<a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep04/">5號香水瓶</a>｜<a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a></div>
+      <a href="https://www.youtube.com/watch?v=HCtyGLvwm-M&list=PLekYT-KUbu4w" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>
+    <div class="playlist-card">
+      <div class="playlist-title">香奈兒 S4 EP05–EP08</div>
+      <div class="playlist-info">共約 13 分鐘｜4 集</div>
+      <div class="playlist-eps"><a href="/stories/s4ep05/">菱格紋包包</a>｜<a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep06/">山茶花</a>｜<a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep07/">兩個C</a>｜<a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s4ep08/">寶藏屋大回顧</a>｜<a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w" target="_blank" rel="noopener">車上連播</a></div>
+      <a href="https://www.youtube.com/watch?v=3QjkhYC-plY&list=PLekYT-KUbu4w" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
+    </div>
+    <div class="playlist-card">
+      <div class="playlist-title">跨季補齊｜小豹、海邊鍊子與小藍盒</div>
+      <div class="playlist-info">共約 10 分鐘｜3 集</div>
+      <div class="playlist-eps"><a href="/stories/s1ep04/">珠寶店裡的小豹</a>｜<a href="https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s2ep04/">海邊的鍊子寶藏</a>｜<a href="https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw" target="_blank" rel="noopener">車上連播</a><br><a href="/stories/s5ep01/">知更鳥蛋的小藍盒</a>｜<a href="https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw" target="_blank" rel="noopener">車上連播</a></div>
+      <a href="https://www.youtube.com/watch?v=aNrJlzTrsAg&list=PLNZIG9ATodsw" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">用 YouTube 連播</a>
     </div>
     </section>
     
