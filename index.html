@@ -688,7 +688,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #2A2024;
         --bg-card: #36292E;
         --bg-elevated: #423339;
@@ -748,6 +748,7 @@
     html {
       font-size: 17px;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -855,10 +856,17 @@
     .brand-tagline {
       font-family: "Noto Serif TC", "Noto Serif TC Fallback", serif;
       font-size: 1rem;
-      color: var(--rose-gold);
+      color: #7A5348;
       margin-bottom: 6px;
       font-style: italic;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .brand-tagline { color: var(--rose-gold); }
+    }
+
+    [data-theme="dark"] .brand-tagline { color: var(--rose-gold); }
+    [data-theme="light"] .brand-tagline { color: #7A5348; }
 
     .brand-subtitle {
       font-size: 0.9rem;
@@ -870,7 +878,7 @@
     .theme-toggle {
       position: absolute;
       top: 0;
-      right: 0;
+      right: 16px;
       width: 44px;
       height: 44px;
       border: 2px solid var(--border);
@@ -885,8 +893,13 @@
     }
 
     .theme-toggle:hover {
-      transform: scale(1.05);
       border-color: var(--rose-gold);
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover {
+        transform: scale(1.05);
+      }
     }
 
     .theme-toggle svg {
@@ -898,6 +911,12 @@
     .theme-toggle .icon-moon { display: none; }
     [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
     [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+      :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+    }
 
     /* Hero Card */
     .hero-card {
@@ -1122,6 +1141,12 @@
     [data-theme="dark"] .season-1 .season-summary-title { color: #E8B4B8; }
     [data-theme="dark"] .season-1 .season-summary-info { color: #D4BEB8; }
     [data-theme="dark"] .season-1 .btn-season-play { background: #A64956; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .season-1 .season-summary { background: #3D2830; border-color: #6B4048; }
+      :root:not([data-theme="light"]) .season-1 .season-summary-title { color: #E8B4B8; }
+      :root:not([data-theme="light"]) .season-1 .season-summary-info { color: #D4BEB8; }
+      :root:not([data-theme="light"]) .season-1 .btn-season-play { background: #A64956; }
+    }
 
     /* S2 Hermes - Warm Peach/Caramel/Walnut */
     .season-2 .season-summary {
@@ -1134,7 +1159,13 @@
     [data-theme="dark"] .season-2 .season-summary { background: #3D3025; border-color: #7A5A3A; }
     [data-theme="dark"] .season-2 .season-summary-title { color: #F6D4A3; }
     [data-theme="dark"] .season-2 .season-summary-info { color: #D4BEB8; }
-    [data-theme="dark"] .season-2 .btn-season-play { background: #B87333; }
+    [data-theme="dark"] .season-2 .btn-season-play { background: #8A5428; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .season-2 .season-summary { background: #3D3025; border-color: #7A5A3A; }
+      :root:not([data-theme="light"]) .season-2 .season-summary-title { color: #F6D4A3; }
+      :root:not([data-theme="light"]) .season-2 .season-summary-info { color: #D4BEB8; }
+      :root:not([data-theme="light"]) .season-2 .btn-season-play { background: #8A5428; }
+    }
 
     /* S3 Louis Vuitton - Navy/Teal/Mustard */
     .season-3 .season-summary {
@@ -1148,6 +1179,12 @@
     [data-theme="dark"] .season-3 .season-summary-title { color: #81C0C0; }
     [data-theme="dark"] .season-3 .season-summary-info { color: #D4BEB8; }
     [data-theme="dark"] .season-3 .btn-season-play { background: #3B5068; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .season-3 .season-summary { background: #252E3A; border-color: #3B7A7A; }
+      :root:not([data-theme="light"]) .season-3 .season-summary-title { color: #81C0C0; }
+      :root:not([data-theme="light"]) .season-3 .season-summary-info { color: #D4BEB8; }
+      :root:not([data-theme="light"]) .season-3 .btn-season-play { background: #3B5068; }
+    }
 
     /* S4 Chanel - Ivory/Charcoal/Red/Champagne */
     .season-4 .season-summary {
@@ -1162,6 +1199,12 @@
     [data-theme="dark"] .season-4 .season-summary-title { color: #FAF8F5; }
     [data-theme="dark"] .season-4 .season-summary-info { color: #D4BEB8; }
     [data-theme="dark"] .season-4 .btn-season-play { background: #4A4846; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .season-4 .season-summary { background: #2E2C2A; border-color: #5A5856; border-left-color: #A8323E; }
+      :root:not([data-theme="light"]) .season-4 .season-summary-title { color: #FAF8F5; }
+      :root:not([data-theme="light"]) .season-4 .season-summary-info { color: #D4BEB8; }
+      :root:not([data-theme="light"]) .season-4 .btn-season-play { background: #4A4846; }
+    }
 
     /* S5 Tiffany - Cream/Robin Egg Blue/Deep Teal/Gold */
     .season-5 .season-summary {
@@ -1171,12 +1214,19 @@
     .season-5 .season-summary-title { color: #1D5F5B; }
     .season-5 .btn-season-play { background: #1D5F5B; color: #FFFDF9; }
     .season-5 .episode-badge { background: #1D5F5B; color: #FFFDF9; }
-    .season-5 .status-badge { background: #81D8D0; color: #1D5F5B; font-weight: 600; }
+    .season-5 .status-badge { background: #81D8D0; color: #145550; font-weight: 600; }
     [data-theme="dark"] .season-5 .season-summary { background: #252E2D; border-color: #4A8A86; }
     [data-theme="dark"] .season-5 .season-summary-title { color: #81D8D0; }
     [data-theme="dark"] .season-5 .season-summary-info { color: #D4BEB8; }
     [data-theme="dark"] .season-5 .btn-season-play { background: #2D6B67; }
-    [data-theme="dark"] .season-5 .status-badge { background: #2D6B67; color: #81D8D0; }
+    [data-theme="dark"] .season-5 .status-badge { background: #1A4F4C; color: #81D8D0; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .season-5 .season-summary { background: #252E2D; border-color: #4A8A86; }
+      :root:not([data-theme="light"]) .season-5 .season-summary-title { color: #81D8D0; }
+      :root:not([data-theme="light"]) .season-5 .season-summary-info { color: #D4BEB8; }
+      :root:not([data-theme="light"]) .season-5 .btn-season-play { background: #2D6B67; }
+      :root:not([data-theme="light"]) .season-5 .status-badge { background: #1A4F4C; color: #81D8D0; }
+    }
 
     .season-summary-header {
       display: flex;
