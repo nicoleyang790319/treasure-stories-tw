@@ -27,7 +27,7 @@ SITE_URL = "https://treasure-stories-tw.pages.dev"
 GOOGLE_VERIFICATION = "4hScjPt4KIOhf84XGor0XzyCMqjho1Mg-jMj9Dv7e3A"
 OG_IMAGE_BASE = f"{SITE_URL}/assets/og"
 # 填入 GA4 Measurement ID（例如 G-XXXXXXXX）後才會輸出 gtag.js；空白則不輸出任何追蹤碼。
-GA4_MEASUREMENT_ID = ""
+GA4_MEASUREMENT_ID = "G-QYEE7RVW69"
 
 SEASON_PALETTES = {
     1: {"bg": "#FFF9F5", "border": "#E8B4B8", "primary": "#8E3B46", "dark_bg": "#3D2830", "dark_border": "#6B4048"},
@@ -2198,7 +2198,7 @@ def render_home_static_catalog(catalog: dict, story_guides: dict) -> str:
 def render_home_episode_directory(catalog: dict, story_guides: dict) -> str:
     """Always-visible episode directory so internal links stay available after JS loads."""
     blocks = [
-        '  <section id="episode-directory" class="episode-directory">',
+        '        <section id="episode-directory" class="episode-directory">',
         '    <h2>全部集數一覽</h2>',
         '    <p>每一集都有故事介紹、適讀標籤與睡前親子提問。也可以先看 <a href="/guides/bedtime-playlists/">睡前故事組合</a>。</p>',
     ]
@@ -2333,7 +2333,8 @@ def update_index_html(catalog: dict, story_guides: dict, repo_root: Path):
         dir_start = new_html.find('<section id="episode-directory"')
         dir_end = new_html.find("</section>", dir_start)
         if dir_start >= 0 and dir_end > dir_start:
-            new_html = new_html[:dir_start] + directory_html + new_html[dir_end + len("</section>"):]
+            line_start = new_html.rfind("\n", 0, dir_start) + 1
+            new_html = new_html[:line_start] + directory_html + new_html[dir_end + len("</section>"):]
     else:
         main_close = new_html.find("</main>")
         if main_close >= 0:
@@ -2505,8 +2506,32 @@ def verify_output(repo_root: Path):
 
     if "WebSite" not in index_html or "PodcastSeries" not in index_html:
         errors.append("Homepage missing WebSite/PodcastSeries JSON-LD")
-    if (GA4_MEASUREMENT_ID or "").strip() == "" and "googletagmanager.com/gtag/js" in index_html:
-        errors.append("GA4 snippet should not be emitted while GA4_MEASUREMENT_ID is empty")
+    measurement_id = (GA4_MEASUREMENT_ID or "").strip()
+    html_pages = (
+        [repo_root / "index.html", repo_root / "404.html"]
+        + list((repo_root / "seasons").glob("*/index.html"))
+        + list((repo_root / "stories").glob("*/index.html"))
+        + list((repo_root / "guides").glob("*/index.html"))
+    )
+    if len(html_pages) != 48:
+        errors.append(f"Expected 48 HTML pages for GA4 check, found {len(html_pages)}")
+    gtag_src = f"https://www.googletagmanager.com/gtag/js?id={measurement_id}"
+    gtag_config = f"gtag('config', '{measurement_id}')"
+    for page_path in html_pages:
+        if not page_path.exists():
+            errors.append(f"Missing HTML page for GA4 check: {page_path.relative_to(repo_root)}")
+            continue
+        page_html = page_path.read_text(encoding="utf-8")
+        rel = page_path.relative_to(repo_root)
+        if measurement_id:
+            if page_html.count(gtag_src) != 1:
+                errors.append(f"{rel} should contain exactly one GA4 gtag.js snippet for {measurement_id}")
+            if page_html.count(gtag_config) != 1:
+                errors.append(f"{rel} should contain exactly one gtag config for {measurement_id}")
+            if page_html.count("googletagmanager.com/gtag/js") != 1:
+                errors.append(f"{rel} should contain exactly one googletagmanager gtag.js tag")
+        elif "googletagmanager.com/gtag/js" in page_html:
+            errors.append(f"GA4 snippet should not be emitted in {rel} while GA4_MEASUREMENT_ID is empty")
     
     forbidden = ["AI", "仿聲", "生成"]
     files_to_check = list(repo_root.glob("**/*.html")) + [repo_root / "llms.txt", repo_root / "llms-full.txt"]
