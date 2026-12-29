@@ -1109,7 +1109,7 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
         {"q": "睡前故事組合一次聽幾集比較好？", "a": "每組大約 10 到 15 分鐘。聽完一組後暫停，讓孩子慢慢安靜下來，不必把整季一次聽完。"},
         {"q": "為什麼有一組叫跨季補齊？", "a": "<a href=\"/stories/s1ep04/\">珠寶店裡的小豹</a>、<a href=\"/stories/s2ep04/\">海邊的鍊子寶藏</a>與<a href=\"/stories/s5ep01/\">知更鳥蛋的小藍盒</a>，原先沒有放進快速組。現在收在這一組，33 集都能從本頁找到故事介紹。"},
         {"q": "聽完可以去哪裡看共讀提問？", "a": "每一集標題都會連到故事介紹頁，頁內有完整摘要、適讀標籤與三個睡前親子提問。"},
-        {"q": "睡前故事聽多久比較剛好？", "a": "本頁組合每組 3 到 4 集，大約 10 到 15 分鐘，和上面各組標示的集數與時間一致。聽完一組就暫停，讓房間安靜下來。若孩子還想聽，可以隔天再從喜歡的那一集繼續，不必一次聽完整季。"},
+        {"q": "睡前故事聽多久比較剛好？", "a": "本頁組合每組 3 到 4 集，大約 10 到 15 分鐘。聽完一組就暫停，讓房間安靜下來。若孩子還想聽，可以隔天再從喜歡的那一集繼續，不必一次聽完整季。"},
         {"q": "聽完一組還想繼續聽怎麼辦？", "a": "可以先停下來，問孩子今晚最記得哪一個畫面。若他還很有精神，隔天再聽下一組就好。睡前把「聽完就休息」說清楚，比一直加播更容易收心。"},
     ]
     faqs_html = "".join(
@@ -1532,11 +1532,11 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
             for season in catalog["seasons"]:
                 for ep in season["episodes"]:
                     if ep["code"] == code:
-                        title = catalog_episode_title(catalog, story_guides, code)
+                        episode_title = catalog_episode_title(catalog, story_guides, code)
                         duration = format_duration_min(ep.get("duration_min", 3))
                         eps_html += (
                             f'<a href="/stories/{code.lower()}/" class="btn btn-secondary" '
-                            f'style="font-size:0.85rem;">{escape(title)}（約 {duration} 分鐘）</a> '
+                            f'style="font-size:0.85rem;">{escape(episode_title)}（約 {duration} 分鐘）</a> '
                         )
         
         age_sections_html += f'''
@@ -1551,7 +1551,7 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
     faqs = [
         {"q": "4 歲和 6 歲聽的故事有什麼不同？", "a": "4 歲適合節奏較慢、情節簡單的故事；6 歲可以聽有更多細節和小知識的故事。但每個孩子發展不同，可以讓孩子自己選喜歡的。"},
         {"q": "繁體中文的睡前故事有什麼好處？", "a": "繁體中文故事幫助孩子建立正確的語感和詞彙，睡前聽故事也是親子共讀的好時機。"},
-        {"q": "每晚聽幾集比較好？", "a": "4-6 歲的孩子專注力約 10-15 分鐘，建議每晚 3-4 集（約 10-12 分鐘），可以搭配我們的睡前故事組合自動連播。"},
+        {"q": "每晚聽幾集比較好？", "a": "每集約 2.5 到 6 分鐘，多數大約 3 分鐘。睡前聽 3 到 4 集，大約 10 到 15 分鐘；若選到比較長的集數，2 到 3 集也可能接近這個長度。可以搭配睡前故事組合自動連播。"},
         {"q": "4 歲和 6 歲可以聽同一集嗎？", "a": "可以。同一集對不同年齡的孩子，聽進去的重點會不一樣。4 歲可能先記住畫面和聲音，6 歲比較能說出事情為什麼發生。讓孩子選喜歡的集數，比硬性分開聽更輕鬆。"},
     ]
     
