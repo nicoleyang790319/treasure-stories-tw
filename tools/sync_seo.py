@@ -99,6 +99,21 @@ def episode_lookup(catalog: dict) -> dict:
     return lookup
 
 
+def catalog_episode_title(catalog: dict, story_guides: dict, code: str) -> str:
+    """Return the catalog title for an episode, falling back to story_guides."""
+    lookup = episode_lookup(catalog)
+    catalog_ep = lookup.get(code, {})
+    if catalog_ep.get("title"):
+        return catalog_ep["title"]
+    return story_guides.get(code, {}).get("title", code)
+
+
+def catalog_episode_link(catalog: dict, story_guides: dict, code: str) -> str:
+    """Internal story link whose label comes from catalog_all_seasons.json."""
+    title = catalog_episode_title(catalog, story_guides, code)
+    return f'<a href="/stories/{code.lower()}/">{escape(title)}</a>'
+
+
 def get_common_head_styles():
     """Return common CSS styles for all pages"""
     return '''
@@ -1058,6 +1073,8 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
         {"q": "睡前故事組合一次聽幾集比較好？", "a": "每組大約 10 到 15 分鐘。聽完一組後暫停，讓孩子慢慢安靜下來，不必把整季一次聽完。"},
         {"q": "為什麼有一組叫跨季補齊？", "a": "<a href=\"/stories/s1ep04/\">珠寶店裡的小豹</a>、<a href=\"/stories/s2ep04/\">海邊的鍊子寶藏</a>與<a href=\"/stories/s5ep01/\">知更鳥蛋的小藍盒</a>，原先沒有放進快速組。現在收在這一組，33 集都能從本頁找到故事介紹。"},
         {"q": "聽完可以去哪裡看共讀提問？", "a": "每一集標題都會連到故事介紹頁，頁內有完整摘要、適讀標籤與三個睡前親子提問。"},
+        {"q": "睡前故事聽多久比較剛好？", "a": "多數 3 到 6 歲的孩子，睡前聽大約 10 分鐘就剛好，差不多是兩三集、每集約 3 分鐘。聽完一組就暫停，讓房間安靜下來。若孩子還想聽，可以隔天再從喜歡的那一集繼續，不必一次聽完整季。"},
+        {"q": "聽完一組還想繼續聽怎麼辦？", "a": "可以先停下來，問孩子今晚最記得哪一個畫面。若他還很有精神，隔天再聽下一組就好。睡前把「聽完就休息」說清楚，比一直加播更容易收心。"},
     ]
     faqs_html = "".join(
         f'<div class="faq-item"><div class="faq-q">{faq["q"]}</div><div class="faq-a">{faq["a"]}</div></div>'
@@ -1090,7 +1107,7 @@ def generate_guide_bedtime_playlists(catalog: dict, story_guides: dict, repo_roo
     {get_guide_nav_html("bedtime-playlists")}
     
     <section class="guide-section">
-      <p style="margin-bottom:20px;">漂亮寶藏故事屋的每一集約 3 分鐘，以下是我們精選的睡前故事組合，讓你不用煩惱今晚要聽什麼。點擊播放後會自動連播，聽完一組後暫停就好。每一集標題都會連到故事介紹與共讀提問。</p>
+      <p style="margin-bottom:20px;">今晚睡前要聽什麼？可以從下面的故事組合開始，每組約 10 到 15 分鐘。漂亮寶藏故事屋的每一集約 3 分鐘，點擊播放後會自動連播，聽完一組後暫停就好。每一集標題都會連到故事介紹與共讀提問。</p>
       
       {playlists_html}
     </section>
@@ -1154,6 +1171,8 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
         {"q": "要按順序聽嗎？", "a": "每集都是獨立故事，可以隨意選擇。但同一季的最後一集通常是回顧，建議先聽其他集。"},
         {"q": "可以在哪裡聽？", "a": "YouTube、Spotify、Apple Podcasts 都有，選你習慣用的平台就好。第五季目前先在 YouTube 收聽。"},
         {"q": "適合幾歲的孩子？", "a": "主要設計給 3 到 6 歲的孩子，但 2 歲以上就能開始聽，小學低年級也還會喜歡。"},
+        {"q": "孩子聽完故事還不想睡怎麼辦？", "a": "先把播放停下來，把燈光再調暗一點，用平靜的聲音說故事時間結束了。可以抱抱、拍拍背，或請孩子說一個最喜歡的畫面，然後就休息。若他還很興奮，隔天可以把聽故事的時間提前幾分鐘，讓身體有空檔慢慢安靜。"},
+        {"q": "用 YouTube 播放還算無螢幕嗎？", "a": "可以。播放後把手機螢幕蓋起來、轉向牆壁，或把裝置放在孩子看不到的地方，讓他只聽聲音。若孩子一直想看畫面，第一到第四季也可以改用 Apple Podcasts 或 Spotify，比較容易維持只聽不看。"},
     ]
     
     html = f'''{get_common_head(title, description, canonical)}
@@ -1171,7 +1190,8 @@ def generate_guide_screen_free(catalog: dict, story_guides: dict, repo_root: Pat
     {get_guide_nav_html("screen-free-bedtime")}
     
     <section class="card">
-      <h2 style="font-size:1rem;color:var(--primary);margin-bottom:12px;">什麼是無螢幕故事時間？</h2>
+      <p>不想讓孩子睡前看螢幕，可以聽什麼？漂亮寶藏故事屋每集約 3 分鐘，是用耳朵聽的故事。把手機螢幕蓋起來或放在旁邊，孩子閉上眼睛，也能聽完整個故事。</p>
+      <h2 style="font-size:1rem;color:var(--primary);margin:16px 0 12px;">什麼是無螢幕故事時間？</h2>
       <p>漂亮寶藏故事屋的每一集都是約 3 分鐘的音訊故事，不需要看螢幕就能享受。把手機螢幕蓋起來或放在旁邊，讓孩子閉上眼睛，專注用耳朵聽故事。</p>
     </section>
     
@@ -1277,6 +1297,7 @@ def generate_guide_brand_history(catalog: dict, story_guides: dict, repo_root: P
         {"q": "孩子需要先認識這些品牌嗎？", "a": "不需要。故事用孩子聽得懂的畫面，例如<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s3ep01/\">走路去巴黎的小男孩</a>，讓他們先被情節吸引。"},
         {"q": "這些故事是在介紹商品嗎？", "a": "不是。故事說的是創辦人遇到的困難、友情與點子，讓孩子認識漂亮的東西是怎麼被想出來的。"},
         {"q": "第一次聽建議從哪一集開始？", "a": "可以從<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s2ep01/\">小馬的家</a>或<a href=\"/stories/s3ep01/\">走路去巴黎的小男孩</a>開始，這三集情節清楚，也方便聽完一起聊。"},
+        {"q": "聽完這些故事，孩子會不會吵著要買東西？", "a": "故事重點是創辦人怎麼想點子、怎麼幫助別人，不是介紹商品。聽完可以問孩子故事裡誰幫了誰，把話題留在情節和心意上。若孩子提到漂亮的東西，可以一起欣賞，不必答應購買。"},
     ]
     faqs_html = "".join(
         f'<div class="faq-item"><div class="faq-q">{faq["q"]}</div><div class="faq-a">{faq["a"]}</div></div>'
@@ -1373,7 +1394,9 @@ def generate_guide_3_year_old(catalog: dict, story_guides: dict, repo_root: Path
         {"q": "3 歲的孩子聽得懂這些故事嗎？", "a": "我們的故事用簡單的詞彙和具體的畫面描述，像是<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s2ep01/\">小馬的家</a>這樣的概念，3 歲孩子很容易理解和記住。"},
         {"q": "每集 3 分鐘會不會太短？", "a": "3 歲孩子的專注力約 5-10 分鐘，3 分鐘的短篇故事剛好能聽完整個情節，不會因為太長而分心或坐不住。"},
         {"q": "睡前應該聽幾集比較好？", "a": "建議從 1-2 集開始，觀察孩子的反應。如果孩子還想聽，可以慢慢增加到 3 集（約 10 分鐘）。"},
-        {"q": "3 歲適合聽哪幾集？", "a": "建議從動物或簡單物品相關的故事開始，像是<a href=\"/stories/s1ep04/\">珠寶店裡的小豹</a>、<a href=\"/stories/s2ep01/\">小馬的家</a>、<a href=\"/stories/s4ep06/\">山茶花</a>等，情節溫和、節奏舒緩。"}
+        {"q": "3 歲適合聽哪幾集？", "a": "建議從動物或簡單物品相關的故事開始，像是<a href=\"/stories/s1ep04/\">珠寶店裡的小豹</a>、<a href=\"/stories/s2ep01/\">小馬的家</a>、<a href=\"/stories/s4ep06/\">山茶花</a>等，情節溫和、節奏舒緩。"},
+        {"q": "聽故事可以取代讀繪本嗎？", "a": "聽故事和讀繪本可以一起用，不必互相取代。繪本適合一起看圖、指著畫面慢慢聊；聽故事適合躺在床上、燈光調暗時用耳朵收心。有的晚上讀一本繪本，有的晚上聽一兩集，依孩子當天的精神來選就好。"},
+        {"q": "3 歲可以聽比較長的那一集嗎？", "a": f"可以試試看，但不必勉強聽完。例如「{catalog_episode_title(catalog, story_guides, 'S1EP02')}」約 {episode_lookup(catalog)['S1EP02']['duration_min']:.0f} 分鐘，比多數集數稍長。若孩子中途想動，可以先停下來抱抱，隔天再聽。多數晚上從約 3 分鐘的短篇開始，會比較輕鬆。"},
     ]
     
     faqs_html = ""
@@ -1485,7 +1508,8 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
     faqs = [
         {"q": "4 歲和 6 歲聽的故事有什麼不同？", "a": "4 歲適合節奏較慢、情節簡單的故事；6 歲可以聽有更多細節和小知識的故事。但每個孩子發展不同，可以讓孩子自己選喜歡的。"},
         {"q": "繁體中文的睡前故事有什麼好處？", "a": "繁體中文故事幫助孩子建立正確的語感和詞彙，睡前聽故事也是親子共讀的好時機。"},
-        {"q": "每晚聽幾集比較好？", "a": "4-6 歲的孩子專注力約 10-15 分鐘，建議每晚 3-4 集（約 10-12 分鐘），可以搭配我們的睡前故事組合自動連播。"}
+        {"q": "每晚聽幾集比較好？", "a": "4-6 歲的孩子專注力約 10-15 分鐘，建議每晚 3-4 集（約 10-12 分鐘），可以搭配我們的睡前故事組合自動連播。"},
+        {"q": "4 歲和 6 歲可以聽同一集嗎？", "a": "可以。同一集對不同年齡的孩子，聽進去的重點會不一樣。4 歲可能先記住畫面和聲音，6 歲比較能說出事情為什麼發生。讓孩子選喜歡的集數，比硬性分開聽更輕鬆。"},
     ]
     
     faqs_html = ""
@@ -1496,6 +1520,10 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
         <div class="faq-a">{faq["a"]}</div>
       </div>'''
     
+    rec_4 = "、".join(catalog_episode_link(catalog, story_guides, code) for code in age_recommendations[4]["codes"][:2])
+    rec_5 = "、".join(catalog_episode_link(catalog, story_guides, code) for code in age_recommendations[5]["codes"][:2])
+    rec_6 = "、".join(catalog_episode_link(catalog, story_guides, code) for code in age_recommendations[6]["codes"][:2])
+
     html = f'''{get_common_head(title, description, canonical)}
 {get_body_open()}
   <main class="container">
@@ -1511,7 +1539,8 @@ def generate_guide_4_to_6(catalog: dict, story_guides: dict, repo_root: Path):
     {get_guide_nav_html("4-to-6-bedtime-stories")}
     
     <section class="card">
-      <p>4 到 6 歲是孩子語言發展和想像力蓬勃的階段。漂亮寶藏故事屋的繁體中文短篇故事，用真實的歷史故事啟發孩子的好奇心，每集約 3 分鐘剛好適合睡前聆聽。</p>
+      <p>4 到 6 歲的孩子適合聽哪些睡前故事？漂亮寶藏故事屋準備了繁體中文短篇故事，每集約 3 分鐘，並依 4 歲、5 歲、6 歲分別推薦。4 歲可以先聽{rec_4}；5 歲可以聽{rec_5}；6 歲可以聽{rec_6}。</p>
+      <p style="margin-top:12px;">4 到 6 歲是孩子語言發展和想像力蓬勃的階段。漂亮寶藏故事屋的繁體中文短篇故事，用真實的歷史故事啟發孩子的好奇心，每集約 3 分鐘剛好適合睡前聆聽。</p>
     </section>
     
     <section class="guide-section">
@@ -1577,7 +1606,8 @@ def generate_guide_car_ride(catalog: dict, story_guides: dict, repo_root: Path):
     faqs = [
         {"q": "搭車聽故事會暈車嗎？", "a": "聽音訊故事比看螢幕更不容易暈車！因為不需要盯著螢幕，眼睛可以看窗外或閉上，大幅減少暈車機率。"},
         {"q": "搭長途車不給手機，孩子會吵嗎？", "a": "試試看用藍牙音響播放故事，讓全車一起聽。故事每集 3 分鐘，節奏剛好，孩子通常會專心聽完。"},
-        {"q": "適合在餐廳等餐時聽嗎？", "a": "當然可以！用耳機或小聲播放，讓孩子在等餐時專心聽故事，比給手機看影片更能減少螢幕時間。"}
+        {"q": "適合在餐廳等餐時聽嗎？", "a": "當然可以！用耳機或小聲播放，讓孩子在等餐時專心聽故事，比給手機看影片更能減少螢幕時間。"},
+        {"q": "短程搭車也適合聽故事嗎？", "a": "適合。一集約 3 分鐘，短程也可以聽完一集。出發前先選好要聽的故事，上車後再播放，孩子比較容易安靜坐著。到站後若故事還沒聽完，可以先暫停，下次再從同一集繼續。"},
     ]
     
     faqs_html = ""
@@ -1683,7 +1713,8 @@ def generate_guide_kids_podcast(catalog: dict, story_guides: dict, repo_root: Pa
         {"q": "什麼是睡前 10 分鐘收心儀式？", "a": "在固定時間播放 3 集故事（約 10 分鐘），讓孩子從興奮的狀態慢慢平靜下來，建立「聽完故事就睡覺」的習慣。"},
         {"q": "幼兒 Podcast 和 YouTube 有什麼不同？", "a": "Podcast 是純音訊，沒有螢幕吸引孩子。在 Apple Podcasts 或 Spotify 播放時，可以把手機放旁邊或螢幕蓋起來。"},
         {"q": "推薦用哪個 App 聽？", "a": "Apple Podcasts 和 Spotify 都有漂亮寶藏故事屋，選你平常用的就好。兩個 App 都可以設定睡眠定時器。"},
-        {"q": "如何設定睡眠定時器？", "a": "在 Apple Podcasts 點右上角月亮圖示，選擇「播完此集時」；Spotify 點右上角月亮圖示選擇「播完此集時停止」。"}
+        {"q": "如何設定睡眠定時器？", "a": "在 Apple Podcasts 點右上角月亮圖示，選擇「播完此集時」；Spotify 點右上角月亮圖示選擇「播完此集時停止」。"},
+        {"q": "第五季可以在 Podcast 聽嗎？", "a": "第五季目前先在 YouTube 收聽。第一到第四季可以在 Apple Podcasts、Spotify 和 YouTube 聽。若今晚想聽第五季，請到 YouTube 播放，並把螢幕蓋起來，讓孩子用耳朵聽。"},
     ]
     
     faqs_html = ""
@@ -1778,7 +1809,8 @@ def generate_guide_history_biography(catalog: dict, story_guides: dict, repo_roo
         {"q": "給小孩聽的歷史故事會不會太難？", "a": "我們把真實歷史改編成孩子聽得懂的故事，用<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s3ep01/\">走路去巴黎的小男孩</a>這樣的標題，讓孩子先被故事吸引，自然學到歷史。"},
         {"q": "孩子能從這些故事學到什麼？", "a": "每個創辦人都展現了不同的品格：解決問題的創意、堅持夢想的勇氣、簡單也能很美的道理。這些價值觀會在故事中自然傳遞。"},
         {"q": "為什麼選這些品牌的故事？", "a": "這五個品牌都有超過百年歷史，創辦人的故事經過時間驗證，而且每個故事都有具體的物品（手錶、包包、箱子）讓孩子容易理解和記憶。"},
-        {"q": "幼兒歷史故事推薦從哪一季開始？", "a": "建議從 S1 卡地亞或 S3 路易威登開始，前者有<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s1ep03/\">會魔法的神奇時鐘</a>等有趣元素，後者講述 14 歲男孩追夢的勵志故事。"}
+        {"q": "幼兒歷史故事推薦從哪一季開始？", "a": "建議從 S1 卡地亞或 S3 路易威登開始，前者有<a href=\"/stories/s1ep01/\">會飛的手錶</a>、<a href=\"/stories/s1ep03/\">會魔法的神奇時鐘</a>等有趣元素，後者講述 14 歲男孩追夢的勵志故事。"},
+        {"q": "聽完要不要考孩子記住人名和年代？", "a": "不必考試。孩子能說出故事裡發生什麼事，或記得一個畫面，就很好。人名和年代可以之後慢慢補。睡前把氣氛放輕鬆，比記住細節更重要。"},
     ]
     
     faqs_html = ""
@@ -1804,7 +1836,7 @@ def generate_guide_history_biography(catalog: dict, story_guides: dict, repo_roo
     {get_guide_nav_html("kids-history-biography-stories")}
     
     <section class="card">
-      <p>漂亮寶藏故事屋用五個經典品牌創辦人的真實歷史，改編成 3-6 歲孩子聽得懂的睡前故事。每個故事都展現創辦人如何從零開始、解決問題、堅持夢想，讓孩子在聽故事的同時學習這些可貴的品格。</p>
+      <p>有沒有給小孩聽的歷史人物故事？有。漂亮寶藏故事屋用五個經典品牌創辦人的真實歷史，改編成 3-6 歲孩子聽得懂的睡前故事。每個故事都展現創辦人如何從零開始、解決問題、堅持夢想，讓孩子在聽故事的同時學習這些可貴的品格。</p>
     </section>
     
     <section class="guide-section">
